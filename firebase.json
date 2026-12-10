@@ -1,0 +1,1 @@
+{"hosting": {"site": "krav-hadgalim", "public": "public", "ignore": ["firebase.json"], "headers": [{"source": "**/*.@(txt|png|jpg|woff2)", "headers": [{"key": "Cache-Control", "value": "public,max-age=86400"}]}, {"source": "**/*.@(js|html)", "headers": [{"key": "Cache-Control", "value": "public,max-age=300"}]}]}}

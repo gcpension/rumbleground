@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Flag Clash · numbers</title>
+<style>body{margin:0;background:#0f1530;color:#eef2ff;font:15px/1.45 system-ui,sans-serif;padding:16px}h1{font-size:20px;margin:0 0 4px}p{color:#aab6e0;margin:4px 0 14px}
+.wrap{overflow-x:auto;border:1px solid #2b3768;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:760px}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #222c58;white-space:nowrap}
+th{font-size:12px;color:#9fb0e6;font-weight:600;background:#151d42;position:sticky;top:0}td:first-child,th:first-child{text-align:left}th small{display:block;color:#6f7fb8;font-weight:400}
+.card{border:1px solid #2b3768;border-radius:14px;background:#151d42;padding:12px 14px;margin:0 0 12px}.card h2{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}.card h2 span{font-size:12px;color:#9fb0e6;font-weight:500}.card div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 0;border-top:1px solid #222c58}.card i{font-style:normal;color:#c5d0f5}.card small{color:#6f7fb8;margin-left:6px;font-size:11px}
+.ok{color:#7dffb0}.low{color:#ffb86b}.na{color:#5c6a9c}#msg{padding:14px;border-radius:12px;background:#1a234c}</style></head><body>
+<h1>Flag Clash · numbers</h1><p id="sub">Anonymous events from the public site. Days are Israel time.</p><div id="msg">Loading…</div><div class="wrap" id="tw" style="display:none"><table id="t"></table></div>
+<script src="/__/firebase/10.12.2/firebase-app-compat.js"></script><script src="/__/firebase/10.12.2/firebase-auth-compat.js"></script><script src="/__/firebase/10.12.2/firebase-database-compat.js"></script><script src="/__/firebase/init.js"></script>
+<script>
+const $=s=>document.querySelector(s),key=decodeURIComponent((location.hash.match(/k=([^&]+)/)||[])[1]||'');
+const dayStr=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date(t)).replace(/-/g,''),addDays=(d,n)=>{const t=Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8),12)+n*864e5;return new Date(t).toISOString().slice(0,10).replace(/-/g,'');};
+function build(ev){ /* ev: {day:{id:event}} */
+ const by={},seen={};for(const day in ev)for(const id in ev[day]){const e=ev[day][id];if(!e||!e.d)continue;(by[e.d]=by[e.d]||[]).push(e);(seen[e.d]=seen[e.d]||{})[day]=1;}
+ const days=Object.keys(ev).sort().reverse(),today=dayStr(Date.now()),rows=[];
+ for(const day of days){const nw=Object.keys(by).filter(d=>{const f=by[d][0].f||Object.keys(seen[d]).sort()[0];return f===day;});const n=nw.length;if(!n&&!Object.keys(ev[day]).length)continue;
+  const cnt=fn=>nw.filter(d=>fn(by[d])).length,has=(L,e)=>L.some(x=>x.e===e);
+  const started=cnt(L=>has(L,'battle_start')),fin=cnt(L=>has(L,'battle_end')),second=cnt(L=>has(L,'second_battle')||L.filter(x=>x.e==='battle_start').length>1);
+  let secs=0,pl=0;for(const id in ev[day]){const e=ev[day][id];if(e.e==='battle_end'&&e.dur>0)secs+=e.dur;}const active=new Set(Object.values(ev[day]).map(e=>e.d)).size;
+  const d1=addDays(day,1),d7=addDays(day,7),r1=d1<=today?cnt(L=>seen[L[0].d][d1]):null,r7=d7<=today?cnt(L=>seen[L[0].d][d7]):null;
+  rows.push({day,n,active,started,fin,second,avg:active?secs/active:0,r1,r7,battles:Object.values(ev[day]).filter(e=>e.e==='battle_end').length,inv:Object.values(ev[day]).filter(e=>e.e==='invite_sent').length,join:Object.values(ev[day]).filter(e=>e.e==='friend_joined').length,box:Object.values(ev[day]).filter(e=>e.e==='box_opened').length});}
+ return rows;}
+function pct(a,n){return n?Math.round(a/n*100)+'%':'–';}
+function render(rows){const goal=(v,n,lo)=>v===null?'<td class="na">not yet</td>':!n?'<td class="na">–</td>':`<td class="${v/n*100>=lo?'ok':'low'}">${pct(v,n)}</td>`;
+ $('#t').innerHTML=`<tr><th>Day</th><th>New players</th><th>Started a battle</th><th>Finished first battle</th><th>Played a second battle</th><th>Avg play time<small>per active player</small></th><th>Back next day<small>goal 22%–40%</small></th><th>Back after 7 days<small>goal 4%–12%</small></th><th>Active players</th><th>Battles</th><th>Invites sent</th><th>Joined from a link</th><th>Boxes opened</th></tr>`+
+ rows.map(r=>`<tr><td>${r.day.slice(6)}/${r.day.slice(4,6)}/${r.day.slice(0,4)}</td><td>${r.n}</td><td>${pct(r.started,r.n)}</td><td>${pct(r.fin,r.n)}</td><td>${pct(r.second,r.n)}</td><td>${r.avg?Math.floor(r.avg/60)+'m '+Math.round(r.avg%60)+'s':'–'}</td>${goal(r.r1,r.n,22)}${goal(r.r7,r.n,4)}<td>${r.active}</td><td>${r.battles}</td><td>${r.inv}</td><td>${r.join}</td><td>${r.box}</td></tr>`).join('');
+ if(innerWidth<720){const g=(v,n,lo,txt)=>v===null?'<b class="na">not yet</b>':!n?'<b class="na">–</b>':`<span><small>${txt}</small> <b class="${v/n*100>=lo?'ok':'low'}">${pct(v,n)}</b></span>`;
+  $('#tw').outerHTML='<div id="tw">'+rows.map(r=>`<div class="card"><h2>${r.day.slice(6)}/${r.day.slice(4,6)}/${r.day.slice(0,4)}<span>${r.n} new · ${r.active} active</span></h2>
+   <div><i>Started a battle</i><b>${pct(r.started,r.n)}</b></div><div><i>Finished first battle</i><b>${pct(r.fin,r.n)}</b></div><div><i>Played a second battle</i><b>${pct(r.second,r.n)}</b></div>
+   <div><i>Avg play time</i><b>${r.avg?Math.floor(r.avg/60)+'m '+Math.round(r.avg%60)+'s':'–'}</b></div><div><i>Back next day</i>${g(r.r1,r.n,22,'goal 22%–40%')}</div><div><i>Back after 7 days</i>${g(r.r7,r.n,4,'goal 4%–12%')}</div>
+   <div><i>Battles</i><b>${r.battles}</b></div><div><i>Invites sent · joined from a link</i><b>${r.inv} · ${r.join}</b></div><div><i>Boxes opened</i><b>${r.box}</b></div></div>`).join('')+'</div>';}
+ $('#tw').style.display='';$('#msg').style.display=rows.length?'none':'';if(!rows.length)$('#msg').textContent='No events yet.';}
+window.__build=build;window.__render=render;
+(async()=>{if(window.__mock){render(build(window.__mock));return;}
+ try{if(!key){$('#msg').textContent='This page opens only from the private link.';return;}const fb=firebase,cred=await fb.auth().signInAnonymously(),db=fb.database();
+  await db.ref('an/keys/'+cred.user.uid).set(key);const s=await db.ref('an/ev').limitToLast(45).once('value');render(build(s.val()||{}));}
+ catch(e){$('#msg').textContent='This page opens only from the private link.';}})();
+</script></body></html>
