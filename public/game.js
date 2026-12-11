@@ -5410,9 +5410,9 @@ a.position.set(0,0,-S.hz);a.rotation.set(0,0,0);a.scale.set(S.hx*2,H,1);b.positi
 c.position.set(-S.hx,0,0);c.rotation.set(0,Math.PI/2,0);c.scale.set(S.hz*2,H,1);d.position.set(S.hx,0,0);d.rotation.set(0,Math.PI/2,0);d.scale.set(S.hz*2,H,1);walls.m.opacity=.26+.08*Math.sin(x.t*3)};
 const out=c=>Math.abs(c.pos.x)>S.hx||Math.abs(c.pos.z)>S.hz;
 const L0=Le;Le=function(dt){L0(dt);try{const play=x.mode==="play"&&!OFF&&(x.gm===0||x.gm===1)&&!x.arena;if(!play){if(S.on){S.on=!1;place();tint&&(tint.style.opacity=0)}lastT=null;S.warned=!1;return}
-const d=lastT==null?0:Math.max(0,Math.min(.1,x.t-lastT));lastT=x.t;const el=vf-x.time,k=x.ot?1:Math.max(0,Math.min(1,(el-60)/(vf-90)));
-if(el>=52&&!S.warned){S.warned=!0;Kt("STORM INCOMING!","#c58cff","The map starts closing in")}
-S.on=el>=60||x.ot;const minX=x.gm===1?10:12,minZ=x.gm===1?20:47;S.hx=S.x0-(S.x0-minX)*k;S.hz=S.z0-(S.z0-minZ)*k;place();
+const d=lastT==null?0:Math.max(0,Math.min(.1,x.t-lastT));lastT=x.t;const el=vf-x.time,k=x.ot?1:Math.max(0,Math.min(1,(el-(vf-30))/27));
+if(el>=vf-38&&!S.warned){S.warned=!0;Kt("STORM INCOMING!","#c58cff","The map starts closing in")}
+S.on=el>=vf-30||x.ot;const minX=x.gm===1?10:12,minZ=x.gm===1?20:47;S.hx=S.x0-(S.x0-minX)*k;S.hz=S.z0-(S.z0-minZ)*k;place();
 if(!S.on||!d)return;
 if(!tint){tint=document.createElement("div");tint.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;box-shadow:inset 0 0 120px 40px rgba(140,60,255,.75)";document.body.appendChild(tint)}
 const me=x.player;tint.style.opacity=me&&me.alive&&out(me)?1:0;
