@@ -5491,4 +5491,26 @@ html #moreS>#moreC{overflow-y:auto;min-height:0;flex:0 1 auto;touch-action:pan-y
 @media (max-height:780px) and (max-aspect-ratio:11/10){.rhero{height:78px!important}}
 @media (max-height:640px) and (max-aspect-ratio:11/10){.rhero{display:none}}
 `;document.head.appendChild(st)}
+;{window.__SC={scene:Ie,cam:ut};const RGS=[],MAXS=24,OFF=/[?&]nostick=1/.test(location.search);window.__stick=RGS;
+const hideFx=(o,k)=>{const h=[];const ud=o.userData;const add=m=>{if(m&&m.visible){m.visible=!1;h.push(m)}};add(ud.tg);add(ud.hl);if(k==="bolt"){for(let i=1;i<o.children.length;i++)add(o.children[i])}else if(k==="axe"){const sp=ud.sp;if(sp)for(let i=1;i<sp.children.length;i++)add(sp.children[i]);for(const c of o.children)if(c!==sp)add(c)}return h};
+const rel=q=>{const o=q.o;for(const m of q.h)m.visible=!0;o.rotation.set(0,0,0);o.rotation.order="XYZ";if(q.k==="axe"&&o.userData.sp)o.userData.sp.rotation.set(0,0,0);o.visible=!1;o.scale.setScalar(1);o.userData.pool.push(o)};
+const take=(n,st,extra)=>{const o=n.o;if(RGS.length>=MAXS)rel(RGS.shift());const yaw=Math.atan2(n.vx,n.vz)||o.rotation.y;o.rotation.order="YXZ";o.rotation.set(0,yaw,0);if(st!=="char"&&n.k==="bolt")o.scale.setScalar(o.scale.x*.8);const q=Object.assign({o,k:n.k,st,t:0,life:st==="char"?2.6:6,yaw,sc:o.scale.x,h:hideFx(o,n.k),vx:n.vx,vz:n.vz,vy:0,team:n.team},extra||{});RGS.push(q);return q};
+const dust=(x0,y0,z0,c,k)=>{try{Ma(fe.set(x0,y0,z0),c,k,.35,.7,.45)}catch(e){}};
+const wob=q=>{const a=q.t<.6?Math.exp(-7*q.t)*Math.sin(q.t*55)*.11:0;return a};
+const upd=dt=>{for(let j=RGS.length-1;j>=0;j--){const q=RGS[j],o=q.o,P=o.position;q.t+=dt;
+ if(q.st==="fall"){q.vy-=22*dt;P.x+=q.vx*dt;P.y+=q.vy*dt;P.z+=q.vz*dt;const sp=Math.hypot(q.vx,q.vz)||1;if(q.k==="bolt"){o.rotation.x=Math.min(1.25,Math.atan2(-q.vy,sp))}else if(o.userData.sp){o.userData.sp.rotation.x+=dt*14}
+  const g=jn(P.x,P.z);if(g===2){P.x-=q.vx*dt*1.5;P.z-=q.vz*dt*1.5;q.st="wall";q.t=0;q.life=8;dust(P.x,P.y,P.z,13150320,5);continue}
+  const floorY=q.k==="bolt"?1.45*Math.sin(Math.max(.35,o.rotation.x))-.3:.35;
+  if(P.y<=floorY){P.y=floorY;if(g===1){dust(P.x,.2,P.z,10476031,6);RGS.splice(j,1);rel(q);continue}q.st="ground";q.t=0;q.life=7;if(q.k==="bolt")o.rotation.x=Math.max(.35,o.rotation.x);else if(o.userData.sp){o.userData.sp.rotation.x=2.4;o.rotation.x=0}dust(P.x,.15,P.z,11043936,6);We({pos:P},18)&&oe.clang&&oe.clang(.12)}continue}
+ if(q.st==="char"){const c=q.c;if(!c||!c.alive||q.t>q.life){RGS.splice(j,1);rel(q);continue}const dy=(c.yaw||0)-q.cy,cs=Math.cos(dy),sn=Math.sin(dy);P.set(c.pos.x+q.ox*cs+q.oz*sn,q.oy,c.pos.z-q.ox*sn+q.oz*cs);o.rotation.y=q.yaw+dy;o.visible=!(c.stealthT>0)&&(!c.g||c.g.visible!==!1);continue}
+ const w=wob(q);if(q.k==="bolt"){o.rotation.x=(q.st==="ground"?q.px||o.rotation.x:0)+w;if(q.st==="ground"&&q.px===void 0)q.px=o.rotation.x}else o.rotation.z=w*.6;
+ if(q.t>q.life){const f=Math.max(0,1-(q.t-q.life)/.35);o.scale.setScalar(q.sc*f);if(f<=0){RGS.splice(j,1);rel(q)}}}};
+window.__stickClear=()=>{while(RGS.length)rel(RGS.pop())};
+if(!OFF){const N1=n1;n1=function(t){let pre=null;try{pre=[];for(let e=sa.length-1;e>=0;e--){const n=sa[e];if(n.k!=="bolt"&&n.k!=="axe")continue;if(n.stuck>0&&!n.rg){sa.splice(e,1);const q=take(n,"wall");q.o.position.x+=(n.vx0||0)*0;dust(q.o.position.x,q.o.position.y,q.o.position.z,13150320,5);continue}if(n.life<=t*1.05&&n.stuck<=0){sa.splice(e,1);const q=take(n,"fall");q.vx=n.vx*.55;q.vz=n.vz*.55;q.vy=2;continue}pre.push([n,n.o.position.x,n.o.position.z])}}catch(er){window.__stickErr=String(er);pre=null}
+ N1.call(this,t);
+ try{if(pre)for(const[n]of pre){if(sa.includes(n)||n.stuck>0)continue;const P=n.o.position;let best=null,bd=9;for(const c of x.chars){if(c.team===n.team)continue;const d=(c.pos.x-P.x)**2+(c.pos.z-P.z)**2;if(d<bd){bd=d;best=c}}if(!best||bd>4)continue;const pool=n.o.userData.pool,ix=pool.lastIndexOf(n.o);if(ix<0)continue;pool.splice(ix,1);n.o.visible=!0;
+  if(n.k==="bolt"){const sp=Math.hypot(n.vx,n.vz)||1,dx=n.vx/sp,dz=n.vz/sp,q=take(n,"char",{c:best,cy:best.yaw||0});const L=1.45*q.sc*.7;q.o.scale.setScalar(q.sc*.7);q.sc*=.7;const side=(Math.random()-.5)*.5;q.ox=-dx*(L-.25)+(-dz)*side;q.oz=-dz*(L-.25)+dx*side;q.oy=1.15+Math.random()*.55;q.o.rotation.x=(Math.random()-.3)*.25}
+  else{const q=take(n,"fall");q.vx=-n.vx*.12;q.vz=-n.vz*.12;q.vy=4}}}catch(er){window.__stickErr=String(er)}
+ try{upd(t)}catch(er){window.__stickErr=String(er)}};
+ {const R=rt;rt=function(){window.__stickClear();return R.apply(this,arguments)};window.__start=rt}}}
 ;window.__HEROES=tt;
