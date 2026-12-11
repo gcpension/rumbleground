@@ -5528,7 +5528,7 @@ const tex=gt(64,128,(c,w,h)=>{c.globalCompositeOperation="lighter";for(let i=0;i
 const mat=new at({map:tex,blending:An,transparent:!0,depthWrite:!1,fog:!1,toneMapped:!1});const geo=new jt(1,1.7);geo.translate(0,.55,0);
 const fm=new Ia(geo,mat,N);fm.frustumCulled=!1;fm.renderOrder=6;fm.count=0;const col=new ue(1,1,1);for(let i=0;i<N;i++)fm.setColorAt(i,col);Ie.add(fm);
 const P=[],D=new Je;
-const emit=(px,py,pz,sz,vx=0,vy=0,vz=0,life)=>{if(P.length>=N)return;P.push({x:px,y:py,z:pz,vx:vx+T(-.25,.25),vy:vy+T(1.5,2.4),vz:vz+T(-.25,.25),s:sz,t:0,l:life||T(.45,.8),ph:Math.random()*6.28})};
+const FK=/iPhone|iPad|Android/i.test(navigator.userAgent)?.6:1;const emit=(px,py,pz,sz,vx=0,vy=0,vz=0,life)=>{if(P.length>=N||(FK<1&&Math.random()>FK))return;P.push({x:px,y:py,z:pz,vx:vx+T(-.25,.25),vy:vy+T(1.5,2.4),vz:vz+T(-.25,.25),s:sz,t:0,l:life||T(.45,.8),ph:Math.random()*6.28})};
 const burst=(px,pz,r,n)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=T(1.5,4)*r*.5;emit(px+Math.cos(a)*r*.3,.3,pz+Math.sin(a)*r*.3,T(1.4,2.4)*Math.min(1.6,r*.55),Math.cos(a)*v,T(0,1.5),Math.sin(a)*v,T(.35,.65))}};
 window.__flame={emit,burst,P,fm,upd:null};
 try{const cp=wt.compileAsync?wt.compileAsync(fm,ut,Ie):null;cp&&cp.catch&&cp.catch(()=>{})}catch(er){}
@@ -5552,7 +5552,7 @@ mat.customProgramCacheKey=()=>"rgpuff";
 const geo=new jt(1,1);const iA=new bl(new Float32Array(N),1);geo.setAttribute("iA",iA);
 const pm=new Ia(geo,mat,N);pm.frustumCulled=!1;pm.renderOrder=5;pm.count=0;const col=new ue(1,1,1);for(let i=0;i<N;i++)pm.setColorAt(i,col);Ie.add(pm);
 const P=[],D=new Je,zq=new D.quaternion.constructor(),zv=new D.position.constructor(0,0,1);
-const emit=(px,py,pz,sz,o={})=>{if(P.length>=N)return;P.push({x:px,y:py,z:pz,vx:o.vx||0,vy:o.vy||0,vz:o.vz||0,s:sz,g:o.g||1.8,t:0,l:o.l||T(1.2,2),a:o.a||.7,r:o.r||.3,gg:o.gg||.3,b:o.b||.3,rot:Math.random()*6.28,vr:T(-.6,.6),rise:o.rise||0,drag:o.drag||1.5})};
+const PK=/iPhone|iPad|Android/i.test(navigator.userAgent)?.55:1;const emit=(px,py,pz,sz,o={})=>{if(P.length>=N||(PK<1&&Math.random()>PK))return;P.push({x:px,y:py,z:pz,vx:o.vx||0,vy:o.vy||0,vz:o.vz||0,s:sz,g:o.g||1.8,t:0,l:o.l||T(1.2,2),a:o.a||.7,r:o.r||.3,gg:o.gg||.3,b:o.b||.3,rot:Math.random()*6.28,vr:T(-.6,.6),rise:o.rise||0,drag:o.drag||1.5})};
 const SM=(x0,y0,z0,n,sz)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=T(.4,1.4);const k=T(.16,.3);emit(x0+T(-.4,.4),y0+T(0,.6),z0+T(-.4,.4),sz*T(.8,1.2),{vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:T(.6,1.4),rise:.5,l:T(1.6,2.6),a:.62,r:k,gg:k*.95,b:k*.9,g:2.2})}};
 const DU=(x0,z0,n,sz,sp=2.5)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=T(.5,1)*sp;emit(x0+Math.cos(a)*.3,.25,z0+Math.sin(a)*.3,sz*T(.7,1.2),{vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:T(.1,.5),l:T(.6,1.1),a:.5,r:.62,gg:.52,b:.4,g:1.9,drag:3})}};
 window.__puff={emit,SM,DU,P,pm,upd:null};
