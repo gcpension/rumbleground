@@ -5374,3 +5374,8 @@ const g=d>L2&&s.l2?s.l2:d>L1&&s.l1?s.l1:d>L2&&s.l1?s.l1:s.hi;g!==o.geometry&&(o.
 if(!/[?&]noswapwarm=1/.test(location.search)){const pend=new WeakSet;const prev=Ie.onBeforeRender;Ie.onBeforeRender=function(r,sc,cam,...a){try{if(cam===ut&&x.mode==="play"&&wt.properties){for(const c of x.chars||[]){const g=c.g;if(!g)continue;const fresh=[];g.traverse(o=>{if(!o.isMesh||!o.layers.test(ut.layers))return;for(const m of[].concat(o.material||[]))if(m&&!pend.has(m)&&!wt.properties.get(m).currentProgram){fresh.push(o);break}});
 if(!fresh.length)continue;for(const o of fresh){o.layers.disable(0);for(const m of[].concat(o.material||[]))pend.add(m)}let done=!1;const show=()=>{if(done)return;done=!0;for(const o of fresh)o.layers.enable(0);window.__swapWarm=(window.__swapWarm||0)+1};
 const p=wt.compileAsync?wt.compileAsync(g,ut,Ie):null;p?(p.then(show,show),setTimeout(show,1500)):show()}}}catch(e){window.__swapWarmErr=String(e)}return prev&&prev.call(this,r,sc,cam,...a)}}}
+
+;{/* hero balance 11/12, tuned with headless 1v1 duel simulations (game AI, all 56 ordered pairs, two maps) */
+const BAL=window.__BAL||{assassin:{hp:.82,dmg:.85},rogue:{hp:1.12,dmg:1.18,rl:.7},sniper:{hp:1.3,dmg:1.22,rl:1.2},bomber:{dmg:.88,splashR:.9},chain:{dmg:.93},knight:{hp:.97},barbarian:{hp:1.06,dmg:1.1}};
+for(const h of tt){const b=BAL[h.id];if(!b)continue;b.hp&&(h.hp=Math.round(h.hp*b.hp));b.dmg&&(h.dmg=Math.round(h.dmg*b.dmg*2)/2,h.splash&&(h.splash=Math.round(h.splash*b.dmg)),h.spDmg&&(h.spDmg=Math.round(h.spDmg*b.dmg)));b.rl&&(h.rl=b.rl);b.speed&&(h.speed=Math.round(h.speed*b.speed*100)/100);b.spCd&&(h.spCd=+(h.spCd*b.spCd).toFixed(2));b.splashR&&h.splashR&&(h.splashR=+(h.splashR*b.splashR).toFixed(2))}window.__balApplied=BAL}
+;window.__HEROES=tt;
