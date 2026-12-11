@@ -5376,6 +5376,28 @@ if(!fresh.length)continue;for(const o of fresh){o.layers.disable(0);for(const m 
 const p=wt.compileAsync?wt.compileAsync(g,ut,Ie):null;p?(p.then(show,show),setTimeout(show,1500)):show()}}}catch(e){window.__swapWarmErr=String(e)}return prev&&prev.call(this,r,sc,cam,...a)}}}
 
 ;{/* hero balance 11/12, tuned with headless 1v1 duel simulations (game AI, all 56 ordered pairs, two maps) */
-const BAL=window.__BAL||{assassin:{hp:.82,dmg:.85},rogue:{hp:1.12,dmg:1.18,rl:.7},sniper:{hp:1.3,dmg:1.22,rl:1.2},bomber:{dmg:.88,splashR:.9},chain:{dmg:.93},knight:{hp:.97},barbarian:{hp:1.06,dmg:1.1}};
+const BAL=window.__BAL||{assassin:{hp:.82,dmg:.85},rogue:{hp:1.12,dmg:1.18,rl:.7},sniper:{hp:1.3,dmg:1.22,rl:1.2},bomber:{dmg:.88,splashR:.9},chain:{dmg:.97},knight:{hp:.97},barbarian:{hp:1.06,dmg:1.14}};
 for(const h of tt){const b=BAL[h.id];if(!b)continue;b.hp&&(h.hp=Math.round(h.hp*b.hp));b.dmg&&(h.dmg=Math.round(h.dmg*b.dmg*2)/2,h.splash&&(h.splash=Math.round(h.splash*b.dmg)),h.spDmg&&(h.spDmg=Math.round(h.spDmg*b.dmg)));b.rl&&(h.rl=b.rl);b.speed&&(h.speed=Math.round(h.speed*b.speed*100)/100);b.spCd&&(h.spCd=+(h.spCd*b.spCd).toFixed(2));b.splashR&&h.splashR&&(h.splashR=+(h.splashR*b.splashR).toFixed(2))}window.__balApplied=BAL}
+;{/* hero signature passives 11/12: each hero changes HOW you fight them, not just numbers. ?nopassive=1 disables. */
+const OFF=/[?&]nopassive=1/.test(location.search),PROC={},zones=[];window.__passive={procs:{}};
+const pop=(c,txt,col)=>{const k=c.cid+txt;if(PROC[k]!=null&&x.t-PROC[k]<.7)return;PROC[k]=x.t;window.__passive.procs[txt]=(window.__passive.procs[txt]||0)+1;try{We(c,26)&&Pn(fe.set(c.pos.x,3.9,c.pos.z),txt,col)}catch{}};
+const facing=(t,src)=>{const fx=Math.sin(t.yaw),fz=Math.cos(t.yaw),dx=src.pos.x-t.pos.x,dz=src.pos.z-t.pos.z,l=Math.hypot(dx,dz)||1;return(fx*dx+fz*dz)/l};
+const PASS={knight:"<b>Shield:</b> hits from the front deal 20% less. Get behind him.",assassin:"<b>Backstab:</b> hits from behind deal 40% more.",rogue:"<b>Focus:</b> every hit in a row on the same target deals 10% more, up to +50%.",sniper:"<b>Precision:</b> long-range hits deal 45% more, point-blank 20% less.",bomber:"<b>Scorch:</b> blasts leave fire on the ground for 3 s and burn bushes.",chain:"<b>Combo:</b> 35% more damage to stunned or slowed enemies.",mage:"<b>Shatter:</b> fireballs deal 20% more to burning enemies, and 50% more to slowed or frozen ones (breaking the frost).",barbarian:"<b>Rage:</b> under 40% health, deals 30% more and takes 10% less."};
+if(!OFF){for(const h of tt)PASS[h.id]&&h.desc&&!h.desc.includes("Passive")&&(h.desc+=" <br><i>Passive</i> \xB7 "+PASS[h.id],h.passive=PASS[h.id]);
+const base=Ct;Ct=function(t,e,n,a){try{if(n&&n!==t&&n.team!==t.team&&t.alive&&e>0&&n.hero&&t.hero&&!n.boss){const H=n.hero.id,V=t.hero.id;let k=1;
+if(!a){if(H==="assassin"&&facing(t,n)<-.3){k*=1.4;pop(t,"BACKSTAB!","#c890ff")}
+if(H==="sniper"){const d=Math.hypot(t.pos.x-n.pos.x,t.pos.z-n.pos.z);d>=n.hero.range*.6?(k*=1.45,pop(t,"PRECISION!","#9fe6ff")):d<n.hero.range*.28&&(k*=.8)}
+if(H==="rogue"){const m=n._mom||(n._mom={tg:null,n:0,t:-9});m.tg===t&&x.t-m.t<1.7?m.n=Math.min(5,m.n+1):m.n=0;m.tg=t;m.t=x.t;k*=1+.1*m.n;m.n===5&&pop(t,"FOCUS!","#8fe9ff")}
+if(H==="mage"){t.slowT>0?(k*=1.5,t.slowT=0,pop(t,"SHATTER!","#bfe8ff")):t.burnT>0&&(k*=1.2)}
+if(H==="chain"&&(t.stunT>0||t.slowT>0)){k*=1.35;pop(t,"COMBO!","#ffb14a")}
+if(H==="barbarian"&&n.hp<n.hero.hp*.4){k*=1.3;pop(n,"RAGE!","#ff5a3a")}
+if(H==="bomber"){let zz=zones.find(z=>z.src===n&&Math.hypot(z.x-t.pos.x,z.z-t.pos.z)<1.6);zz?zz.life=3:(zones.filter(z=>z.src===n).length>=3&&zones.splice(zones.findIndex(z=>z.src===n),1),zones.push({x:t.pos.x,z:t.pos.z,src:n,team:n.team,life:3,tick:.25}),pop(t,"SCORCH!","#ff8a3a"));try{Df(t.pos.x,t.pos.z,1.4)}catch{}}}
+if(V==="knight"&&!(t.stunT>0)&&facing(t,n)>.42){k*=.8;pop(t,"BLOCKED","#e6eefc")}
+if(V==="barbarian"&&t.hp<t.hero.hp*.4)k*=.9;
+e*=k}}catch(er){window.__passive.err=String(er)}return base.call(this,t,e,n,a)};
+let lastT=null,rageT=0;const L0=Le;Le=function(dt){L0(dt);try{if(x.mode!=="play"){zones.length=0;lastT=null;return}const d=lastT==null?0:Math.max(0,Math.min(.1,x.t-lastT));lastT=x.t;if(!d)return;
+for(let i=zones.length-1;i>=0;i--){const z=zones[i];z.life-=d;z.tick-=d;if(z.life<=0||!z.src){zones.splice(i,1);continue}
+if(We({pos:fe.set(z.x,0,z.z)},60)&&Math.random()<d*22)try{mw(z.x+T(-1.3,1.3),T(.2,.9),z.z+T(-1.3,1.3),T(.7,1.2))}catch{}
+if(z.tick<=0){z.tick=.5;for(const c of x.chars)c.alive&&c.team!==z.team&&Math.hypot(c.pos.x-z.x,c.pos.z-z.z)<1.8&&Ct(c,7,z.src,!0)}}
+rageT-=d;if(rageT<=0){rageT=.3;for(const c of x.chars)c.alive&&c.hero&&c.hero.id==="barbarian"&&c.hp<c.hero.hp*.4&&We(c,40)&&Ma(fe.set(c.pos.x,1.4,c.pos.z),16733242,3,.6,.6,.5)}}catch(er){window.__passive.err=String(er)}};window.__step=Le;window.__passiveZones=zones}}
 ;window.__HEROES=tt;
