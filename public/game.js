@@ -5513,4 +5513,7 @@ if(!OFF){const N1=n1;n1=function(t){let pre=null;try{pre=[];for(let e=sa.length-
   else{const q=take(n,"fall");q.vx=-n.vx*.12;q.vz=-n.vz*.12;q.vy=4}}}catch(er){window.__stickErr=String(er)}
  try{upd(t)}catch(er){window.__stickErr=String(er)}};
  {const R=rt;rt=function(){window.__stickClear();return R.apply(this,arguments)};window.__start=rt}}}
+;{const R=rf;rf=function(t,e){try{window.__lastBoom=[t.o.position.x,t.o.position.z,__G.t]}catch(er){}return R.apply(this,arguments)}}
+;{const R=Gl;Gl=function(t,e){try{window.__lastBoom=[t,e,__G.t,"gl"]}catch(er){}return R.apply(this,arguments)}}
+;{let live=[];const K=Ks;if(!/[?&]noscorch=1/.test(location.search)){Ks=function(t,e,n,a=7){try{const now=x.t||0;live=live.filter(v=>v>now);let d=a;if(live.length<10)d=Math.max(a,15);live.push(now+d);return K(t,e,n,d)}catch(er){return K(t,e,n,a)}};const R=rt;rt=function(){live=[];return R.apply(this,arguments)};window.__start=rt}}
 ;window.__HEROES=tt;
