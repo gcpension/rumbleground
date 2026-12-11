@@ -5495,7 +5495,7 @@ html #moreS>#moreC{overflow-y:auto;min-height:0;flex:0 1 auto;touch-action:pan-y
 const hideFx=(o,k)=>{const h=[];const ud=o.userData;const add=m=>{if(m&&m.visible){m.visible=!1;h.push(m)}};add(ud.tg);add(ud.hl);if(k==="bolt"){for(let i=1;i<o.children.length;i++)add(o.children[i])}else if(k==="axe"){const sp=ud.sp;if(sp)for(let i=1;i<sp.children.length;i++)add(sp.children[i]);for(const c of o.children)if(c!==sp)add(c)}return h};
 const rel=q=>{const o=q.o;for(const m of q.h)m.visible=!0;o.rotation.set(0,0,0);o.rotation.order="XYZ";if(q.k==="axe"&&o.userData.sp)o.userData.sp.rotation.set(0,0,0);o.visible=!1;o.scale.setScalar(1);o.userData.pool.push(o)};
 const take=(n,st,extra)=>{const o=n.o;if(RGS.length>=MAXS)rel(RGS.shift());const yaw=Math.atan2(n.vx,n.vz)||o.rotation.y;o.rotation.order="YXZ";o.rotation.set(0,yaw,0);if(st!=="char"&&n.k==="bolt")o.scale.setScalar(o.scale.x*.8);const q=Object.assign({o,k:n.k,st,t:0,life:st==="char"?2.6:6,yaw,sc:o.scale.x,h:hideFx(o,n.k),vx:n.vx,vz:n.vz,vy:0,team:n.team},extra||{});RGS.push(q);return q};
-const dust=(x0,y0,z0,c,k)=>{try{Ma(fe.set(x0,y0,z0),c,k,.35,.7,.45)}catch(e){}};
+const dust=(x0,y0,z0,c,k)=>{try{Ma(fe.set(x0,y0,z0),c,k,.35,.7,.45);const U=window.__puff;if(U&&c!==10476031)for(let i=0;i<3;i++)U.emit(x0+T(-.15,.15),y0+T(0,.2),z0+T(-.15,.15),T(.35,.55),{vx:T(-.6,.6),vy:T(.2,.7),vz:T(-.6,.6),l:T(.5,.9),a:.45,r:.62,gg:.53,b:.42,g:1.6,drag:3})}catch(e){}};
 const wob=q=>{const a=q.t<.6?Math.exp(-7*q.t)*Math.sin(q.t*55)*.11:0;return a};
 const upd=dt=>{for(let j=RGS.length-1;j>=0;j--){const q=RGS[j],o=q.o,P=o.position;q.t+=dt;
  if(q.st==="fall"){q.vy-=22*dt;P.x+=q.vx*dt;P.y+=q.vy*dt;P.z+=q.vz*dt;const sp=Math.hypot(q.vx,q.vz)||1;if(q.k==="bolt"){o.rotation.x=Math.min(1.25,Math.atan2(-q.vy,sp))}else if(o.userData.sp){o.userData.sp.rotation.x+=dt*14}
@@ -5544,4 +5544,28 @@ let et=0;const L0=Le;Le=function(t){L0.apply(this,arguments);try{et+=t;
 {const R=rf;rf=function(t,e){try{const o=t.o.position;burst(o.x,o.z,t.h.splashR||2.5,14)}catch(er){}return R.apply(this,arguments)}}
 {const R=Gl;Gl=function(a,b,n){try{burst(a,b,n||3,20)}catch(er){}return R.apply(this,arguments)}}
 {const R=rt;rt=function(){P.length=0;fm.count=0;return R.apply(this,arguments)};window.__start=rt}}}
+;{if(!/[?&]nosmoke=1/.test(location.search)){const N=96;
+const tex=gt(64,64,(c,w,h)=>{for(let i=0;i<14;i++){const a=Math.random()*6.28,d=Math.random()*w*.17,x0=w/2+Math.cos(a)*d,y0=h/2+Math.sin(a)*d,r=w*(.17+Math.random()*.16);const g=c.createRadialGradient(x0,y0,0,x0,y0,r);g.addColorStop(0,"rgba(255,255,255,.7)");g.addColorStop(.6,"rgba(255,255,255,.32)");g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.fillRect(0,0,w,h)}},{k:2});
+const mat=new at({map:tex,transparent:!0,depthWrite:!1,fog:!0});
+mat.onBeforeCompile=sh=>{sh.vertexShader="attribute float iA;\nvarying float vA;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvA=iA;");sh.fragmentShader="varying float vA;\n"+sh.fragmentShader.replace("#include <opaque_fragment>","diffuseColor.a*=vA;\n#include <opaque_fragment>").replace("vec4 diffuseColor = vec4( diffuse, opacity );","vec4 diffuseColor = vec4( diffuse, opacity );")};
+mat.customProgramCacheKey=()=>"rgpuff";
+const geo=new jt(1,1);const iA=new bl(new Float32Array(N),1);geo.setAttribute("iA",iA);
+const pm=new Ia(geo,mat,N);pm.frustumCulled=!1;pm.renderOrder=5;pm.count=0;const col=new ue(1,1,1);for(let i=0;i<N;i++)pm.setColorAt(i,col);Ie.add(pm);
+const P=[],D=new Je,zq=new D.quaternion.constructor(),zv=new D.position.constructor(0,0,1);
+const emit=(px,py,pz,sz,o={})=>{if(P.length>=N)return;P.push({x:px,y:py,z:pz,vx:o.vx||0,vy:o.vy||0,vz:o.vz||0,s:sz,g:o.g||1.8,t:0,l:o.l||T(1.2,2),a:o.a||.7,r:o.r||.3,gg:o.gg||.3,b:o.b||.3,rot:Math.random()*6.28,vr:T(-.6,.6),rise:o.rise||0,drag:o.drag||1.5})};
+const SM=(x0,y0,z0,n,sz)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=T(.4,1.4);const k=T(.16,.3);emit(x0+T(-.4,.4),y0+T(0,.6),z0+T(-.4,.4),sz*T(.8,1.2),{vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:T(.6,1.4),rise:.5,l:T(1.6,2.6),a:.62,r:k,gg:k*.95,b:k*.9,g:2.2})}};
+const DU=(x0,z0,n,sz,sp=2.5)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=T(.5,1)*sp;emit(x0+Math.cos(a)*.3,.25,z0+Math.sin(a)*.3,sz*T(.7,1.2),{vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:T(.1,.5),l:T(.6,1.1),a:.5,r:.62,gg:.52,b:.4,g:1.9,drag:3})}};
+window.__puff={emit,SM,DU,P,pm,upd:null};
+try{const cp=wt.compileAsync?wt.compileAsync(pm,ut,Ie):null;cp&&cp.catch&&cp.catch(()=>{})}catch(er){}
+const upd=dt=>{let k=0;const q=ut.quaternion;for(let i=0;i<P.length;i++){const p=P[i];p.t+=dt;if(p.t>=p.l)continue;const r=p.t/p.l;const dg=Math.max(0,1-dt*p.drag);p.vx*=dg;p.vz*=dg;p.vy=p.vy*dg+p.rise*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.rot+=p.vr*dt;
+ const sc=p.s*(1+p.g*Math.sqrt(r));D.position.set(p.x,p.y,p.z);zq.setFromAxisAngle(zv,p.rot);D.quaternion.copy(q).multiply(zq);D.scale.set(sc,sc,sc);D.updateMatrix();pm.setMatrixAt(k,D.matrix);
+ col.setRGB(p.r,p.gg,p.b);pm.setColorAt(k,col);iA.array[k]=p.a*Math.min(1,r*8)*Math.pow(1-r,1.4);P[k]=p;k++}
+ P.length=k;pm.count=k;if(k){pm.instanceMatrix.needsUpdate=!0;pm.instanceColor.needsUpdate=!0;iA.needsUpdate=!0}};window.__puff.upd=upd;
+let st=0;const L0=Le;Le=function(t){L0.apply(this,arguments);try{st+=t;
+ for(const e of Oa)if(e.burn>0&&We({pos:fe.set(e.x,0,e.z)},55)&&Math.random()<t*8){const k=Math.min(1,e.burn/5),kk=T(.14,.24);emit(e.x+T(-.5,.5),1.1+.9*k,e.z+T(-.5,.5),T(1,1.5),{vy:T(1,1.6),rise:.3,l:T(2,3),a:.62,r:kk,gg:kk*.95,b:kk*.9,g:2.6,vx:T(-.3,.3),vz:T(-.3,.3)})}
+ for(const c of x.chars){if(!c.alive||!We(c,40))continue;if(c.dashT>0&&Math.random()<t*30)DU(c.pos.x,c.pos.z,1,.8,1.2);else{const v=Math.hypot(c.vel.x,c.vel.z);if(v>3.5&&We(c,24)&&Math.random()<t*1.4)DU(c.pos.x-c.vel.x*.06,c.pos.z-c.vel.z*.06,1,.55,.6)}}
+ upd(t)}catch(er){window.__puffErr=String(er)}};window.__step=Le;
+{const R=rf;rf=function(t,e){try{const o=t.o.position,r=t.h.splashR||2.5;SM(o.x,.6,o.z,6,r*.55);DU(o.x,o.z,7,r*.45,r*1.6)}catch(er){}return R.apply(this,arguments)}}
+{const R=Gl;Gl=function(a,b,n){try{SM(a,.6,b,9,(n||3)*.55);DU(a,b,10,(n||3)*.45,(n||3)*1.7)}catch(er){}return R.apply(this,arguments)}}
+{const R=rt;rt=function(){P.length=0;pm.count=0;return R.apply(this,arguments)};window.__start=rt}}}
 ;window.__HEROES=tt;
