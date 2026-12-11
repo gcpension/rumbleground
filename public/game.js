@@ -5516,4 +5516,32 @@ if(!OFF){const N1=n1;n1=function(t){let pre=null;try{pre=[];for(let e=sa.length-
 ;{const R=rf;rf=function(t,e){try{window.__lastBoom=[t.o.position.x,t.o.position.z,__G.t]}catch(er){}return R.apply(this,arguments)}}
 ;{const R=Gl;Gl=function(t,e){try{window.__lastBoom=[t,e,__G.t,"gl"]}catch(er){}return R.apply(this,arguments)}}
 ;{let live=[];const K=Ks;if(!/[?&]noscorch=1/.test(location.search)){Ks=function(t,e,n,a=7){try{const now=x.t||0;live=live.filter(v=>v>now);let d=a;if(live.length<10)d=Math.max(a,15);live.push(now+d);return K(t,e,n,d)}catch(er){return K(t,e,n,a)}};const R=rt;rt=function(){live=[];return R.apply(this,arguments)};window.__start=rt}}
+;window.__fire={Oa,Df,b4,g4,Zl,It,ii,gi,jr,T};
+;{const NOX=/[?&]xray=1/.test(location.search),NOF=/[?&]oldfire=1/.test(location.search);
+if(!NOF){b4.color.set(1708040);b4.emissive.set(16734746);b4.emissiveIntensity=.06;b4.roughness=1}
+const XM=LM.map(m=>m.clone());if(!NOX)for(const m of LM)m.visible=!1;let xt=0,ft=0;const L0=Le;Le=function(t){L0.apply(this,arguments);try{
+ if(!NOX){xt-=t;if(xt<=0){xt=.5;for(const c of x.chars){if(!c.xr)continue;const me=c===x.player;const m=c.xr.material;if(me&&LM.includes(m)){c.xr.material=XM[LM.indexOf(m)]}else if(!me&&XM.includes(m)){c.xr.material=LM[XM.indexOf(m)]}}}}
+ if(!NOF){ft+=t;let any=!1;for(const e of Oa)if(e.burn>0){any=!0;const k=Math.min(1,e.burn/5);e.g.scale.setScalar(.45+.55*k);if(window.__flame&&We({pos:fe.set(e.x,0,e.z)},60)){let n=t*34*(.35+k);while(n>0){if(Math.random()<n){const a=Math.random()*6.28,d=Math.random()*e.r*.6*(.5+k*.5);__flame.emit(e.x+Math.cos(a)*d,(.5+.9*k)*(.6+Math.random()*.6),e.z+Math.sin(a)*d,(1.6+Math.random()*1.1)*(.55+k*.55))}n-=1}}}if(any)b4.emissiveIntensity=.07+.04*Math.sin(ft*23)+.025*Math.sin(ft*61)}
+}catch(er){window.__fxErr=String(er)}};window.__step=Le}
+;{if(!/[?&]oldfire=1/.test(location.search)){const N=72;
+const tex=gt(64,128,(c,w,h)=>{c.globalCompositeOperation="lighter";for(let i=0;i<26;i++){const f=i/25,y=h*(.82-f*.68),r=w*(.36*(1-f*.82)),a=.16*(1-f*.55);const g=c.createRadialGradient(w/2,y,0,w/2,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.55,`rgba(255,255,255,${a*.55})`);g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.fillRect(0,0,w,h)}},{k:1});
+const mat=new at({map:tex,blending:An,transparent:!0,depthWrite:!1,fog:!1,toneMapped:!1});const geo=new jt(1,1.7);geo.translate(0,.55,0);
+const fm=new Ia(geo,mat,N);fm.frustumCulled=!1;fm.renderOrder=6;fm.count=0;const col=new ue(1,1,1);for(let i=0;i<N;i++)fm.setColorAt(i,col);Ie.add(fm);
+const P=[],D=new Je;
+const emit=(px,py,pz,sz,vx=0,vy=0,vz=0,life)=>{if(P.length>=N)return;P.push({x:px,y:py,z:pz,vx:vx+T(-.25,.25),vy:vy+T(1.5,2.4),vz:vz+T(-.25,.25),s:sz,t:0,l:life||T(.45,.8),ph:Math.random()*6.28})};
+const burst=(px,pz,r,n)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=T(1.5,4)*r*.5;emit(px+Math.cos(a)*r*.3,.3,pz+Math.sin(a)*r*.3,T(1.4,2.4)*Math.min(1.6,r*.55),Math.cos(a)*v,T(0,1.5),Math.sin(a)*v,T(.35,.65))}};
+window.__flame={emit,burst,P,fm,upd:null};
+try{const cp=wt.compileAsync?wt.compileAsync(fm,ut,Ie):null;cp&&cp.catch&&cp.catch(()=>{})}catch(er){}
+const upd=dt=>{let k=0;const q=ut.quaternion;for(let i=0;i<P.length;i++){const p=P[i];p.t+=dt;if(p.t>=p.l)continue;const r=p.t/p.l;p.vy+=dt*1.2;p.x+=(p.vx+Math.sin(p.t*9+p.ph)*.5)*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vx*=1-dt*2.5;p.vz*=1-dt*2.5;
+ const g=Math.min(1,r*7)*(1-r*.55)*p.s;D.position.set(p.x,p.y,p.z);D.quaternion.copy(q);D.scale.set(g*.75,g*(1+r*.6),g*.75);D.updateMatrix();fm.setMatrixAt(k,D.matrix);
+ const f=Math.pow(1-r,1.1)*1.9;if(r<.2)col.setRGB(1*f,.72*f,.28*f);else if(r<.5)col.setRGB(1*f,.5*f,.12*f);else col.setRGB(.8*f,.22*f,.05*f);fm.setColorAt(k,col);P[k]=p;k++}
+ P.length=k;fm.count=k;if(k){fm.instanceMatrix.needsUpdate=!0;fm.instanceColor.needsUpdate=!0}};window.__flame.upd=upd;
+let et=0;const L0=Le;Le=function(t){L0.apply(this,arguments);try{et+=t;
+ for(const c of x.chars){if(c.alive&&c.burnT>0&&We(c,45)&&Math.random()<t*14)emit(c.pos.x+T(-.35,.35),T(.5,1.8),c.pos.z+T(-.35,.35),T(.7,1.1))}
+ for(const n of sa){if(n.k==="fire"&&!n.stuck&&Math.random()<t*40){const o=n.o.position;emit(o.x-n.vx*.03,o.y-.2,o.z-n.vz*.03,T(.8,1.3),-n.vx*.08,-1.2,-n.vz*.08,T(.22,.38))}}
+ const Z=window.__passiveZones;if(Z&&Z.length)for(const z of Z){if(Math.random()<t*10)emit(z.x+T(-1,1)*(z.r||1.5)*.6,.1,z.z+T(-1,1)*(z.r||1.5)*.6,T(.8,1.3))}
+ upd(t)}catch(er){window.__flameErr=String(er)}};window.__step=Le;
+{const R=rf;rf=function(t,e){try{const o=t.o.position;burst(o.x,o.z,t.h.splashR||2.5,14)}catch(er){}return R.apply(this,arguments)}}
+{const R=Gl;Gl=function(a,b,n){try{burst(a,b,n||3,20)}catch(er){}return R.apply(this,arguments)}}
+{const R=rt;rt=function(){P.length=0;fm.count=0;return R.apply(this,arguments)};window.__start=rt}}}
 ;window.__HEROES=tt;
