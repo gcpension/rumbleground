@@ -5568,4 +5568,15 @@ let st=0;const L0=Le;Le=function(t){L0.apply(this,arguments);try{st+=t;
 {const R=rf;rf=function(t,e){try{const o=t.o.position,r=t.h.splashR||2.5;SM(o.x,.6,o.z,6,r*.55);DU(o.x,o.z,7,r*.45,r*1.6)}catch(er){}return R.apply(this,arguments)}}
 {const R=Gl;Gl=function(a,b,n){try{SM(a,.6,b,9,(n||3)*.55);DU(a,b,10,(n||3)*.45,(n||3)*1.7)}catch(er){}return R.apply(this,arguments)}}
 {const R=rt;rt=function(){P.length=0;pm.count=0;return R.apply(this,arguments)};window.__start=rt}}}
+;{if(!/[?&]oldatk=1/.test(location.search)){const AF=window.__atkfx={err:null,n:0};
+ const LEG=/(leg|foot|toes|hips)/i,FC=new Map();
+ const filt=c=>{let n=FC.get(c);if(!n){n=c.clone();n.tracks=n.tracks.filter(k=>!LEG.test(k.name.split(".")[0]));n.name=c.name+"_ub";FC.set(c,n)}return n};
+ const Y0=Ys;Ys=function(t,e){const r=Y0.apply(this,arguments);try{if(e&&e.sp!=="spin"&&e.atk!=="2H_Melee_Attack_Spin"){const a=r.mixer.clipAction(filt(r.A.atk.getClip()));a.setLoop(jc,1);a.clampWhenFinished=!0;r._full=r.A.atk;r._ub=a}}catch(er){AF.err=String(er)}return r};
+ const T0=Ta;Ta=function(an,e){try{if(an._ub){const standing=an.w&&an.w[0]>.6;const use=standing?an._full:an._ub,other=standing?an._ub:an._full;if(an.A.atk!==use){other.setEffectiveWeight(0);other.stop();an.A.atk=use}}
+  const k=e.melee?.8:.72;const e2=Object.create(e);e2.atkTS=e.atkTS*k;return T0.call(this,an,e2)}catch(er){AF.err=String(er);return T0.apply(this,arguments)}};
+ const REL={rogue:.08,sniper:.12,mage:.12,barbarian:.14,bomber:.14};let cur=null;
+ const J0=Jn;Jn=function(t){cur=t;try{return J0.apply(this,arguments)}finally{cur=null;try{if(t.hero&&t.hero.melee&&t.pend>0)t.pend=Math.max(t.pend,.17)}catch(er){}}};
+ const P0=Jp;Jp=function(t,e,n,a,i){const d=cur===t&&t.hero?REL[t.hero.id]:0;if(!d)return P0.apply(this,arguments);const args=arguments,self=this;AF.n++;Vn(d,()=>{if(!t.alive||x.over)return;try{P0.apply(self,args)}catch(er){AF.err=String(er)}});const v=t.pos.clone();v.set(t.pos.x+e*1.05-n*.32,1.5,t.pos.z+n*1.05+e*.32);return v};
+ const C0=Ct;Ct=function(t,e,n,a){const r=C0.apply(this,arguments);try{if(r&&n&&n.hero&&n!==t&&(n.hero.melee||e>=30)){t.hs=Math.max(t.hs||0,e>=30?.09:.06);n.hs=Math.max(n.hs||0,.07)}}catch(er){}return r};
+ const L0=Le;Le=function(t){L0.apply(this,arguments);try{for(const c of x.chars){const m=c.an&&c.an.mixer;if(!m)continue;if(c.hs>0){c.hs-=t;m.timeScale=.06}else if(m.timeScale!==1)m.timeScale=1}}catch(er){AF.err=String(er)}};window.__step=Le}}
 ;window.__HEROES=tt;
