@@ -5400,4 +5400,23 @@ for(let i=zones.length-1;i>=0;i--){const z=zones[i];z.life-=d;z.tick-=d;if(z.lif
 if(We({pos:fe.set(z.x,0,z.z)},60)&&Math.random()<d*22)try{mw(z.x+T(-1.3,1.3),T(.2,.9),z.z+T(-1.3,1.3),T(.7,1.2))}catch{}
 if(z.tick<=0){z.tick=.5;for(const c of x.chars)c.alive&&c.team!==z.team&&Math.hypot(c.pos.x-z.x,c.pos.z-z.z)<1.8&&Ct(c,7,z.src,!0)}}
 rageT-=d;if(rageT<=0){rageT=.3;for(const c of x.chars)c.alive&&c.hero&&c.hero.id==="barbarian"&&c.hp<c.hero.hp*.4&&We(c,40)&&Ma(fe.set(c.pos.x,1.4,c.pos.z),16733242,3,.6,.6,.5)}}catch(er){window.__passive.err=String(er)}};window.__step=Le;window.__passiveZones=zones}}
+;{/* storm 11/12: from minute 1 a purple storm closes in from the map edges until the last 30 s; standing in it hurts. Brawl: closes on all sides to a small arena. Flags: sides only, bases stay safe. Not in soccer/basketball. ?nostorm=1 disables. */
+const OFF=/[?&]nostorm=1/.test(location.search),S={on:!1,x0:30,z0:50,hx:30,hz:50,tick:0,warned:!1,botT:0};window.__storm=S;let walls=null,tint=null,lastT=null;
+const mkWalls=()=>{let BG=null,BM=null;Ie.traverse(o=>{!BG&&o.isMesh&&o.geometry&&(BG=o.geometry.constructor);!BM&&o.isMesh&&o.material&&o.material.type==="MeshBasicMaterial"&&(BM=o.material.constructor)});if(!BG||!BM)return null;
+const g=new BG;const P=new Float32Array([-.5,0,0,.5,0,0,.5,1,0,-.5,1,0]);let BA=null;Ie.traverse(o=>{!BA&&o.isMesh&&o.geometry&&o.geometry.attributes.position&&(BA=o.geometry.attributes.position.constructor)});g.setAttribute("position",new BA(P,3));const U=new BA(new Float32Array([0,0,1,0,1,1,0,1]),2);g.setAttribute("uv",U);g.setIndex([0,1,2,0,2,3]);
+const m=new BM({color:9059583,transparent:!0,opacity:.32,depthWrite:!1,side:2,fog:!1});const L=[];for(let i=0;i<4;i++){const w=new le(g,m);w.frustumCulled=!1;w.renderOrder=5;w.visible=!1;Ie.add(w);L.push(w)}return{L,m}};
+const place=()=>{if(!walls)walls=mkWalls();if(!walls)return;const H=16,[a,b,c,d]=walls.L;const vis=S.on;for(const w of walls.L)w.visible=vis;if(!vis)return;
+a.position.set(0,0,-S.hz);a.rotation.set(0,0,0);a.scale.set(S.hx*2,H,1);b.position.set(0,0,S.hz);b.rotation.set(0,0,0);b.scale.set(S.hx*2,H,1);
+c.position.set(-S.hx,0,0);c.rotation.set(0,Math.PI/2,0);c.scale.set(S.hz*2,H,1);d.position.set(S.hx,0,0);d.rotation.set(0,Math.PI/2,0);d.scale.set(S.hz*2,H,1);walls.m.opacity=.26+.08*Math.sin(x.t*3)};
+const out=c=>Math.abs(c.pos.x)>S.hx||Math.abs(c.pos.z)>S.hz;
+const L0=Le;Le=function(dt){L0(dt);try{const play=x.mode==="play"&&!OFF&&(x.gm===0||x.gm===1)&&!x.arena;if(!play){if(S.on){S.on=!1;place();tint&&(tint.style.opacity=0)}lastT=null;S.warned=!1;return}
+const d=lastT==null?0:Math.max(0,Math.min(.1,x.t-lastT));lastT=x.t;const el=vf-x.time,k=x.ot?1:Math.max(0,Math.min(1,(el-60)/(vf-90)));
+if(el>=52&&!S.warned){S.warned=!0;Kt("STORM INCOMING!","#c58cff","The map starts closing in")}
+S.on=el>=60||x.ot;const minX=x.gm===1?10:12,minZ=x.gm===1?20:47;S.hx=S.x0-(S.x0-minX)*k;S.hz=S.z0-(S.z0-minZ)*k;place();
+if(!S.on||!d)return;
+if(!tint){tint=document.createElement("div");tint.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;box-shadow:inset 0 0 120px 40px rgba(140,60,255,.75)";document.body.appendChild(tint)}
+const me=x.player;tint.style.opacity=me&&me.alive&&out(me)?1:0;
+S.tick-=d;if(S.tick<=0){S.tick=.5;if(!z.on||z.host)for(const c of x.chars)c.alive&&!c.boss&&out(c)&&(Ct(c,9,null,!0),c===me&&Pn(fe.set(c.pos.x,3.9,c.pos.z),"STORM!","#c58cff"))}
+S.botT-=d;if(S.botT<=0){S.botT=.25;for(const c of x.chars){if(!c.alive||c.net||c.isPlayer&&!x.auto)continue;if(Math.abs(c.pos.x)>S.hx-1.5||Math.abs(c.pos.z)>S.hz-1.5){const tx=Math.max(-S.hx+3,Math.min(S.hx-3,c.pos.x))*.7,tz=Math.max(-S.hz+3,Math.min(S.hz-3,c.pos.z))*.85;try{$t(c,tx,tz);c.thinkT=Math.max(c.thinkT||0,.6)}catch{}}}}
+if(Math.random()<d*14&&We(me||{pos:fe.set(0,0,0)},80))try{const side=Math.random()*4|0,u=Math.random()*2-1,px=side<2?u*S.hx:(side===2?-S.hx:S.hx),pz=side<2?(side?S.hz:-S.hz):u*S.hz;Ma(fe.set(px,T(.5,6),pz),9059583,2,.8,.7,.6)}catch{}}catch(er){window.__storm.err=String(er)}};window.__step=Le}
 ;window.__HEROES=tt;
