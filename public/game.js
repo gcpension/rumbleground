@@ -5480,4 +5480,15 @@ for(const c of x.chars){if(!c.alive){c._wind=0;continue}if(has(c,"unstop")){c.st
 if(has(c,"camo")){const p=c._lp||(c._lp={x:c.pos.x,z:c.pos.z});Math.hypot(c.pos.x-p.x,c.pos.z-p.z)<.05?c._still=(c._still||0)+d:c._still=0;p.x=c.pos.x;p.z=c.pos.z}}
 const Z=window.__passiveZones;if(Z)for(const z of Z)z.src&&has(z.src,"inferno")&&!z._inf&&(z._inf=1,z.life+=2);
 for(let i=dots.length-1;i>=0;i--){const o=dots[i];o.left-=d;o.tick-=d;if(o.left<=0||!o.t.alive){dots.splice(i,1);continue}if(o.tick<=0){o.tick=.5;(!z.on||z.host)&&Ct(o.t,3,o.src,!0);We(o.t,40)&&Ma(fe.set(o.t.pos.x,1.5,o.t.pos.z),6608448,2,.4,.6,.5)}}}catch(er){__star.err=String(er)}};window.__step=Le}}
+;{const st=document.createElement("style");st.id="rgScroll";st.textContent=`
+html #mcol>.pg.sheet,html.rui #mcol>.pg.sheet,html.rui #shopS,html.rui #moreS,html.rui #questS,#shopS,#moreS,#questS,#esheet{min-height:0;flex:0 1 auto;max-height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none}
+#shopS,#moreS{max-height:calc(100% - 4px)}
+#mcol>.pg.sheet::-webkit-scrollbar,#shopS::-webkit-scrollbar,#moreS::-webkit-scrollbar{display:none}
+#mcol>.pg.sheet>*,#shopS>*,#moreS>*{flex-shrink:0}
+html #moreS>#moreC{overflow-y:auto;min-height:0;flex:0 1 auto;touch-action:pan-y;overscroll-behavior:contain}
+#pickB,#playB2,#moreX,#shopX{position:sticky;bottom:0;z-index:4}
+#pickB,#playB2{box-shadow:0 5px 0 var(--ink),0 -10px 14px 6px rgba(24,36,90,.9)}
+@media (max-height:780px) and (max-aspect-ratio:11/10){.rhero{height:78px!important}}
+@media (max-height:640px) and (max-aspect-ratio:11/10){.rhero{display:none}}
+`;document.head.appendChild(st)}
 ;window.__HEROES=tt;
