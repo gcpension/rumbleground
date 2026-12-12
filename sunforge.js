@@ -1,0 +1,221 @@
+// Sunforge preview. Missiles still use the game's existing movement, pooling and collision code.
+function sunforgeFire(){
+ const plane=new jt(1,1);
+ const clock={value:0};
+ const comet=new Qt({transparent:true,side:Vt,depthWrite:false,uniforms:{clock},
+ vertexShader:`
+ varying vec2 vUv;
+ void main(){
+   vUv=uv;
+   vec4 center=modelViewMatrix*vec4(0.,0.,0.,1.);
+   vec3 aim=modelViewMatrix[2].xyz;
+   vec2 dir=normalize(aim.xy+vec2(.0001,0.));
+   vec2 lateral=vec2(-dir.y,dir.x);
+   float stretch=clamp(length(aim.xy),.58,1.36);
+   center.xy+=dir*(uv.x-.80)*8.3*stretch+lateral*(uv.y-.5)*3.15*length(aim);
+   gl_Position=projectionMatrix*center;
+ }`,
+ fragmentShader:`
+ varying vec2 vUv;
+ uniform float clock;
+ void main(){
+   vec2 p=(vUv-vec2(.8,.5))*vec2(8.3,3.15);
+   float tail=clamp(-p.x/6.5,0.,1.);
+   float t=clock*13.;
+   float w=sin(4.2*p.x+t)+.44*sin(p.x*8.2+1.64*t);
+   float dy=p.y-(.05+.115*tail)*w;
+   float dist=length(p);
+   float hot=1.-smoothstep(.25,.51,dist+.025*w);
+   float shell=1.-smoothstep(.49,.60,dist+.04*w);
+   float taper=pow(1.-tail,1.65);
+   float width=taper*(.48+.09*w);
+   float stream=(1.-smoothstep(width*.45,width+.045,abs(dy)))*smoothstep(-6.4,-4.,p.x)*(1.-smoothstep(-.4,.24,p.x));
+   float twist=sin(t*.55+p.x*2.9);
+   float thread=abs(abs(dy+.14*twist)-(.48+.23*twist)*(1.-tail*.6));
+   float ribbon=(1.-smoothstep(.018,.075,thread))*smoothstep(-5.6,-1.2,p.x)*(1.-smoothstep(-.2,.24,p.x));
+   float aura=exp(-dist*1.78)*1.3+exp(-abs(dy)*2.7)*taper*.61*(1.-smoothstep(-.3,.55,p.x));
+   float spark=0.;
+   for(int j=0;j<12;j++){
+     float i=float(j),age=fract(.31*i+clock*(1.35+.037*i));
+     vec2 delta=p-vec2(-age*5.8,sin(76.1*i)*(.29+age*1.05)+age*.14);
+     spark+=max(0.,1.-length(delta*vec2(5.,19.)))*(1.-age);
+   }
+   float edge=max(shell,stream);
+   vec3 color=mix(vec3(1.,.045,.002),vec3(1.,.29,.008),edge);
+   color=mix(color,vec3(1.,.82,.065),max(hot,max(ribbon,stream*stream*(1.-tail))));
+   color=mix(color,vec3(1.,1.,.87),max(1.-smoothstep(.14,.34,dist),clamp(spark*2.,0.,1.)));
+   float alpha=clamp(max(edge,max(ribbon,spark*2.))+aura*.68,0.,1.);
+   alpha*=1.-smoothstep(1.32,1.57,abs(p.y));
+   alpha*=1.-smoothstep(1.15,1.65,p.x);
+   gl_FragColor=vec4(color*1.28,alpha);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+ }`});
+ const old=Jp;
+ Jp=function(actor,...args){
+  const r=old(actor,...args);
+  if(actor.hero.proj!=="fire")return r;
+  const shot=sa[sa.length-1];
+  if(!shot||shot.k!=="fire")return r;
+  const obj=shot.o;
+  if(!obj.userData.comet){
+   const sprite=new le(plane,comet);sprite.frustumCulled=false;sprite.renderOrder=8;
+   obj.children.forEach((child,i)=>{if(i===0||i===1||i===3||child===obj.userData.hl)child.visible=false});
+   obj.add(sprite);obj.userData.comet=sprite;
+  }
+  obj.userData.tg.material.color.set(0xff8522);
+  return r;
+ };
+ const step=Le;
+ Le=function(dt){const result=step.apply(this,arguments);clock.value=x.t;return result};
+ window.__step=Le;
+ const blast=rf;
+ rf=function(shot,...args){
+  const p=shot.o.position;
+  if(We({pos:p},38)){
+   tn(p.x,p.z,0xffb22b,.32,2.65,.24,1.5);
+   for(let i=0;i<10;i++){
+    const a=i*2.4+x.t,s=3.5+i*.48;
+    It.emit(p.x,1,p.z,Math.cos(a)*s,1.6+i*.55,Math.sin(a)*s,.34,.23,.015,2.6,1.15,.065,1,9);
+   }
+  }
+  return blast.call(this,shot,...args)
+ };
+}
+
+// Procedural low-poly meshes. Flat, beveled faces share a single draw per scenery batch.
+function sfBuilder(){
+ const pos=[],rgb=[],tau=2*Math.PI;
+ const mul=(c,f)=>c.map(v=>v*f);
+ function tri(a,b,c,tint,shade=1){
+  pos.push(...a,...b,...c);const q=mul(tint,shade);rgb.push(...q,...q,...q);
+ }
+ function turn(x,y,z,profile,count=12,rotate=0){
+  const p=(j,[h,r])=>[x+Math.cos(j*tau/count+rotate)*r,y+h,z+Math.sin(j*tau/count+rotate)*r];
+  for(let i=1;i<profile.length;i++)for(let j=0;j<count;j++){
+   const u=profile[i-1],v=profile[i],a=p(j,u),b=p(j+1,u),c=p(j,v),d=p(j+1,v);
+   const col=mul(v[2],.91+.03*((j*7)%5));
+   if(u[1])tri(a,c,b,col);if(v[1])tri(b,c,d,col)
+  }
+ }
+ function mesh(){
+  const g=new zt();g.setAttribute("position",new et(pos,3));g.setAttribute("color",new et(rgb,3));g.computeVertexNormals();g.computeBoundingSphere();
+  const obj=new le(g,new ct({vertexColors:true,roughness:.81,metalness:.025,side:Vt,envMapIntensity:.28}));
+  obj.receiveShadow=true;return obj
+ }
+ return {tri,turn,mesh,mul}
+}
+function sfPalace(parent){
+ const {turn,tri,mesh}=sfBuilder();
+ const milk=[1,.75,.42],tile=[.025,.18,.62],gold=[1,.49,.036],cool=[.054,.095,.21],base=[.64,.34,.16];
+ // Keep the skyline beyond the collision boundary on the far bank.
+ for(const [cx,cz,w,h] of [[13,-60,6,15],[5,-57,3.4,12],[21,-57,3.4,12],[0,-61,2.4,16],[26,-61,2.4,16],[13,-68,4.5,20]]){
+  turn(cx,0,cz,[[0,w],[h*.56,w,milk],[h*.56+.18,w*1.06,gold],[h*.56+.45,w,milk],[h-1,w,milk],[h-.65,w*1.12,base],[h-.38,w*1.12,gold],[h,w*1.18,milk],[h+.35,w*1.18,gold],[h+.55,w*1.1,tile],[h+2,w*.83,tile],[h+2.18,w*.85,gold],[h+w*1.34+1,.36,tile],[h+w*1.34+1.36,.47,gold],[h+w*1.34+3,0,gold]],16);
+  for(let j=0;j<16;j++){
+   const a=(j+.5)*Math.PI/8,F=(u,v)=>[cx+Math.cos(a)*w-Math.sin(a)*u,h+v,cz+Math.sin(a)*w+Math.cos(a)*u],d=w*.078;
+   tri(F(-d,-3.2),F(d,-3.2),F(d,-1.7),cool);tri(F(-d,-3.2),F(d,-1.7),F(-d,-1.7),cool);tri(F(-d,-1.7),F(d,-1.7),F(0,-1.28),cool)
+  }
+ }
+ parent.add(mesh())
+}
+function sfGroves(parent,layout){
+ const {turn,tri,mesh,mul}=sfBuilder(),rand=FR(82231),tau=Math.PI*2;
+ const ochre=[.54,.29,.093],pebble=[.68,.425,.23];
+ for(const [px,pz] of layout.trees){
+  for(const sign of [1,-1]){
+   const X=px*sign,Z=pz*sign;
+   if(Math.abs(X)>22||Math.abs(Z)>25)continue;
+   for(let i=0;i<8;i++){
+    const a=i*2.39,r=1+rand(),cx=X+Math.cos(a)*r,cz=Z+Math.sin(a)*r;
+    if(i%4===0){const k=.32+rand()*.39;turn(cx,0,cz,[[-.06,k],[.31*k,k,ochre],[.7*k,.74*k,pebble],[.8*k,.52*k,[.89,.63,.35]],[.8*k,0,pebble]],6,a)}
+    for(let j=0;j<9;j++){
+     const u=j*2.39+i,c=Math.cos(u),s=Math.sin(u),l=.45+.58*rand(),y=.2+rand()*.69;
+     const pt=(along,side,h)=>[cx+l*along*c-side*s,h,cz+l*along*s+side*c];
+     const start=pt(0,0,.03),tip=pt(1,0,y*.81),mid=pt(.54,0,y*1.18),tint=[.026+rand()*.145,.265+.36*rand(),.047];
+     for(const side of [-1,1]){
+      const b=pt(.49,.21*side,y*.89),d=pt(.82,.145*side,y*.94);
+      tri(start,b,mid,tint,side>0?.54:.72);tri(mid,b,d,tint,side>0?.92:1.17);tri(mid,d,tip,mul(tint,1.27))
+     }
+    }
+   }
+   // Split leaflets arch over the original flexible canopy.
+   for(let j=0;j<11;j++){
+    const a=j*tau/11+.08*rand(),c=Math.cos(a),s=Math.sin(a),l=1.7+rand()*.8;
+    const high=j%3===0?1.1:0;
+    const point=(v,d)=>[X+c*l*v-s*d,4.26+Math.sin(v*2.9)*.78+high*v-1.24*v*v-Math.abs(d)*.44,Z+s*l*v+c*d];
+    const green=[.05+rand()*.07,.29+rand()*.23,.024];
+    for(let k=0;k<8;k++){
+     const v=k/8,b=.45*Math.sin(.17+v*2.84);
+     for(const dir of [-1,1]){
+      const A=point(v,0),B=point(v+.13,0),C=point(v+.15,dir*b),D=point(v+.24,dir*b*.84);
+      tri(A,C,B,green,.7+v);tri(B,C,D,[green[0]+.12,green[1]+.14,.035],.88+v*.42)
+     }
+    }
+   }
+  }
+ }
+ const plants=mesh();parent.add(plants)
+}
+function sfCasks(){
+ const {turn,tri,mesh}=sfBuilder(),box=Vr.barrel_large;
+ const h=(box.max.y-box.min.y)/2,r=Math.max(box.max.z-box.min.z,box.max.x-box.min.x)*.5;
+ const red=[.63,.034,.017],iron=[.039,.055,.094],edge=[.18,.22,.28],gold=[.92,.52,.14];
+ const profile=[[-1,.82],[-.93,.88],[-.58,.954],[0,1],[.58,.954],[.93,.88],[1,.82]];
+ for(let j=0;j<18;j++){
+  const a=j*Math.PI/9;
+  const point=(q,y,w)=>[Math.cos(a+q)*w*r,y*h,Math.sin(a+q)*w*r];
+  for(let k=1;k<profile.length;k++){
+   const lo=profile[k-1],hi=profile[k];
+   const P=(off,scale=1)=>[point(off,lo[0],lo[1]*scale),point(off,hi[0],hi[1]*scale)];
+   for(const [u,v,w,shade] of [[0,.016,.97,.34],[.016,.304,1,.88],[.304,Math.PI/9,1,1.19]]){
+    const [A,B]=P(u,w),[C,D]=P(v,v===Math.PI/9?.97:1);
+    tri(A,B,C,red,shade*(.86+.09*(j%4)));tri(B,D,C,red,shade*(.86+.09*(j%4)))
+   }
+  }
+  tri([0,h,0],point(Math.PI/9,1,.82),point(0,1,.82),red,.9+.04*(j%3))
+ }
+ for(const sign of [-1,1]){
+  turn(0,h*sign*.65,0,[[-.105*h,r*.895],[-.09*h,r*.995,iron],[-.066*h,r*1.004,edge],[.067*h,r*1.004,iron],[.086*h,r*.998,edge],[.099*h,r*.89,iron]],24);
+  for(let j=0;j<10;j++){
+   const a=j*Math.PI*.2;
+   turn(r*Math.cos(a),h*sign*.65,r*Math.sin(a),[[-.047,0],[0,.058,gold],[.047,0,gold]],5)
+  }
+ }
+ const barrel=mesh();
+ for(const item of Ga){const m=item.g.children[0];m.geometry=barrel.geometry;m.material=barrel.material}
+}
+
+function sfStart(){
+ const params=new URLSearchParams(location.search);
+ if(params.get("oasis")!=="1"||params.get("v")==="6")return;
+ const map=ki.findIndex(m=>m.n==="Sunken Canyon"),layout=window.__newMaps.IDX[map];
+ layout.trees=layout.trees.map(([x,z])=>x===8&&z===8?[7,8]:x===18&&z===6?[19,6]:[x,z]);
+ layout.barrels[0]=[17.4,9];layout.barrels[1]=[8.4,9];
+ layout.crates[0]=[10,13];
+ const prior=rt;
+ sunforgeFire();sfCasks();
+ rt=function(){
+  const result=prior.apply(this,arguments);
+  if(x.map!==map||z.on||x.gm!==1)return result;
+  const parent=window.__rgL.c.g[map];
+  if(!parent.userData.sf){
+   sfGroves(parent,layout);sfPalace(parent);parent.userData.sf=true;
+  }
+  // Keep the near bank open and give opponents clear approaches.
+  let count=0;
+  for(const c of x.chars)if(c!==x.player){
+   const [px,pz]=c.team===0?[6,22]:count++===0?[10,4]:[16,-8];
+   if(!Ya(px,pz,ai)){c.pos.set(px,0,pz);c.g.position.copy(c.pos)}
+  }
+  Object.assign(f4[3],{h:[8.85,10],b:[17.8,14],a:[9,5]});
+  Object.assign(Pr,{h:8.85,b:17.8,a:9});
+  St.set(x.player.pos.x,1.25,x.player.pos.z-9*Qc);ut.fov=52;ut.updateProjectionMatrix();
+  On.intensity=3.05;Il.intensity=1.02;On.color.set(0xffebd5);
+  Ie.fog.color.set(0xbceaff);Ie.fog.near=46;Ie.fog.far=161;
+  if(aa){aa.uniforms.uSharp.value=.65;aa.uniforms.uSat.value=1.11;aa.uniforms.uVig.value=.14}
+  if(x.player.g.children[2]?.material?.color)x.player.g.children[2].material.color.set(0xffbe31);
+  window.sunforge=()=>({shots:sa.filter(s=>s.k==="fire"&&s.owner===x.player&&s.o.userData.comet).map(s=>[s.o.position.x,s.o.position.z]),dpr:Se.dpr});
+  return result
+ };
+}
+sfStart();
