@@ -6554,7 +6554,7 @@ if(new URLSearchParams(location.search).get("nobackdrop")!=="1"){
  const m=new le(geo,mat);m.position.set(0,HH/2-14,0);m.rotation.y=window.__bdRot!=null?window.__bdRot:Math.PI*.5;m.renderOrder=-5;m.frustumCulled=!1;m.name="rgBackdrop";m.visible=!1;Ie.add(m);
  new po().loadAsync("assets/ui/backdrop.webp").then(t=>{t.colorSpace=un;t.anisotropy=4;mat.map=t;mat.needsUpdate=!0;m.visible=!0}).catch(e=>console.warn("backdrop",e));
  const outer=new Set();let scanned=null;function scan(){outer.clear();Ie.traverse(q=>{if(!q.isMesh||q===m)return;if(q.material===mk||(q.material===Ky&&!q.castShadow))outer.add(q)});scanned=Hr}
- const o=Le;Le=function(d){o(d);const on=!!mat.map&&Hr===0;m.visible=on;if(scanned!==Hr||!outer.size)scan();for(const q of outer){if(on){if(!q.userData.rgBd){q.userData.rgBd=1;q.userData.rgVis=q.visible}q.visible=!1}else if(q.userData.rgBd){q.visible=q.userData.rgVis;q.userData.rgBd=0}}};window.__step=Le;
+ const o=Le;Le=function(d){o(d);const on=!!mat.map&&(Hr===0||Hr===2);m.visible=on;if(scanned!==Hr||!outer.size)scan();for(const q of outer){if(on){if(!q.userData.rgBd){q.userData.rgBd=1;q.userData.rgVis=q.visible}q.visible=!1}else if(q.userData.rgBd){q.visible=q.userData.rgVis;q.userData.rgBd=0}}};window.__step=Le;
  (window.__rgCrit||(window.__rgCrit={})).backdrop=m;
 }}
 
@@ -6592,4 +6592,16 @@ if(new URLSearchParams(location.search).get("oldfireball")!=="1"){
    f.trail.position.copy(pos).addScaledVector(v1,-TL/2+.25*sc);f.trail.scale.set(1,sc,1)}
   for(const [p,f] of live)if(!seen.has(p)){live.delete(p);put(f);if(p.o.userData.rgHid){p.o.children.forEach(ch=>{ch.visible=!0});p.o.userData.rgHid=0}}};
  window.__step=Le;
+}}
+
+;{/* the palace at both ends of the arena: big painted castle panel, close and centred, like the reference shot */
+const bd=window.__rgCrit&&window.__rgCrit.backdrop;
+if(bd&&new URLSearchParams(location.search).get("nocastle")!=="1"){
+ const R=118,SPAN=1.25,AR=864/1536,HH=R*SPAN*AR,Y0=-7;
+ const mat=new at({transparent:!0,depthWrite:!1,fog:!1,side:1,color:16777215});mat.userData.noAO=!0;
+ const mk2=th=>{const g=new dt(R,R,HH,48,1,!0,th-SPAN/2,SPAN);const m=new le(g,mat);m.position.y=Y0+HH/2;m.renderOrder=-4;m.frustumCulled=!1;m.visible=!1;Ie.add(m);return m};
+ const A=mk2(Math.PI),B=mk2(0);
+ new po().loadAsync("assets/ui/backdrop_castle.webp").then(t=>{t.colorSpace=un;t.anisotropy=8;t.wrapS=Aa;t.repeat.x=-1;t.offset.x=1;mat.map=t;mat.needsUpdate=!0}).catch(e=>console.warn("castle",e));
+ const o=Le;Le=function(d){o(d);const on=!!mat.map&&bd.visible;A.visible=B.visible=on};window.__step=Le;
+ window.__rgCrit.castle=[A,B];
 }}
