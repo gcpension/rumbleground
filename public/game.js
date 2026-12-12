@@ -5993,7 +5993,7 @@ html.sb4 #passS .pf span,html.sb4 #passS .pv span{color:#fff!important;-webkit-t
    ${tb&&tb.offsetParent!==null||tb&&getComputedStyle(tb).display!=="none"?`<button class="bbtn tal" data-a="tal">${esc(tb.textContent)}</button>`:""}
    <div class="hros">${ch.map(b=>`<button class="hrc ${b.classList.contains("on")?"on":""} ${b.classList.contains("lock")?"lock":""}" data-i="${b.dataset.i}"><div class="ring"><div class="pic" style="background-image:url(${$("img",b).getAttribute("src")})"></div></div>${b.classList.contains("lock")?'<span class="lk">🔒</span>':`<span class="hlb rpt">${esc(($(".mb",b)||{}).textContent)}</span>`}<b class="rpt">${esc($("b",b).textContent)}</b></button>`).join("")}</div>`;
   const fb=$(".foot .gbtn",HP);fb.textContent=pb?pb.textContent:"Select";fb.style.display=pb&&getComputedStyle(pb).display==="none"?"none":""};
- HP.addEventListener("click",e=>{const t=e.target.closest("[data-a],[data-i],[data-ab]");if(!t)return;
+ window.__hR=hRender;HP.addEventListener("click",e=>{const t=e.target.closest("[data-a],[data-i],[data-ab]");if(!t)return;
   if(t.dataset.i!==undefined){const b=$(`#chips button[data-i="${t.dataset.i}"]`);b&&b.click()}else if(t.dataset.ab!==undefined){const b=$(`#abbs button[data-k="${t.dataset.ab}"]`);b&&b.click()}
   else{const a=t.dataset.a;if(a==="back"){const b=$("#heroBack");b&&b.click()}else if(a==="pick"){const b=$("#pickB");b&&b.click()}else if(a==="weap"){const b=$("#heroW");b&&b.click()}else if(a==="tal"){const b=$("#talB");b&&b.click()}}
   setTimeout(hRender,60);setTimeout(hRender,300)});
@@ -6006,14 +6006,14 @@ html.sb4 #passS .pf span,html.sb4 #passS .pv span{color:#fff!important;-webkit-t
   const cards=$$(".wcard",ws).map(c=>{const r=(c.className.match(/\br(\d)\b/)||[0,0])[1],b=$("button",c),eq=b&&b.classList.contains("eq"),own=b&&b.classList.contains("blue");const fx=$("em",c);
    return`<div class="wc r${r} ${c.classList.contains("on")?"on":""}"><div class="in"><div class="art">${$(".wic",c).outerHTML}</div><span class="rr">${esc($("small",c).textContent).toUpperCase()}</span><b>${esc($("b",c).textContent)}</b><p>${esc(fx?fx.textContent:($("span",c)||{}).textContent)}</p>${b?`<button class="bt ${eq?"grn eqd":own?"bbtn":"gbtn"}" data-wt="${b.dataset.wt||""}" ${b.disabled?"disabled":""}>${eq?"Equipped":b.innerHTML}</button>`:""}</div></div>`}).join("");
   $("#spB").innerHTML=`<div class="tabs"><button class="gbtn on">Weapons</button><button class="bbtn" data-a="ups">Upgrades</button></div><div class="hs">${hs}</div><div class="sec"><span class="rib rpt">Featured</span></div>${tk}<div class="sec"><span class="rib ribB rpt">Armory</span></div><div class="grid">${cards}</div>`};
- SP.addEventListener("click",e=>{const t=e.target.closest("[data-a],[data-hh],[data-wt]");if(!t)return;
+ window.__sR=sRender;SP.addEventListener("click",e=>{const t=e.target.closest("[data-a],[data-hh],[data-wt]");if(!t)return;
   if(t.dataset.hh){const b=$(`#wshop .whs button[data-hh="${t.dataset.hh}"]`);b&&b.click()}
   else if(t.dataset.wt!==undefined&&t.dataset.wt!==""){const b=$(`#wshop [data-wt="${t.dataset.wt}"]`);b&&b.click()}
   else if(t.dataset.a==="close"){SP.classList.remove("show");const x=$("#shopX")||$("#shopS .btn.big")||$("#shopS button.line");const o=$("#shop");o&&o.classList.remove("show");x&&x.click()}
   else if(t.dataset.a==="ups"){SP.classList.remove("show");SP.dataset.ups=1;const u=$('#shopTabs button[data-t="u"]');u&&u.click()}
   setTimeout(sRender,60);setTimeout(sRender,450)});
  /* show/hide with the original screens */
- setInterval(()=>{try{const m=$("#menu"),hOn=m&&m.classList.contains("show")&&m.dataset.page==="heroes";if(hOn!==HP.classList.contains("show")){HP.classList.toggle("show",hOn);hOn&&hRender()}else if(hOn&&!HP.dataset.t){}
+ setInterval(()=>{try{if(window.__rg5)return;const m=$("#menu"),hOn=m&&m.classList.contains("show")&&m.dataset.page==="heroes";if(hOn!==HP.classList.contains("show")){HP.classList.toggle("show",hOn);hOn&&hRender()}else if(hOn&&!HP.dataset.t){}
   const so=$("#shop"),sOn=!!so&&so.classList.contains("show")&&!SP.dataset.ups&&!$("#passO.show")&&!($("#moreO")&&$("#moreO").classList.contains("show"));if(sOn!==SP.classList.contains("show")){SP.classList.toggle("show",sOn);if(sOn){const w=$('#shopTabs button[data-t="w"]');w&&!w.classList.contains("on")&&w.click();sRender()}}
   if(so&&!so.classList.contains("show"))delete SP.dataset.ups}catch(e){window.__pg2Err=String(e)}},150);
 }}
@@ -6066,6 +6066,7 @@ html.pgr-on #bnav{visibility:hidden}
   <div class="ladder">${Xi.map((e,i)=>`<div class="tier glass rpt ${i===t?"on":""} ${i>t?"lk":""}"><img src="assets/lg_${LN[i]}.png">${e[0]}<small>${e[1]}+</small></div>`).join("")}</div>
   <div class="glass rw rpt"><img src="assets/rw2_chest_gold.png"><div>Season reward<span>End the season in ${Xi[t][0]} to get ${rew} coins. Higher league = bigger reward.</span></div></div></div>`;
   const L=$(".ladder",LP),on=$(".tier.on",LP);on&&(L.scrollLeft=on.offsetLeft-120)};
+ window.__lR=lRender;
  /* ===== PAGER ===== */
  const PAGES=[["shop","Shop","assets/rw2_chest_gold.png"],["heroes","Heroes","assets/pt_knight.jpg"],["home","Battle","assets/ui_n_play.webp"],["league","League","assets/lg_gold.png"],["events","Events","assets/pt_barbarian.jpg"]];
  const P=document.createElement("nav");P.id="pgr";P.innerHTML=PAGES.map(p=>`<button data-p="${p[0]}"><img src="${p[2]}" style="${p[0]==="heroes"||p[0]==="events"?"border-radius:12px":""}"><span>${p[1]}</span></button>`).join("");document.body.appendChild(P);
@@ -6078,18 +6079,92 @@ html.pgr-on #bnav{visibility:hidden}
   setTimeout(()=>{const el=p==="shop"?SP:p==="heroes"?HP:p==="league"?LP:p==="events"?EV:null;if(el&&dir){el.classList.remove("slide-l","slide-r");void el.offsetWidth;el.classList.add(dir>0?"slide-l":"slide-r")}},60)};
  P.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const a=PAGES.findIndex(q=>q[0]===cur),n=PAGES.findIndex(q=>q[0]===b.dataset.p);try{oe.ui()}catch(er){}go(b.dataset.p,n-a)});
  LP.addEventListener("click",e=>{if(e.target.closest("[data-a=home]"))go("home",-1)});
- const lb=$("#lgB");if(lb)lb.addEventListener("click",e=>{if(!document.documentElement.classList.contains("pgr-on"))return;e.stopImmediatePropagation();go("league",1)},true);
+ const lb=$("#lgB");if(lb)lb.addEventListener("click",e=>{if(window.__rg5||!document.documentElement.classList.contains("pgr-on"))return;e.stopImmediatePropagation();go("league",1)},true);
  /* swipe */
  let sx=0,sy=0,st0=0,ok=0;
  window.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st0=Date.now();ok=P.classList.contains("show")&&!e.target.closest(".ladder,.hs,#rp,input,#chips,.whs")},{passive:true});
- window.addEventListener("touchend",e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-st0>700)return;
+ window.addEventListener("touchend",e=>{if(!ok||window.__rg5)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-st0>700)return;
   const i=PAGES.findIndex(q=>q[0]===cur),n=i+(dx<0?1:-1);if(n<0||n>=PAGES.length)return;try{oe.ui()}catch(er){}go(PAGES[n][0],dx<0?1:-1)},{passive:true});
  /* state sync */
- setInterval(()=>{try{const inMenu=x.mode==="menu"&&!x.podium&&menu.classList.contains("show");const over=$("#passO.show")||$("#moreO.show")||$("#questO.show")||$("#setupB")&&menu.dataset.page==="setup"||menu.dataset.page==="net";
+ setInterval(()=>{try{if(window.__rg5)return;const inMenu=x.mode==="menu"&&!x.podium&&menu.classList.contains("show");const over=$("#passO.show")||$("#moreO.show")||$("#questO.show")||$("#setupB")&&menu.dataset.page==="setup"||menu.dataset.page==="net";
    const vis=inMenu&&!over;P.classList.toggle("show",vis);D.classList.toggle("show",vis);document.documentElement.classList.toggle("pgr-on",inMenu);
    let now="home";if(SP&&SP.classList.contains("show"))now="shop";else if(HP&&HP.classList.contains("show"))now="heroes";else if(LP.classList.contains("show"))now="league";else if(EV&&EV.classList.contains("show"))now="events";
    if(!LP.classList.contains("show")&&cur==="league"&&now==="home"){}cur=now;
    P.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.p===cur));D.querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",PAGES[k][0]===cur));
    const ev=P.querySelector('[data-p=events]');let n=((($("#misN")||{}).textContent)||"").trim();let d=ev.querySelector(".dot");if(n&&n!=="0"){d||(d=document.createElement("b"),d.className="dot",ev.appendChild(d));d.textContent=n}else d&&d.remove()}catch(e){window.__pgrErr=String(e)}},150);
 }}
+;{if(!/[?&]oldmenu=1/.test(location.search)){const st=document.createElement("style");st.textContent=`
+#rg5{position:fixed;inset:0;z-index:26;overflow:hidden;display:none;pointer-events:none}
+#rg5.show{display:block}
+#rg5 .trk{position:absolute;top:0;bottom:0;left:0;width:500%;display:flex;will-change:transform;transform:translate3d(-40%,0,0)}
+#rg5 .trk.anim{transition:transform .36s cubic-bezier(.22,.9,.25,1)}
+#rg5 .pn{position:relative;flex:0 0 20%;height:100%;overflow:hidden}
+#rg5 .pn>.pg2,#rg5 .pn>#evh{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column;pointer-events:auto;touch-action:pan-y;animation:none!important}
+#rg5 .pn>#evh{display:block!important;overflow-y:auto}
+#rg5 .pn.home{pointer-events:none}
+#rg5 .pg2 .body,#rg5 #evh{touch-action:pan-y}
+#rg5 .pg2 .foot{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+#pgr{z-index:27!important}#pgDots{z-index:27!important}
+#pgr img{transition:transform .25s,width .25s,height .25s,bottom .25s}
+#pgr::after{content:"";position:absolute;left:0;top:0;bottom:0;width:20%;border-radius:24px;pointer-events:none}
+html.rg5drag #hm{transition:none}
+#hm{transition:opacity .25s}
+.pg2 .top{min-height:46px}
+.pg2 .ttl{display:flex;align-items:center;gap:8px}
+.pg2 .ttl::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--ti) center/cover;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #ffb020}
+#spg{--ti:url(assets/rw2_chest_gold.png)}#hpg{--ti:url(assets/pt_knight.jpg)}#lpg{--ti:url(assets/lg_gold.png)}
+#rg5 .pg2 .x,#rg5 #evh .x{display:none}
+.pg2 .body{padding-left:0;padding-right:0}
+#spg .grid,#hpg .stats,#hpg .abs,#hpg .abd,#hpg .wtk,#lpg .rt,#lpg .rw,#spg .tk{width:auto;max-width:432px;margin-left:max(14px,calc(50% - 216px))!important;margin-right:max(14px,calc(50% - 216px))!important}
+`;document.head.appendChild(st);
+ const $=q=>document.querySelector(q);const ORDER=["shop","heroes","home","league","events"];
+ const init=()=>{const SP=$("#spg"),HP=$("#hpg"),LP=$("#lpg"),EV=$("#evh"),P=$("#pgr"),D=$("#pgDots"),menu=$("#menu");if(!SP||!HP||!LP||!EV||!P)return false;
+  const R=document.createElement("div");R.id="rg5";R.innerHTML='<div class="trk"></div>';document.body.appendChild(R);const T=R.firstChild;
+  const panes={shop:SP,heroes:HP,home:null,league:LP,events:EV};
+  ORDER.forEach(k=>{const d=document.createElement("div");d.className="pn "+k;if(panes[k])d.appendChild(panes[k]);T.appendChild(d)});
+  window.__rg5=1;let idx=2,W=innerWidth,drag=null;
+  const render=k=>{try{k==="shop"?(window.__sR&&__sR()):k==="heroes"?(window.__hR&&__hR()):k==="league"?(window.__lR&&__lR()):0;if(k==="events"){const pt=$("#passS .ptime"),tv=pt?pt.textContent.split(" ")[0]:"",e=$("#evT");if(e){e.textContent=tv?"⏱ "+tv:"";e.style.display=tv?"":"none"}}}catch(e){}};
+  const ensureW=()=>{const g=$('#shopTabs button[data-t="w"]');g&&!g.classList.contains("on")&&g.click()};
+  const setX=(px,anim)=>{T.classList.toggle("anim",!!anim);T.style.transform=`translate3d(${px}px,0,0)`;const hm=$("#hm");if(hm){const d=Math.min(1,Math.abs(px+2*W)/W);hm.style.opacity=String(1-d)}};
+  const bar=()=>{P.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.p===ORDER[idx]));D.querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",k===idx))};
+  const go=(i,anim=true)=>{i=Math.max(0,Math.min(4,i));const ch=i!==idx;idx=i;W=innerWidth;if(ORDER[i]==="shop")ensureW();render(ORDER[i]);ORDER.forEach((k,j)=>Math.abs(j-i)===1&&render(k));setX(-i*W,anim);bar();if(ch){try{oe.ui()}catch(e){}}};
+  window.__rgGo=k=>go(ORDER.indexOf(k));
+  P.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;e.stopImmediatePropagation();go(ORDER.indexOf(b.dataset.p))},true);
+  // hijack old entry points
+  const hijack=(id,k)=>{const b=document.getElementById(id);b&&b.addEventListener("click",e=>{if(window.__rgBypass)return;e.stopImmediatePropagation();e.preventDefault();go(ORDER.indexOf(k))},true)};
+  hijack("shopB","shop");hijack("heroesB","heroes");hijack("lgB","league");
+  window.addEventListener("click",e=>{if(window.__rgBypass)return;if(e.target.closest&&e.target.closest("#hmSeason")){e.stopImmediatePropagation();e.preventDefault();go(4)}},true);
+  // panel actions that must leave the pager
+  HP.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a;
+   if(a==="back"){e.stopImmediatePropagation();go(2);return}
+   if(a==="pick"){e.stopImmediatePropagation();const on=$("#chips button.on");window.__rgBypass=1;try{const hb=$("#heroesB");hb&&hb.click();setTimeout(()=>{on&&on.click();const pb=$("#pickB");pb&&pb.click();window.__rgBypass=0;go(2)},60)}catch(er){window.__rgBypass=0}return}
+   if(a==="weap"){e.stopImmediatePropagation();const on=$("#chips button.on"),id=on&&tt[+on.dataset.i]&&tt[+on.dataset.i].id;go(0);setTimeout(()=>{const b=document.querySelector(`#wshop .whs button[data-hh="${id}"]`);b&&b.click();render("shop")},80);return}},true);
+  SP.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a;
+   if(a==="ups"){e.stopImmediatePropagation();window.__rgBypass=1;$("#shopB").click();window.__rgBypass=0;setTimeout(()=>{const u=$('#shopTabs button[data-t="u"]');u&&u.click()},50);return}
+   if(a==="close"){e.stopImmediatePropagation();go(2)}},true);
+  LP.addEventListener("click",e=>{if(e.target.closest("[data-a=home]")){e.stopImmediatePropagation();go(2)}},true);
+  EV.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;if(a==="x"){e.stopImmediatePropagation();go(2);return}
+   if(a==="pass"){e.stopImmediatePropagation();window.__rgBypass=1;$("#hmSeason").click();window.__rgBypass=0;return}
+   if(a==="play"||a==="setupB"){e.stopImmediatePropagation();go(2,false);setTimeout(()=>{if(a==="play"){const g=document.querySelector('.seg[data-k="gm"] button[data-v="0"]');g&&g.click();$("#playB").click()}else $("#setupB").click()},30);return}
+   e.stopImmediatePropagation();const t=document.getElementById(a);t&&t.click()},true);
+  // drag
+  const skip=t=>t.closest&&t.closest("input,textarea");const scr=t=>t.closest&&t.closest(".hs,.ladder,#chips,.whs");
+  window.addEventListener("touchstart",e=>{if(!R.classList.contains("show")||e.touches.length>1||skip(e.target))return;const t=e.touches[0];drag={x:t.clientX,y:t.clientY,t:Date.now(),lock:0,dx:0,sc:scr(e.target)}},{passive:true});
+  window.addEventListener("touchmove",e=>{if(!drag)return;const t=e.touches[0],dx=t.clientX-drag.x,dy=t.clientY-drag.y;
+   if(!drag.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;drag.lock=Math.abs(dx)>Math.abs(dy)*1.15?1:2;const sc=drag.sc;if(drag.lock===1&&sc&&((dx<0&&sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2)||(dx>0&&sc.scrollLeft>2)))drag.lock=2;if(drag.lock===1)document.documentElement.classList.add("rg5drag")}
+   if(drag.lock!==1)return;let d=dx;if((idx===0&&d>0)||(idx===4&&d<0))d*=.3;drag.dx=d;setX(-idx*W+d,false);if(e.cancelable)e.preventDefault()},{passive:false});
+  const end=()=>{if(!drag)return;const g=drag;drag=null;document.documentElement.classList.remove("rg5drag");if(g.lock!==1)return;const v=g.dx/Math.max(1,Date.now()-g.t);
+   let n=idx;if(g.dx<-W*.22||v<-.45)n++;else if(g.dx>W*.22||v>.45)n--;go(n);
+   window.__rgNoClick=Date.now()};
+  window.addEventListener("touchend",end,{passive:true});window.addEventListener("touchcancel",end,{passive:true});
+  window.addEventListener("click",e=>{if(window.__rgNoClick&&Date.now()-window.__rgNoClick<350&&R.contains(e.target)){e.stopImmediatePropagation();e.preventDefault()}},true);
+  addEventListener("resize",()=>go(idx,false));
+  // visibility
+  setInterval(()=>{try{const inMenu=x.mode==="menu"&&!x.podium&&menu.classList.contains("show")&&menu.dataset.page==="home";const over=$("#passO.show")||$("#moreO.show")||$("#questO.show")||$("#shop.show");
+   const vis=inMenu&&!over;R.classList.toggle("show",inMenu);P.classList.toggle("show",vis);D.classList.toggle("show",vis);document.documentElement.classList.toggle("pgr-on",!!inMenu);
+   if(!inMenu&&idx!==2){go(2,false)}const hm=$("#hm");if(hm&&!drag&&idx===2)hm.style.opacity="1";
+   if(vis&&!R.dataset.v){R.dataset.v=1;render(ORDER[idx])}if(!vis)delete R.dataset.v;
+   const ev=P.querySelector('[data-p=events]');let n=((($("#misN")||{}).textContent)||"").trim();let dd=ev.querySelector(".dot");if(n&&n!=="0"){dd||(dd=document.createElement("b"),dd.className="dot",ev.appendChild(dd));dd.textContent=n}else dd&&dd.remove()}catch(e){window.__rg5Err=String(e)}},400);
+  go(2,false);return true};
+ const iv=setInterval(()=>{if(init())clearInterval(iv)},300)}}
 ;window.__HEROES=tt;
