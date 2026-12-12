@@ -11,7 +11,7 @@ function sunforgeFire(){
    vec3 aim=modelViewMatrix[2].xyz;
    vec2 dir=normalize(aim.xy+vec2(.0001,0.));
    vec2 lateral=vec2(-dir.y,dir.x);
-   float stretch=clamp(length(aim.xy),.58,1.36);
+   float stretch=clamp(length(aim.xy)*1.17,.84,1.36);
    center.xy+=dir*(uv.x-.80)*8.3*stretch+lateral*(uv.y-.5)*3.15*length(aim);
    gl_Position=projectionMatrix*center;
  }`,
@@ -25,10 +25,10 @@ function sunforgeFire(){
    float w=sin(4.2*p.x+t)+.44*sin(p.x*8.2+1.64*t);
    float dy=p.y-(.05+.115*tail)*w;
    float dist=length(p);
-   float hot=1.-smoothstep(.25,.51,dist+.025*w);
-   float shell=1.-smoothstep(.49,.60,dist+.04*w);
+   float hot=1.-smoothstep(.31,.57,dist+.025*w);
+   float shell=1.-smoothstep(.58,.68,dist+.04*w);
    float taper=pow(1.-tail,1.65);
-   float width=taper*(.48+.09*w);
+   float width=taper*(.53+.09*w);
    float stream=(1.-smoothstep(width*.45,width+.045,abs(dy)))*smoothstep(-6.4,-4.,p.x)*(1.-smoothstep(-.4,.24,p.x));
    float twist=sin(t*.55+p.x*2.9);
    float thread=abs(abs(dy+.14*twist)-(.48+.23*twist)*(1.-tail*.6));
@@ -41,13 +41,13 @@ function sunforgeFire(){
      spark+=max(0.,1.-length(delta*vec2(5.,19.)))*(1.-age);
    }
    float edge=max(shell,stream);
-   vec3 color=mix(vec3(1.,.045,.002),vec3(1.,.29,.008),edge);
+   vec3 color=mix(vec3(1.,.084,.002),vec3(1.,.29,.008),edge);
    color=mix(color,vec3(1.,.82,.065),max(hot,max(ribbon,stream*stream*(1.-tail))));
-   color=mix(color,vec3(1.,1.,.87),max(1.-smoothstep(.14,.34,dist),clamp(spark*2.,0.,1.)));
+   color=mix(color,vec3(1.,1.,.87),max(1.-smoothstep(.19,.39,dist),clamp(spark*2.,0.,1.)));
    float alpha=clamp(max(edge,max(ribbon,spark*2.))+aura*.68,0.,1.);
    alpha*=1.-smoothstep(1.32,1.57,abs(p.y));
    alpha*=1.-smoothstep(1.15,1.65,p.x);
-   gl_FragColor=vec4(color*1.28,alpha);
+   gl_FragColor=vec4(color*1.39,alpha);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
  }`});
@@ -110,6 +110,48 @@ function sfPalace(parent){
    const a=(j+.5)*Math.PI/8,F=(u,v)=>[cx+Math.cos(a)*w-Math.sin(a)*u,h+v,cz+Math.sin(a)*w+Math.cos(a)*u],d=w*.078;
    tri(F(-d,-3.2),F(d,-3.2),F(d,-1.7),cool);tri(F(-d,-3.2),F(d,-1.7),F(-d,-1.7),cool);tri(F(-d,-1.7),F(d,-1.7),F(0,-1.28),cool)
   }
+ }
+ // Layered sandstone gate, recessed lancets and blue cloth with a gold sun emblem.
+ const panel=(x,y,z,w,h,c)=>{
+  const a=[x-w/2,y,z],b=[x+w/2,y,z],d=[x-w/2,y+h,z],e=[x+w/2,y+h,z];
+  tri(a,b,d,c);tri(d,b,e,c)
+ };
+ const arch=(x,y,z,r,h,tint)=>{
+  panel(x,y,z,r*2,h,tint);
+  const point=a=>[x+Math.cos(a)*r,y+h+Math.sin(a)*r,z];
+  for(let j=0;j<18;j++)tri([x,y+h,z],point(j*Math.PI/18),point((j+1)*Math.PI/18),tint)
+ };
+ for(const side of [-1,1]){
+  const x=13+side*6.9;
+  turn(x,0,-52,[[0,2.35],[3,2.35,base],[3.2,2.55,gold],[3.55,2.22,milk],[9,2.22,milk],[9.15,2.46,base],[9.4,2.46,gold],[9.9,2.52,milk],[10.1,2.73,gold],[11,2.11,tile],[11.21,2.17,gold],[14,.19,tile],[15.2,0,gold]],16);
+  panel(x,3.2,-49.66,2.2,5.9,gold);panel(x,3.28,-49.62,1.91,5.8,tile);
+  tri([x-1.1,3.25,-49.66],[x,2.1,-49.66],[x+1.1,3.25,-49.66],gold);
+  tri([x-.95,3.3,-49.59],[x,2.3,-49.59],[x+.95,3.3,-49.59],tile);
+  for(let j=0;j<8;j++){
+   const a=j*Math.PI/4,v=(u,r)=>[x+Math.cos(u)*r,6.45+Math.sin(u)*r,-49.51];
+   tri(v(a,.9),v(a-.39,.32),v(a+.39,.32),gold);
+   tri(v(a,0),v(a-.39,.32),v(a+.4,.32),gold)
+  }
+  for(let j=0;j<5;j++){
+   const X=13+side*(9.1+j*1.75);
+   panel(X,0,-51.4,1.76,5.8,milk);
+   panel(X,5.7,-51.37,1.76,.3,gold);panel(X,6,-51.33,1.1,.82,milk);
+   arch(X,2.6,-51.32,.37,1.6,cool)
+  }
+ }
+ panel(13,0,-52,10,9.7,milk);
+ panel(13,9.45,-51.93,10,.32,gold);
+ for(let i=-3;i<=3;i++)panel(13+i*1.42,9.7,-52,.82,1.05,milk);
+ arch(13,0,-51.92,4.45,4.48,base);
+ arch(13,0,-51.86,4.15,4.48,gold);
+ arch(13,0,-51.77,3.84,4.48,[.057,.028,.05]);
+ arch(13,0,-51.71,3.17,4.35,[.30,.076,.023]);
+ for(let i=-4;i<=4;i++)panel(13+i*.67,0,-51.62,.072,4.35+Math.sqrt(9.9-(i*.67)**2),[.103,.031,.009]);
+ for(const y of [2.8,4.2,5.6])panel(13,y,-51.6,5.8,.18,gold);
+ for(let j=0;j<15;j++){
+  const A=j*Math.PI/15,B=A+.179;
+  const point=(t,r)=>[13+Math.cos(t)*r,4.48+Math.sin(t)*r,-51.5];
+  tri(point(A,4.23),point(B,4.23),point(A,4.7),milk);tri(point(B,4.23),point(B,4.7),point(A,4.7),milk)
  }
  parent.add(mesh())
 }
@@ -185,9 +227,19 @@ function sfStart(){
  if(params.get("oasis")!=="1"||params.get("v")==="6")return;
  const map=ki.findIndex(m=>m.n==="Sunken Canyon"),layout=window.__newMaps.IDX[map];
  layout.trees=layout.trees.map(([x,z])=>x===8&&z===8?[7,8]:x===18&&z===6?[19,6]:[x,z]);
- layout.barrels[0]=[17.4,9];layout.barrels[1]=[7,10];
+ layout.barrels[0]=[17.4,9];layout.barrels[1]=[7,8];
  layout.crates[0]=[10,14];
  const prior=rt;
+ const style=document.createElement("style");
+ style.textContent=`
+ @media (orientation:portrait){
+ #hud #ordB{left:auto!important;right:var(--sr,10px)!important;top:calc(var(--st,10px) + 178px)!important}
+ #hud #viewB{right:var(--sr,10px)!important;left:auto!important;top:calc(var(--st,10px) + 136px)!important}
+ #hud #pauseB{top:calc(var(--st,10px) + 94px)!important}
+ #hud #mini{top:calc(var(--st,10px) + 88px)!important}
+ #hud #feed{top:calc(var(--st,10px) + 219px)}
+ }`;
+ document.head.appendChild(style);
  sunforgeFire();sfCasks();
  rt=function(){
   const result=prior.apply(this,arguments);
@@ -200,7 +252,7 @@ function sfStart(){
   // Keep the near bank open and give opponents clear approaches.
   let count=0;
   for(const c of x.chars)if(c!==x.player){
-   const [px,pz]=c.team===0?[6,22]:count++===0?[9.8,4.5]:[16,-8];
+   const [px,pz]=c.team===0?[6,22]:count++===0?[9,2.5]:[16,-8];
    if(!Ya(px,pz,ai)){c.pos.set(px,0,pz);c.g.position.copy(c.pos)}
   }
   Object.assign(f4[3],{h:[8.85,10],b:[17.8,14],a:[9,5]});
