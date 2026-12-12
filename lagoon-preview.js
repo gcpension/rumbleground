@@ -3,7 +3,7 @@ function lagoonV4(){
  const map=ki.findIndex(m=>m.n==="Sunken Canyon"),layout=window.__newMaps.IDX[map];
  if(!layout)return;
  layout.trees.push([8,8],[18,6],[21,14],[6,19],[-7,10],[-19,12],[-23,7]);
- layout.crates[0]=[11.1,13.5];layout.crates[1]=[22,10];
+ layout.crates[0]=[10,13];layout.crates[1]=[22,10];
  layout.barrels[0]=[17,11];layout.barrels[1]=[9,10];
  layout.grass.push([19,8,1.55],[7.3,6,1.4],[-21,9,1.8],[-7,12,1.5]);
  const start=rt;
@@ -16,7 +16,7 @@ function lagoonV4(){
   let allies=0,foes=0;
   for(const c of x.chars){
    const [px,pz]=c.isPlayer?[13,14]:c.team===0?[16+allies++*2,20]:foes++===0?[12,-5]:[16,-9];
-   if(!Ya(px,pz,ai)){c.pos.set(px,0,pz);c.g.position.copy(c.pos)}
+   for(const dx of [0,1,-1,2,-2,3,-3])if(!Ya(px+dx,pz,ai)){c.pos.set(px+dx,0,pz);c.g.position.copy(c.pos);break}
   }
   x.view=3;x.zoom=1;Qc=fw[1];
   Object.assign(f4[3],{h:[9.7,10],b:[14.6,14],a:[6.5,5]});
