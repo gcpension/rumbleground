@@ -6645,3 +6645,25 @@ if(pt&&new URLSearchParams(location.search).get("olddpr")!=="1"){const hi=()=>{i
  const o=rt;rt=function(...a){const r=o.apply(this,a);try{hi()}catch{}return r};window.__start=rt;
  const u=Um;Um=function(...a){const r=u.apply(this,a);try{x.mode==="play"&&hi()}catch{}return r}}
 }
+
+;{/* painted lily pads with pink lotus flowers floating on the river (reference look) */
+if(new URLSearchParams(location.search).get("nolily")!=="1"){
+ const g=new jt(1,1).rotateX(-Math.PI/2),mat=new ct({transparent:!0,alphaTest:.45,roughness:.55,metalness:0,depthWrite:!0});mat.userData.noAO=!0;
+ const grp=new Je;grp.name="rgLily";Ie.add(grp);
+ new po().loadAsync("assets/ui/lily.webp").then(t=>{t.colorSpace=un;t.anisotropy=4;mat.map=t;mat.needsUpdate=!0;
+  const near=a=>[-18,0,18].some(i=>Math.abs(a-i)<4.2);let n=0;
+  for(let k=0;k<200&&n<26;k++){const px=T(-29,29),pz=T(-2,2);if(near(px)||jn(px,pz)!==1)continue;const m=new le(g,mat);const s=T(1.1,2);m.scale.set(s,1,s);m.position.set(px,-.27+n*.0005,pz);m.rotation.y=T(0,6.283);m.receiveShadow=!0;grp.add(m);n++}
+ }).catch(e=>console.warn("lily",e));
+ const o=Le;Le=function(d){o(d);grp.visible=Hr!==1;if(grp.visible)for(let i=0;i<grp.children.length;i++){const m=grp.children[i];m.position.y=-.27+Math.sin(x.t*1.3+i*1.7)*.025}};window.__step=Le;
+}}
+;{/* warm sun rim light on the Meshy heroes so they pop out of the scene like the reference */
+if(new URLSearchParams(location.search).get("norim")!=="1"){
+ const done=new WeakSet();
+ function rim(m){if(!m||done.has(m)||!m.isMeshStandardMaterial&&!m.isMeshPhysicalMaterial)return;done.add(m);const pb=m.onBeforeCompile,pk=m.customProgramCacheKey.bind(m);
+  m.onBeforeCompile=function(sh,r){pb&&pb.call(this,sh,r);if(sh.fragmentShader.includes("rimK")||!sh.fragmentShader.includes("#include <opaque_fragment>"))return;
+   sh.fragmentShader=sh.fragmentShader.replace("#include <opaque_fragment>","{float rgR=pow(1.-clamp(abs(dot(normalize(vViewPosition),normal)),0.,1.),2.6);outgoingLight+=vec3(1.,.9,.72)*rgR*.42;}\n#include <opaque_fragment>")};
+  m.customProgramCacheKey=()=>pk()+"|rgrim";m.needsUpdate=!0}
+ function sweep(){for(const c of x.chars||[]){const b=c.body||c.g;b&&b.traverse(q=>{if(q.isSkinnedMesh||q.isMesh&&c.body)[].concat(q.material).forEach(rim)})}}
+ const o=rt;rt=function(...a){const r=o.apply(this,a);try{sweep();wt.compile(Ie,ut)}catch(e){console.warn("rim",e)}return r};window.__start=rt;
+ let acc=0;const o2=Le;Le=function(d){o2(d);if((acc+=d)>3){acc=0;try{sweep()}catch{}}};window.__step=Le;
+}}
