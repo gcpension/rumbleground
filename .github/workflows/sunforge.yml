@@ -1,0 +1,101 @@
+name: Sunforge preview only
+on:
+  push:
+    branches: ['codex/arena-polish-k28']
+    paths: ['.github/workflows/sunforge.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify build and isolate demo from production multiplayer
+        run: |
+          node --check --input-type=module < public/game.js
+          node arena-check.cjs
+          node oasis-check.cjs
+          sed -i -e 's/window.__SITE=1/window.__SITE=0/' -e '/src="\/__\/firebase\//d' public/index.html
+          grep -q 'window.__SITE=0' public/index.html
+          grep -q 'k28-oasis2' public/index.html
+          sed -i 's/t=Pe.get("ctf_mapr",!0)/t=new URLSearchParams(location.search).get("oasis")==="1"?false:Pe.get("ctf_mapr",!0)/' public/game.js
+          sed -i 's/\["mknight","mrogue","mbarbarian","mmage",/["mmage","mknight","mrogue","mbarbarian",/' public/game.js
+          cat lagoon-preview.js sunforge.js >> public/game.js
+          cat >> public/game.js <<'DEMO'
+          ;if(new URLSearchParams(location.search).get('oasis')==='1'){
+            if(!Li.includes("mage"))Li.push("mage");
+            const desert=ki.findIndex(m=>m.n==='Sunken Canyon');
+            const pick=()=>{
+              x.hero=tt.findIndex(hero=>hero.id==='mage');
+              x.gm=1;x.gmUser=true;x.hill=0;x.theme=0;x.view=3;x.size=2;
+              x.map=desert>=0?desert:2;
+              Ii(x.map);
+            };
+            pick();Wn();Fr();
+            // Enter the showcase directly. Audio unlocks on the first gesture.
+            window.addEventListener("pointerdown",()=>Nt(),{once:true,capture:true});
+            const began=performance.now();
+            const launchReady=()=>{
+              if(x.mode!=="menu")return;
+              if(!Di.mage.ready&&performance.now()-began<16000){setTimeout(launchReady,80);return}
+              pick();rt();
+            };
+            launchReady();
+            const play=H('#playB');
+            play.addEventListener('click',function launch(ev){
+              ev.stopImmediatePropagation();ev.preventDefault();
+              Nt();launchReady();
+            },true);
+            window.oasisStatus=()=>[x.mode,x.player?.hero?.id,ki[x.map]?.n,x.gm,x.time,x.player?.pos.x,x.player?.pos.z,!!x.player?.body?.userData?.meshy];
+          }
+          DEMO
+          sed -i 's/k28-oasis2/k28-oasis-sun7/g' public/index.html
+          node --check --input-type=module < public/game.js
+      - name: Publish isolated preview
+        id: oasis
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: fire-arena-5feed
+          channelId: sunforge
+          expires: 30d
+      - name: Show preview URL
+        env:
+          PREVIEW: ${{ steps.oasis.outputs.details_url }}
+        run: |
+          echo "$PREVIEW"
+          echo "$PREVIEW" >> "$GITHUB_STEP_SUMMARY"
+      - name: Mobile Chrome smoke test
+        timeout-minutes: 6
+        env:
+          PREVIEW: ${{ steps.oasis.outputs.details_url }}
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          node <<'TEST'
+          const {chromium}=require('playwright-core');
+          (async()=>{
+            const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+            try{
+              const p=await b.newPage({viewport:{width:393,height:798},deviceScaleFactor:1.5,hasTouch:true,isMobile:true});
+              let errors=0;
+              p.on('pageerror',e=>{if(errors++<4)console.log('OASISTEST',e.message.slice(0,160),e.stack?.slice(0,220))});
+              p.on('console',m=>{if(m.type()==='error'&&errors++<5)console.log('OASISTEST',m.text().slice(0,250))});
+              await p.goto(process.env.PREVIEW+'/?oasis=1&nosw=1&v=7',{waitUntil:'domcontentloaded',timeout:60000});
+              await p.waitForFunction(()=>window.oasisStatus?.()[0]==="play",{},{timeout:140000});
+              console.log('OASISTEST menu',await p.evaluate(()=>window.oasisStatus()));
+              try{await p.waitForFunction(()=>window.oasisStatus()[0]==='play'&&window.oasisStatus()[4]<179.55,null,{timeout:110000});}catch(err){console.log("OASISTEST slow");process.exitCode=1}
+              console.log('OASISTEST match',await p.evaluate(()=>window.oasisStatus()));
+              const state=await p.evaluate(()=>window.oasisStatus());
+              if(state[1]!=='mage'||state[2]!=='Sunken Canyon'||state[6]>18||!state[7])process.exitCode=1;
+              console.log('OASISTEST pre',await p.evaluate(()=>window.sunforge()));
+              await p.touchscreen.tap(305,698);
+              try{await p.waitForFunction(()=>window.sunforge().shots.some(a=>a[1]<11),null,{timeout:35000})}catch{}
+              console.log('OASISTEST fired',JSON.stringify(await p.evaluate(()=>window.sunforge())));
+              const jpeg=(await p.screenshot({type:'jpeg',quality:85})).toString('base64');
+              for(const part of jpeg.match(/.{1,2600}/g))console.log('ARENAIMG '+part);
+            }finally{await b.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          TEST
