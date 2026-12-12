@@ -6605,3 +6605,37 @@ if(bd&&new URLSearchParams(location.search).get("nocastle")!=="1"){
  const o=Le;Le=function(d){o(d);const on=!!mat.map&&bd.visible;A.visible=B.visible=on};window.__step=Le;
  window.__rgCrit.castle=[A,B];
 }}
+
+;{/* painted VFX layer (Figma AI sprites): hit sparks, explosions, frost bursts, melee slashes, shockwave rings, arrow trails */
+if(new URLSearchParams(location.search).get("oldfx")!=="1"){
+ const T={},ld=new po();for(const k of ["spark","explode_a","ice","slash","slash_w","ring_a","streak"])ld.loadAsync(`assets/ui/fx_${k}.webp`).then(t=>{t.colorSpace=un;T[k]=t});
+ const G1=new jt(1,1),GF=new jt(1,1).rotateX(-Math.PI/2);
+ const pool={},live=[];
+ function spr(k,flat){const key=k+(flat?"F":"B");let a=pool[key]||(pool[key]=[]);let m=a.pop();if(!m){m=new le(flat?GF:G1,new at({map:T[k],transparent:!0,blending:/_a$/.test(k)?1:An,depthWrite:!1,side:2,fog:!1,toneMapped:!/_a$/.test(k)?!1:!0}));m.renderOrder=9;m.frustumCulled=!1;m.userData.key=key;Ie.add(m)}m.visible=!0;return m}
+ function fx(k,x,y,z,size,life,o={}){if(!T[k]||!We({pos:{x,z,distanceTo(p){return Math.hypot(p.x-x,p.z-z)}}},40))return;const m=spr(k,o.flat);m.position.set(x,y,z);m.rotation.set(0,0,0);m.material.color.setRGB(...(o.col||[1,1,1]));m.material.opacity=1;
+  live.push({m,t:0,life,size,flat:!!o.flat,yaw:o.yaw||0,rot:o.rot!=null?o.rot:Math.random()*6.283,g0:o.g0!=null?o.g0:.35,fade:o.fade!=null?o.fade:.45})}
+ window.__rgFx=fx;
+ const q=new Sn(),z0=mt(0,0,1);
+ function step(d){for(let i=live.length-1;i>=0;i--){const e=live[i];e.t+=d;const u=e.t/e.life;if(u>=1){e.m.visible=!1;pool[e.m.userData.key].push(e.m);live.splice(i,1);continue}
+  const s=e.size*(e.g0+(1-e.g0)*(1-Math.pow(1-Math.min(1,u*1.6),3)));e.m.scale.set(s,s,s);e.m.material.opacity=u<e.fade?1:1-(u-e.fade)/(1-e.fade);
+  if(e.flat){e.m.rotation.set(0,e.yaw,0)}else{e.m.quaternion.copy(ut.quaternion);q.setFromAxisAngle(z0,e.rot);e.m.quaternion.multiply(q)}}}
+ /* hooks */
+ {const o=wa;wa=function(t,e,n){o.apply(this,arguments);try{fx("spark",t.x,t.y,t.z,n?2.6:1.6,n?.2:.15,{g0:.5,fade:.3,col:[.85,.8,.75]})}catch{}}}
+ {const o=rf;rf=function(t,e){const p=t.o.position,r=(t.h&&t.h.splashR)||2;try{fx("explode_a",p.x,1.4,p.z,r*3,.6,{g0:.25,fade:.4})}catch{}return o.apply(this,arguments)}}
+ {const o=Ks;Ks=function(x,z,r){o.apply(this,arguments);try{fx("ring_a",x,.08,z,r*2.6,.6,{flat:!0,g0:.4,fade:.35})}catch{}}}
+ {const o=pw;pw=function(t){const was=t&&t.alive;o.apply(this,arguments);try{was&&fx("ice",t.pos.x,1.4,t.pos.z,2.4,.35,{g0:.4,fade:.4})}catch{}}}
+ {const o=Yp;Yp=function(t){const dx=t.pendDir.x,dz=t.pendDir.z,fin=t.fin,crit=t.crit,r=o.apply(this,arguments);try{if(t.alive){const h=t.hero,R=(h.range||2.5)*(fin?1.2:1),purple=h.sp==="shadow"||crit,col=purple?[1,1,1]:fin?[1,.85,.45]:qe[t.team]?(c=>[c.r*1.2+.25,c.g*1.2+.25,c.b*1.2+.25])(st(qe[t.team].fx,1)):[1,1,1];
+   fx(purple?"slash":"slash_w",t.pos.x+dx*R*.45,1.3,t.pos.z+dz*R*.45,R*1.9,.22,{flat:!0,yaw:Math.atan2(dz,-dx),g0:.7,fade:.35,col})}}catch{}return r}}
+ /* golden trail behind arrows and bolts */
+ const trails=new Map(),v1=mt(),v2=mt(),v3=mt(),mx=new nt(),TL=4.2,TW=TL*80/512;let tg=null;
+ function trail(){if(!tg)tg=new jt(TL,TW);const m=new le(tg,new at({map:T.streak,transparent:!0,blending:An,depthWrite:!1,side:2,fog:!1,toneMapped:!1}));m.renderOrder=8;m.frustumCulled=!1;Ie.add(m);return m}
+ const o=Le;Le=function(d){o(d);try{step(d);if(!T.streak)return;const seen=new Set();
+  for(const p of sa){if(p.k!=="bolt"||p.stuck>0)continue;seen.add(p);let m=trails.get(p);if(!m){m=trail();trails.set(p,m)}m.visible=!0;const pos=p.o.position,sp=Math.hypot(p.vx,p.vz)||1;v1.set(p.vx/sp,0,p.vz/sp);v2.copy(ut.position).sub(pos);v2.addScaledVector(v1,-v2.dot(v1)).normalize();v3.crossVectors(v2,v1).normalize();mx.makeBasis(v1,v3,v2);m.quaternion.setFromRotationMatrix(mx);m.position.copy(pos).addScaledVector(v1,-TL/2+.4);
+   const col=p.fin?[1,.9,.6]:p.ice||p.chill?[.6,.85,1.2]:[1,.95,.85];m.material.color.setRGB(...col)}
+  for(const [p,m] of trails)if(!seen.has(p)){m.visible=!1;Ie.remove(m);m.material.dispose();trails.delete(p)}}catch(e){}};window.__step=Le;
+}}
+
+;{/* thinner, softer flag beams so they mark the flag without washing out the screen */
+const slim=()=>{for(const f of x.flags||[]){const b=f.beam;if(!b||b.userData.rgSlim)continue;b.userData.rgSlim=1;b.scale.x*=.38;b.scale.z*=.38;b.traverse(m=>{if(m.material&&m.material.opacity!=null){m.material=m.material.clone();m.material.opacity*=.7}})}};
+if(new URLSearchParams(location.search).get("oldbeam")!=="1"){try{slim()}catch{}const o=rt;rt=function(...a){const r=o.apply(this,a);try{slim()}catch{}return r};window.__start=rt}
+}
