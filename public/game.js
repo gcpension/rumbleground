@@ -5986,12 +5986,13 @@ html.sb4 #passS .pf span,html.sb4 #passS .pv span{color:#fff!important;-webkit-t
   const abs=$$("#abbs button").map(b=>`<button class="ab rpt ${b.classList.contains("on")?"on":""}" data-ab="${b.dataset.k}"><span class="ic">${$("svg",b).outerHTML}</span>${esc($("small",b).textContent).replace(/^./,c=>c).toLowerCase().replace(/^./,c=>c.toUpperCase())}</button>`).join("");
   const ad=$("#abD"),hw=$("#heroW"),wic=hw&&$(".wic",hw),tb=$("#talB"),pb=$("#pickB");
   $("#hpC").textContent=coin();
-  $("#hpB").innerHTML=`<div class="hero"><div class="ring" style="width:210px;height:210px;margin:0 auto"><div class="pic" style="background-image:url(${src})"></div><span class="hlv rpt">Lv ${esc(lvl)}</span></div><span class="rib rpt">${esc(nm)}</span><div class="role rpt">${esc(role)}</div></div>
-   <div class="glass stats">${stats}</div><div class="abs">${abs}</div>
+  $("#hpB").innerHTML=`<div class="hstrip">${ch.map(b=>`<button class="hrc ${b.classList.contains("on")?"on":""} ${b.classList.contains("lock")?"lock":""}" data-i="${b.dataset.i}"><div class="ring"><div class="pic" style="background-image:url(${$("img",b).getAttribute("src")})"></div></div>${b.classList.contains("lock")?'<span class="lk">🔒</span>':`<span class="hlb rpt">${esc(($(".mb",b)||{}).textContent)}</span>`}<b class="rpt">${esc($("b",b).textContent)}</b></button>`).join("")}</div>
+   <div class="hcard"><div class="ring hpor"><div class="pic" style="background-image:url(${src})"></div></div><div class="hid"><span class="rib rpt">${esc(nm)}</span><div class="role rpt">${esc(role)}</div><div class="hlv2 rpt">Level ${esc(lvl)}</div></div></div>
+   <div class="glass stats">${stats}</div>
+   <div class="hsec rpt">Abilities</div><div class="abs">${abs}</div>
    <div class="glass abd rpt"><b>${esc(ad&&$("b",ad)?$("b",ad).textContent:"")}</b><span>${esc(ad&&$("span",ad)?$("span",ad).textContent:"")}</span></div>
-   ${hw?`<button class="glass wtk" data-a="weap">${wic?wic.outerHTML:""}<span><small style="${(($("small",hw)||{}).getAttribute?$("small",hw).getAttribute("style"):"")}">${esc(($("small",hw)||{}).textContent)}</small><b class="rpt">${esc(($("b",hw)||{}).textContent)}</b></span><span class="bbtn">Change</span></button>`:""}
-   ${tb&&tb.offsetParent!==null||tb&&getComputedStyle(tb).display!=="none"?`<button class="bbtn tal" data-a="tal">${esc(tb.textContent)}</button>`:""}
-   <div class="hros">${ch.map(b=>`<button class="hrc ${b.classList.contains("on")?"on":""} ${b.classList.contains("lock")?"lock":""}" data-i="${b.dataset.i}"><div class="ring"><div class="pic" style="background-image:url(${$("img",b).getAttribute("src")})"></div></div>${b.classList.contains("lock")?'<span class="lk">🔒</span>':`<span class="hlb rpt">${esc(($(".mb",b)||{}).textContent)}</span>`}<b class="rpt">${esc($("b",b).textContent)}</b></button>`).join("")}</div>`;
+   <div class="hsec rpt">Loadout</div><div class="hload">${hw?`<button class="glass wtk" data-a="weap">${wic?wic.outerHTML:""}<span><small style="${(($("small",hw)||{}).getAttribute?$("small",hw).getAttribute("style"):"")}">${esc(($("small",hw)||{}).textContent)}</small><b class="rpt">${esc(($("b",hw)||{}).textContent)}</b></span></button>`:""}
+   ${tb?`<button class="glass wtk tal2" data-a="tal"><i class="tico">✦</i><span><small style="color:#ffe27a">Talents</small><b class="rpt">${esc((tb.textContent.match(/mastery\s*\d+/i)||["Mastery"])[0].replace(/^m/,"M"))}</b></span></button>`:""}</div>`;
   const fb=$(".foot .gbtn",HP);fb.textContent=pb?pb.textContent:"Select";fb.style.display=pb&&getComputedStyle(pb).display==="none"?"none":""};
  window.__hR=hRender;HP.addEventListener("click",e=>{const t=e.target.closest("[data-a],[data-i],[data-ab]");if(!t)return;
   if(t.dataset.i!==undefined){const b=$(`#chips button[data-i="${t.dataset.i}"]`);b&&b.click()}else if(t.dataset.ab!==undefined){const b=$(`#abbs button[data-k="${t.dataset.ab}"]`);b&&b.click()}
@@ -6246,4 +6247,26 @@ html.rgN #menu[data-page=home] #mtop{display:flex}
   addEventListener("resize",()=>setTimeout(jump,50));
   new MutationObserver(()=>{if(R.classList.contains("show"))requestAnimationFrame(jump)}).observe(R,{attributes:true,attributeFilter:["class"]});
  },250)}}
+;{const st=document.createElement("style");st.textContent=`
+#hpg .hstrip{display:flex;gap:10px;overflow-x:auto;padding:6px 14px 10px;scrollbar-width:none}
+#hpg .hstrip::-webkit-scrollbar{display:none}
+#hpg .hstrip .hrc{flex:0 0 auto;width:62px}
+#hpg .hstrip .hrc .ring{width:56px;height:56px;margin:0 auto}
+#hpg .hstrip .hrc b{font-size:11.5px;white-space:nowrap}
+#hpg .hcard{display:flex;align-items:center;gap:14px;margin:6px max(14px,calc(50% - 216px)) 0}
+#hpg .hpor{width:128px;height:128px;flex:0 0 auto}
+#hpg .hid{flex:1;min-width:0}
+#hpg .hid .rib{font-size:24px;margin-left:-6px}
+#hpg .hid .role{margin-top:8px;font-size:14px;color:#ffe27a}
+#hpg .hid .hlv2{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:12px;background:rgba(10,20,60,.75);box-shadow:inset 0 0 0 2px #ffd85a;font-size:14px}
+#hpg .stats{margin-top:12px!important}
+#hpg .hsec{margin:14px max(16px,calc(50% - 214px)) 6px;display:flex;align-items:center;gap:8px;font-size:16px;color:#ffe27a}
+#hpg .hsec::after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#ffd85a,transparent)}
+#hpg .abs{margin-top:0!important}
+#hpg .hload{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 max(14px,calc(50% - 216px))}
+#hpg .hload .wtk{margin:0!important;width:auto!important;padding:10px!important;gap:10px}
+#hpg .hload .wtk .wic{width:46px!important;height:46px!important}
+#hpg .hload .wtk b{font-size:15px}
+#hpg .tico{width:46px;height:46px;flex:0 0 auto;border-radius:14px;background:radial-gradient(circle at 40% 30%,#ffe9a6,#f08a0c);box-shadow:0 0 0 2px #fff;display:grid;place-items:center;font:400 24px var(--fd);font-style:normal;color:#fff}
+`;document.head.appendChild(st)}
 ;window.__HEROES=tt;
