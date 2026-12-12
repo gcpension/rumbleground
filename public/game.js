@@ -5817,7 +5817,7 @@ html.sb4 #passS .pf span,html.sb4 #passS .pv span{color:#fff!important;-webkit-t
 /* ===== events hub ===== */
 #evh{position:fixed;inset:0;z-index:58;display:none;background:url(assets/ev_bg.jpg?v=1) center/cover;font-family:var(--fd);color:#fff;overflow-y:auto}
 #evh.show{display:block}
-#evh .in{position:relative;width:min(440px,100%);margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 64px) 0 24px}
+#evh .in{position:relative;width:min(440px,100%);margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 90px) 0 24px;box-sizing:border-box}
 #evh .x{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px)}
 #evh .x{width:42px;height:42px;border-radius:13px;border:0;background:linear-gradient(#ff8a6a,#e0382c);box-shadow:inset 0 0 0 2.5px #4a0a08,inset 0 3px 0 rgba(255,255,255,.5),0 3px 0 #3a0808;color:#fff;font:400 22px var(--fd);-webkit-text-stroke:3px #4a0a08;paint-order:stroke fill}
 #evh .ttl{position:absolute;left:16px;top:calc(env(safe-area-inset-top) + 14px);font-size:28px}
@@ -5876,9 +5876,7 @@ html.sb4 #passS .pf span,html.sb4 #passS .pv span{color:#fff!important;-webkit-t
   <button class="ev" data-a="pass" style="width:196px;height:196px"><div class="pic" style="background-image:url(assets/pt_barbarian.jpg)"></div><span class="nw rpt">New!</span><span class="tm rpt" id="evT"></span><span class="nm rpt" style="background:linear-gradient(#ffe27a,#f0960c);-webkit-text-stroke:3px #5a2600">Rumble Pass</span></button>
   <div class="row2"><button class="ev" data-a="hbQuest" style="width:148px;height:148px"><div class="pic" style="background-image:url(assets/pt_knight.jpg)"></div><span class="nm rpt" style="font-size:15px;background:linear-gradient(#7fd0ff,#2a7ae0)">Journey</span></button>
   <button class="ev" data-a="misB" style="width:148px;height:148px"><div class="pic" style="background-image:url(assets/pt_bomber.jpg)"></div><span class="nw rpt" id="evM" style="font-size:13px"></span><span class="nm rpt" style="font-size:15px;background:linear-gradient(#ffb04a,#e0661a)">Missions</span></button></div>
-  <div class="sec"><span class="rpt">Featured Modes</span></div>
-  <button class="tk" data-a="play" style="background-image:url(assets/mode_flag.jpg?v=1);--c:#2a7ae0"><small>★ CAPTURE THE FLAG</small><b class="rpt">Flag Duel</b><span class="pill">3 vs 3</span><span class="go">Play</span></button>
-  <button class="tk" data-a="setupB" style="background-image:url(assets/mode_chaos.jpg?v=1);--c:#e0661a"><small>★ ALL MODES</small><b class="rpt">Game Modes</b><span class="pill">Brawl · Hill · Flags</span><span class="go">Choose</span></button></div>`;
+  </div>`;
  document.body.appendChild(E);let bypass=0;
  const sb=document.getElementById("hmSeason");if(sb)window.addEventListener("click",e=>{if(bypass||!e.target.closest||!e.target.closest("#hmSeason"))return;e.stopImmediatePropagation();e.preventDefault();
   try{const S2=document.getElementById("passS"),pt=S2&&$(S2,".ptime");const tv=pt?pt.textContent.split(" ")[0]:"";$(E,"#evT").textContent=tv?"⏱ "+tv:"";$(E,"#evT").style.display=tv?"":"none";const m=(document.getElementById("misN")||{}).textContent||"";$(E,"#evM").textContent=m&&m!=="0"?m:"";$(E,"#evM").style.display=m&&m!=="0"?"":"none"}catch(er){}
