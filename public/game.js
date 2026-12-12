@@ -6125,9 +6125,9 @@ html.rg5drag #hm{transition:none}
   window.__rg5=1;let idx=2,W=innerWidth,drag=null;
   const render=k=>{try{k==="shop"?(window.__sR&&__sR()):k==="heroes"?(window.__hR&&__hR()):k==="league"?(window.__lR&&__lR()):0;if(k==="events"){const pt=$("#passS .ptime"),tv=pt?pt.textContent.split(" ")[0]:"",e=$("#evT");if(e){e.textContent=tv?"⏱ "+tv:"";e.style.display=tv?"":"none"}}}catch(e){}};
   const ensureW=()=>{const g=$('#shopTabs button[data-t="w"]');g&&!g.classList.contains("on")&&g.click()};
-  const setX=(px,anim)=>{T.classList.toggle("anim",!!anim);T.style.transform=`translate3d(${px}px,0,0)`;const hm=$("#hm");if(hm){const d=Math.min(1,Math.abs(px+2*W)/W);hm.style.opacity=String(1-d)}};
+  let rq=0,pend=null;const apply=()=>{rq=0;if(!pend)return;const[px,anim]=pend;pend=null;T.classList.toggle("anim",!!anim);T.style.transform=`translate3d(${px}px,0,0)`;const hm=$("#hm");if(hm){hm.style.willChange="opacity";const d=Math.min(1,Math.abs(px+2*W)/W);hm.style.opacity=String(1-d)}};const setX=(px,anim)=>{pend=[px,anim];if(anim){apply();return}rq||(rq=requestAnimationFrame(apply))};
   const bar=()=>{P.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.p===ORDER[idx]));D.querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",k===idx))};
-  const go=(i,anim=true)=>{i=Math.max(0,Math.min(4,i));const ch=i!==idx;idx=i;W=innerWidth;if(ORDER[i]==="shop")ensureW();render(ORDER[i]);ORDER.forEach((k,j)=>Math.abs(j-i)===1&&render(k));setX(-i*W,anim);bar();if(ch){try{oe.ui()}catch(e){}}};
+  const done={};let rt=0;const go=(i,anim=true)=>{i=Math.max(0,Math.min(4,i));const ch=i!==idx;idx=i;W=innerWidth;setX(-i*W,anim);bar();cur5();if(ch){try{oe.ui()}catch(e){}}clearTimeout(rt);rt=setTimeout(()=>{if(drag)return;if(ORDER[i]==="shop")ensureW();if(ch||!done[ORDER[i]]){render(ORDER[i]);done[ORDER[i]]=1}ORDER.forEach((k,j)=>{if(Math.abs(j-i)===1&&!done[k]){render(k);done[k]=1}})},anim?420:0)};const cur5=()=>{T.querySelectorAll(".pn").forEach((p,j)=>p.classList.toggle("cur",j===idx));window.__rgPause=idx!==2&&!drag};
   window.__rgGo=k=>go(ORDER.indexOf(k));
   P.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;e.stopImmediatePropagation();go(ORDER.indexOf(b.dataset.p))},true);
   // hijack old entry points
@@ -6149,11 +6149,11 @@ html.rg5drag #hm{transition:none}
    e.stopImmediatePropagation();const t=document.getElementById(a);t&&t.click()},true);
   // drag
   const skip=t=>t.closest&&t.closest("input,textarea");const scr=t=>t.closest&&t.closest(".hs,.ladder,#chips,.whs");
-  window.addEventListener("touchstart",e=>{if(!R.classList.contains("show")||e.touches.length>1||skip(e.target))return;const t=e.touches[0];drag={x:t.clientX,y:t.clientY,t:Date.now(),lock:0,dx:0,sc:scr(e.target)}},{passive:true});
+  window.addEventListener("touchstart",e=>{if(!R.classList.contains("show")||e.touches.length>1||skip(e.target))return;const t=e.touches[0];drag={x:t.clientX,y:t.clientY,t:Date.now(),lock:0,dx:0,sc:scr(e.target)};window.__rgPause=false},{passive:true});
   window.addEventListener("touchmove",e=>{if(!drag)return;const t=e.touches[0],dx=t.clientX-drag.x,dy=t.clientY-drag.y;
    if(!drag.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;drag.lock=Math.abs(dx)>Math.abs(dy)*1.15?1:2;const sc=drag.sc;if(drag.lock===1&&sc&&((dx<0&&sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2)||(dx>0&&sc.scrollLeft>2)))drag.lock=2;if(drag.lock===1)document.documentElement.classList.add("rg5drag")}
-   if(drag.lock!==1)return;let d=dx;if((idx===0&&d>0)||(idx===4&&d<0))d*=.3;drag.dx=d;setX(-idx*W+d,false);if(e.cancelable)e.preventDefault()},{passive:false});
-  const end=()=>{if(!drag)return;const g=drag;drag=null;document.documentElement.classList.remove("rg5drag");if(g.lock!==1)return;const v=g.dx/Math.max(1,Date.now()-g.t);
+   if(drag.lock!==1)return;const nw=performance.now();if(drag.lt){drag.v=(t.clientX-drag.lx)/Math.max(1,nw-drag.lt)}drag.lx=t.clientX;drag.lt=nw;let d=dx;if((idx===0&&d>0)||(idx===4&&d<0))d*=.3;drag.dx=d;setX(-idx*W+d,false);if(e.cancelable)e.preventDefault()},{passive:false});
+  const end=()=>{if(!drag)return;const g=drag;drag=null;document.documentElement.classList.remove("rg5drag");if(g.lock!==1){cur5();return}const v=g.v!==undefined?g.v:g.dx/Math.max(1,Date.now()-g.t);
    let n=idx;if(g.dx<-W*.22||v<-.45)n++;else if(g.dx>W*.22||v>.45)n--;go(n);
    window.__rgNoClick=Date.now()};
   window.addEventListener("touchend",end,{passive:true});window.addEventListener("touchcancel",end,{passive:true});
@@ -6167,4 +6167,6 @@ html.rg5drag #hm{transition:none}
    const ev=P.querySelector('[data-p=events]');let n=((($("#misN")||{}).textContent)||"").trim();let dd=ev.querySelector(".dot");if(n&&n!=="0"){dd||(dd=document.createElement("b"),dd.className="dot",ev.appendChild(dd));dd.textContent=n}else dd&&dd.remove()}catch(e){window.__rg5Err=String(e)}},400);
   go(2,false);return true};
  const iv=setInterval(()=>{if(init())clearInterval(iv)},300)}}
+;{const R0=wt.render.bind(wt);wt.render=function(){if(window.__rgPause&&document.getElementById("rg5")&&document.getElementById("rg5").classList.contains("show"))return;return R0.apply(this,arguments)};
+ const st=document.createElement("style");st.textContent=`#rg5 .trk{backface-visibility:hidden;transform-style:flat}#rg5 .pn{contain:layout paint;transform:translateZ(0)}#rg5 .pn:not(.cur) *{animation-play-state:paused!important}#rg5 .trk.anim{transition:transform .34s cubic-bezier(.2,.85,.25,1)}html.rg5drag #rg5 .pn *{pointer-events:none}`;document.head.appendChild(st)}
 ;window.__HEROES=tt;
