@@ -22,6 +22,7 @@ jobs:
           grep -q 'window.__SITE=0' public/index.html
           grep -q 'k28-oasis2' public/index.html
           sed -i 's/t=Pe.get("ctf_mapr",!0)/t=new URLSearchParams(location.search).get("oasis")==="1"?false:Pe.get("ctf_mapr",!0)/' public/game.js
+          sed -i 's/\["mknight","mrogue","mbarbarian","mmage",/["mmage","mknight","mrogue","mbarbarian",/' public/game.js
           cat lagoon-preview.js >> public/game.js
           cat >> public/game.js <<'DEMO'
           ;if(new URLSearchParams(location.search).get('oasis')==='1'){
@@ -36,16 +37,22 @@ jobs:
             pick();Wn();Fr();
             // Enter the showcase directly. Audio unlocks on the first gesture.
             window.addEventListener("pointerdown",()=>Nt(),{once:true,capture:true});
-            requestAnimationFrame(()=>{if(x.mode==="menu"){pick();rt()}});
+            const began=performance.now();
+            const launchReady=()=>{
+              if(x.mode!=="menu")return;
+              if(!Di.mage.ready&&performance.now()-began<16000){setTimeout(launchReady,80);return}
+              pick();rt();
+            };
+            launchReady();
             const play=H('#playB');
             play.addEventListener('click',function launch(ev){
               ev.stopImmediatePropagation();ev.preventDefault();
-              Nt();pick();rt();
+              Nt();launchReady();
             },true);
-            window.oasisStatus=()=>[x.mode,x.player?.hero?.id,ki[x.map]?.n,x.gm,x.time,x.player?.pos.x,x.player?.pos.z];
+            window.oasisStatus=()=>[x.mode,x.player?.hero?.id,ki[x.map]?.n,x.gm,x.time,x.player?.pos.x,x.player?.pos.z,!!x.player?.body?.userData?.meshy];
           }
           DEMO
-          sed -i 's/k28-oasis2/k28-oasis-demo5/g' public/index.html
+          sed -i 's/k28-oasis2/k28-oasis-demo6/g' public/index.html
           node --check --input-type=module < public/game.js
       - name: Publish isolated preview
         id: oasis
@@ -76,13 +83,13 @@ jobs:
               let errors=0;
               p.on('pageerror',e=>{if(errors++<4)console.log('OASISTEST',e.message.slice(0,160),e.stack?.slice(0,220))});
               p.on('console',m=>{if(m.type()==='error'&&errors++<5)console.log('OASISTEST',m.text().slice(0,250))});
-              await p.goto(process.env.PREVIEW+'/?oasis=1&nosw=1&v=5',{waitUntil:'domcontentloaded',timeout:60000});
-              await p.waitForFunction(()=>window.oasisStatus,{},{timeout:85000});
+              await p.goto(process.env.PREVIEW+'/?oasis=1&nosw=1&v=6',{waitUntil:'domcontentloaded',timeout:60000});
+              await p.waitForFunction(()=>window.oasisStatus?.()[0]==="play",{},{timeout:85000});
               console.log('OASISTEST menu',await p.evaluate(()=>window.oasisStatus()));
               try{await p.waitForFunction(()=>window.oasisStatus()[0]==='play'&&window.oasisStatus()[4]<179.55,null,{timeout:65000});}catch(err){console.log("OASISTEST slow");process.exitCode=1}
               console.log('OASISTEST match',await p.evaluate(()=>window.oasisStatus()));
               const state=await p.evaluate(()=>window.oasisStatus());
-              if(state[1]!=='mage'||state[2]!=='Sunken Canyon'||state[6]>18)process.exitCode=1;
+              if(state[1]!=='mage'||state[2]!=='Sunken Canyon'||state[6]>18||!state[7])process.exitCode=1;
               await p.touchscreen.tap(302,670);
               const jpeg=(await p.screenshot({type:'jpeg',quality:89})).toString('base64');
               for(const part of jpeg.match(/.{1,2600}/g))console.log('ARENAIMG '+part);
