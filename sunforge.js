@@ -12,7 +12,7 @@ function sunforgeFire(){
    vec2 dir=normalize(aim.xy+vec2(.0001,0.));
    vec2 lateral=vec2(-dir.y,dir.x);
    float stretch=clamp(length(aim.xy)*1.17,.84,1.36);
-   center.xy+=dir*(uv.x-.80)*8.3*stretch+lateral*(uv.y-.5)*3.15*length(aim);
+   center.xy+=dir*(uv.x-.80)*10.1*stretch+lateral*(uv.y-.5)*3.15*length(aim);
    gl_Position=projectionMatrix*center;
  }`,
  fragmentShader:`
@@ -23,31 +23,31 @@ function sunforgeFire(){
    float tail=clamp(-p.x/6.5,0.,1.);
    float t=clock*13.;
    float w=sin(4.2*p.x+t)+.44*sin(p.x*8.2+1.64*t);
-   float dy=p.y-(.05+.115*tail)*w;
+   float dy=p.y-.38*sin(tail*3.14)-(.05+.115*tail)*w;
    float dist=length(p);
    float hot=1.-smoothstep(.31,.57,dist+.025*w);
    float shell=1.-smoothstep(.58,.68,dist+.04*w);
    float taper=pow(1.-tail,1.65);
-   float width=taper*(.53+.09*w);
+   float width=taper*taper*(.41+.08*w);
    float stream=(1.-smoothstep(width*.45,width+.045,abs(dy)))*smoothstep(-6.4,-4.,p.x)*(1.-smoothstep(-.4,.24,p.x));
    float twist=sin(t*.55+p.x*2.9);
    float thread=abs(abs(dy+.14*twist)-(.48+.23*twist)*(1.-tail*.6));
    float ribbon=(1.-smoothstep(.018,.075,thread))*smoothstep(-5.6,-1.2,p.x)*(1.-smoothstep(-.2,.24,p.x));
-   float aura=exp(-dist*1.78)*1.3+exp(-abs(dy)*2.7)*taper*.61*(1.-smoothstep(-.3,.55,p.x));
+   float aura=exp(-dist*1.78)*1.3+exp(-abs(dy)*2.7)*taper*.39*(1.-smoothstep(-.3,.55,p.x));
    float spark=0.;
-   for(int j=0;j<12;j++){
+   for(int j=0;j<23;j++){
      float i=float(j),age=fract(.31*i+clock*(1.35+.037*i));
      vec2 delta=p-vec2(-age*5.8,sin(76.1*i)*(.29+age*1.05)+age*.14);
      spark+=max(0.,1.-length(delta*vec2(5.,19.)))*(1.-age);
    }
    float edge=max(shell,stream);
-   vec3 color=mix(vec3(1.,.084,.002),vec3(1.,.29,.008),edge);
-   color=mix(color,vec3(1.,.82,.065),max(hot,max(ribbon,stream*stream*(1.-tail))));
+   vec3 color=mix(vec3(1.,.084,.002),vec3(1.,.083,.001),edge);
+   color=mix(color,vec3(1.,.54,.009),max(hot,max(ribbon,stream*stream*(1.-tail))));
    color=mix(color,vec3(1.,1.,.87),max(1.-smoothstep(.19,.39,dist),clamp(spark*2.,0.,1.)));
-   float alpha=clamp(max(edge,max(ribbon,spark*2.))+aura*.68,0.,1.);
+   float alpha=clamp(max(edge,max(ribbon,spark*2.))+aura*.42,0.,1.);
    alpha*=1.-smoothstep(1.32,1.57,abs(p.y));
    alpha*=1.-smoothstep(1.15,1.65,p.x);
-   gl_FragColor=vec4(color*1.39,alpha);
+   gl_FragColor=vec4(color*1.17,alpha);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
  }`});
@@ -153,7 +153,7 @@ function sfPalace(parent){
   const point=(t,r)=>[13+Math.cos(t)*r,4.48+Math.sin(t)*r,-51.5];
   tri(point(A,4.23),point(B,4.23),point(A,4.7),milk);tri(point(B,4.23),point(B,4.7),point(A,4.7),milk)
  }
- parent.add(mesh())
+ const palace=mesh();sfFinish(palace.material,1);palace.scale.set(.71,.75,.74);palace.position.set(3.77,0,-12.6);parent.add(palace)
 }
 function sfGroves(parent,layout){
  const {turn,tri,mesh,mul}=sfBuilder(),rand=FR(82231),tau=Math.PI*2;
@@ -172,20 +172,6 @@ function sfGroves(parent,layout){
      for(const side of [-1,1]){
       const b=pt(.49,.21*side,y*.89),d=pt(.82,.145*side,y*.94);
       tri(start,b,mid,tint,side>0?.54:.72);tri(mid,b,d,tint,side>0?.92:1.17);tri(mid,d,tip,mul(tint,1.27))
-     }
-    }
-   }
-   // Split leaflets arch over the original flexible canopy.
-   for(let j=0;j<11;j++){
-    const a=j*tau/11+.08*rand(),c=Math.cos(a),s=Math.sin(a),l=1.7+rand()*.8;
-    const high=j%3===0?1.1:0;
-    const point=(v,d)=>[X+c*l*v-s*d,4.26+Math.sin(v*2.9)*.78+high*v-1.24*v*v-Math.abs(d)*.44,Z+s*l*v+c*d];
-    const green=[.05+rand()*.07,.29+rand()*.23,.024];
-    for(let k=0;k<8;k++){
-     const v=k/8,b=.45*Math.sin(.17+v*2.84);
-     for(const dir of [-1,1]){
-      const A=point(v,0),B=point(v+.13,0),C=point(v+.15,dir*b),D=point(v+.24,dir*b*.84);
-      tri(A,C,B,green,.7+v);tri(B,C,D,[green[0]+.12,green[1]+.14,.035],.88+v*.42)
      }
     }
    }
@@ -218,7 +204,7 @@ function sfCasks(){
    turn(r*Math.cos(a),h*sign*.65,r*Math.sin(a),[[-.047,0],[0,.058,gold],[.047,0,gold]],5)
   }
  }
- const barrel=mesh();
+ const barrel=mesh();sfFinish(barrel.material,2);
  for(const item of Ga){const m=item.g.children[0];m.geometry=barrel.geometry;m.material=barrel.material}
 }
 
@@ -246,7 +232,12 @@ function sfStart(){
   if(x.map!==map||z.on||x.gm!==1)return result;
   const parent=window.__rgL.c.g[map];
   if(!parent.userData.sf){
-   for(const node of parent.children)if(node.isInstancedMesh&&node.geometry===ya.grass.geometry)node.count=Math.min(node.count,970);
+   for(const node of parent.children)if(node.isInstancedMesh&&node.geometry===ya.grass.geometry)node.count=0;
+   const crown=sfCanopy();
+   for(const node of parent.children)if(node.isInstancedMesh&&node.material===ph){
+    node.geometry=crown.geometry;node.material=crown.material;node.computeBoundingSphere()
+   }
+   sfGarden(parent);
    sfGroves(parent,layout);sfPalace(parent);parent.userData.sf=true;
   }
   // Keep the near bank open and give opponents clear approaches.
@@ -255,15 +246,82 @@ function sfStart(){
    const [px,pz]=c.team===0?[6,22]:count++===0?[9,2.5]:[16,-8];
    if(!Ya(px,pz,ai)){c.pos.set(px,0,pz);c.g.position.copy(c.pos)}
   }
-  Object.assign(f4[3],{h:[8.85,10],b:[17.8,14],a:[9,5]});
-  Object.assign(Pr,{h:8.85,b:17.8,a:9});
-  St.set(x.player.pos.x,1.25,x.player.pos.z-9*Qc);ut.fov=55;ut.updateProjectionMatrix();
-  On.intensity=2.62;Il.intensity=1.2;On.color.set(0xffebd5);
-  Ie.fog.color.set(0xbceaff);Ie.fog.near=46;Ie.fog.far=161;
-  if(aa){aa.uniforms.uSharp.value=.65;aa.uniforms.uSat.value=1.11;aa.uniforms.uVig.value=.14}
+  Object.assign(f4[3],{h:[15.7,10],b:[22,14],a:[5.6,5]});
+  Object.assign(Pr,{h:15.7,b:22,a:5.6});
+  St.set(x.player.pos.x,1.25,x.player.pos.z-5.6*Qc);ut.fov=55;ut.updateProjectionMatrix();
+  On.intensity=3.55;Il.intensity=1.38;On.color.set(0xffebd5);
+  Ie.fog.color.set(0xbceaff);Ie.fog.near=69;Ie.fog.far=161;
+  if(aa){aa.uniforms.uSharp.value=.65;aa.uniforms.uSat.value=1.23;aa.uniforms.uVig.value=.14}
   if(x.player.g.children[2]?.material?.color)x.player.g.children[2].material.color.set(0xffbe31);
   window.sunforge=()=>({shots:sa.filter(s=>s.k==="fire"&&s.owner===x.player&&s.o.userData.comet).map(s=>[s.o.position.x,s.o.position.z]),ammo:x.player.ammo,dpr:Se.dpr});
   return result
  };
 }
 sfStart();
+
+// Painted date palms. Fold each pinna around the central vein and shade from root to tip.
+function sfCanopy(){
+ const {turn,tri,mesh}=sfBuilder(),rand=FR(813);
+ for(let j=0;j<14;j++){
+  const y=j*.31,r=.32-.007*j+.125*Math.exp(-j);
+  turn(.14*Math.sin(y),y,0,[[0,r],[.08,r+.041,[.22,.069,.022]],[.26,r-.011,[.54,.24,.064]],[.325,r+.015,[.76,.39,.105]]],9,j*.14)
+ }
+ for(let j=0;j<16;j++){
+  const angle=j*2.4,dx=Math.cos(angle),dz=Math.sin(angle),len=3.2-j*.061,up=1.3+j*.193;
+  const pt=(t,d=0,h=0)=>[dx*t*len-d*dz-.12,4.22+up*t-3.34*t*t-.71*Math.abs(d)+h,dz*t*len+d*dx];
+  for(let k=0;k<13;k++){
+   const t=k/13,v=t+1/13,b=.61*Math.pow(Math.sin(.09+t*3.02),.62);
+   const lum=(.35+.65*Math.sin(t*2.75))*(.63+j*.039);
+   for(let s of [-1,1]){
+    const leaf=[.12+j*.016,.48+j*.023,.013],a=pt(t),c=pt(v),m=pt(t+.13,s*b*.52),n=pt(v+.13,s*b*.51),e=pt(t+.2,s*b),f=pt(v+.2-(rand()<.28?.052:0),s*b*.92,-.055);
+    const l=lum*(s<0?.84:1.14)*(.89+rand()*.19);
+    tri(a,c,m,leaf,l*1.23);tri(m,c,n,leaf,l);tri(m,n,e,leaf,l*.84);tri(e,n,f,leaf,l*.64);
+    tri(a,c,pt(t,.042*s,.004),[.84,.88,.13],lum)
+   }
+  }
+ }
+ return mesh()
+}
+// Object-space textures keep the grain stable as the camera follows a player.
+function sfFinish(material,kind){
+ material.customProgramCacheKey=()=> 'sfPaint'+kind;
+ material.onBeforeCompile=s=>{
+  s.vertexShader='varying vec3 sfPos;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsfPos=position;');
+  s.fragmentShader='varying vec3 sfPos;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+(kind===1?`
+    vec2 wall=vec2(sfPos.x+sfPos.z*.63,sfPos.y)*vec2(.83,1.58);
+    wall.x+=.5*mod(floor(wall.y),2.);
+    vec2 brick=fract(wall);
+    float tint=fract(sin(dot(floor(wall),vec2(13.57,37.41)))*347.2);
+    vec2 gap=min(brick,1.-brick);
+    float mortar=smoothstep(.0,.065,min(gap.x,gap.y));
+    diffuseColor.rgb*=.54+.23*tint+.34*mortar+.21*smoothstep(.82,.97,brick.y);
+    diffuseColor.rgb*=.62+.38*smoothstep(0.,3.,sfPos.y);
+  `:`
+    float u=atan(sfPos.z,sfPos.x+.00001)*45.;
+    float y=sfPos.y;
+    float wave=sin(u+sin(y*4.+u*.06)*.71)+.61*sin(3.3*u+sin(y*8.));
+    diffuseColor.rgb*=.96+.16*wave;
+    diffuseColor.rgb+=vec3(.084,.032,.015)*smoothstep(.48,1.18,y);
+  `));
+ };
+ material.needsUpdate=true
+}
+function sfGarden(parent){
+ const {turn,tri,mesh}=sfBuilder(),rnd=FR(253);
+ for(const [x,z] of [[6,13],[19,13],[8,4],[18,4],[7,-4],[19,-4],[17,18],[8,19],[21,7],[5,7],[4,-12],[22,-13]]){
+  for(let j=0;j<19;j++){
+   const a=j*2.4,d=Math.sqrt(j)*.46,X=x+d*Math.cos(a),Z=z+d*Math.sin(a),r=.39+.43*rnd(),h=r*(1.65-.045*j);
+   turn(X,0,Z,[[0,r*.78],[h*.45,r,[.021,.19,.035]],[h*.81,r*.82,[.075,.41,.027]],[h,r*.37,[.29,.63,.036]],[h,0,[.57,.79,.084]]],7,a);
+   if(j%3)continue;
+   for(let i=0;i<4;i++){
+    const bx=X+r*(rnd()-.5),bz=Z+r*(rnd()-.5),by=h+.045;
+    for(let k=0;k<6;k++){
+     const p=t=>[bx+.175*Math.cos(t),by+.12,bz+.175*Math.sin(t)];
+     tri([bx,by,bz],p(k*1.047),p(k*1.047+.96),i%2?[1,.053,.32]:[1,.66,.04])
+    }
+    turn(bx,by,bz,[[0,.065],[.114,0,[1,.89,.25]]],5)
+   }
+  }
+ }
+ const hedge=mesh();hedge.castShadow=true;parent.add(hedge)
+}
