@@ -6169,4 +6169,51 @@ html.rg5drag #hm{transition:none}
  const iv=setInterval(()=>{if(init())clearInterval(iv)},300)}}
 ;{const R0=wt.render.bind(wt);wt.render=function(){if(window.__rgPause&&document.getElementById("rg5")&&document.getElementById("rg5").classList.contains("show"))return;return R0.apply(this,arguments)};
  const st=document.createElement("style");st.textContent=`#rg5 .trk{backface-visibility:hidden;transform-style:flat}#rg5 .pn{contain:layout paint;transform:translateZ(0)}#rg5 .pn:not(.cur) *{animation-play-state:paused!important}#rg5 .trk.anim{transition:transform .34s cubic-bezier(.2,.85,.25,1)}html.rg5drag #rg5 .pn *{pointer-events:none}`;document.head.appendChild(st)}
+;window.__endNow=()=>{__G.score=[3,1];Un()};
+;{const st=document.createElement("style");st.textContent=`
+/* ---- shared: no purple anywhere ---- */
+html.sb4 #more>#moreS,html.sb4 #shop>#shopS{background:linear-gradient(180deg,#2552c0,#173a8a 60%,#0f2a66)!important}
+/* talents */
+html.sb4 #more #moreS #moreC .up{background:linear-gradient(#fffdf6,#f1ead8)!important;border:0!important;border-radius:20px!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #ffb020,0 6px 12px rgba(0,0,0,.35)!important;color:#1a1440!important;padding:12px 14px!important}
+html.sb4 #more #moreS #moreC .up b{color:#1a1440!important;-webkit-text-stroke:0!important;font-size:17px!important}
+html.sb4 #more #moreS #moreC .up small{color:#5a5070!important}
+html.sb4 #more #moreS #moreC .xbar{background:#d8cfb8!important;height:12px!important;border-radius:6px!important}
+html.sb4 #more #moreS #moreC .xbar u{background:linear-gradient(#ffe27a,#f0960c)!important;border-radius:6px}
+html.sb4 #more #moreS #moreC .sec{display:flex;align-items:center;gap:8px;color:#ffe27a!important;font:400 15px var(--fd)!important;-webkit-text-stroke:3px #0b1c48;paint-order:stroke fill;margin:14px 2px 6px!important}
+html.sb4 #more #moreS #moreC .sec::before{content:"";width:22px;height:22px;flex:0 0 auto;border-radius:50%;background:url(assets/lg_gold.png) center/contain no-repeat}
+html.sb4 #more #moreS #moreC .sec::after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#ffd85a,transparent)}
+html.sb4 #more #moreS #moreC .tier{gap:10px!important}
+html.sb4 #more #moreS #moreC .tier button{position:relative;border:0!important;border-radius:18px!important;padding:12px 10px 12px 54px!important;text-align:left!important;background:linear-gradient(#fffdf6,#f1ead8)!important;box-shadow:0 0 0 2.5px #fff,0 0 0 5px #5a8ad8,0 5px 10px rgba(0,0,0,.3)!important;color:#1a1440!important;opacity:1!important;min-height:74px}
+html.sb4 #more #moreS #moreC .tier button::before{content:"";position:absolute;left:8px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#8ec0ff,#2a62d8);box-shadow:0 0 0 2px #fff}
+html.sb4 #more #moreS #moreC .tier button::after{content:"✦";position:absolute;left:8px;top:50%;width:38px;margin-top:-12px;text-align:center;color:#fff;font:400 20px/24px var(--fd)}
+html.sb4 #more #moreS #moreC .tier button b{display:block;color:#1a1440!important;font:400 16px/1.1 var(--fd)!important;-webkit-text-stroke:0!important}
+html.sb4 #more #moreS #moreC .tier button small{display:block;margin-top:3px;color:#5a5070!important;font:700 11.5px/1.25 var(--f,sans-serif)!important}
+html.sb4 #more #moreS #moreC .tier button.on{box-shadow:0 0 0 2.5px #fff,0 0 0 6px #3cbf3a,0 0 18px rgba(60,191,58,.55)!important}
+html.sb4 #more #moreS #moreC .tier button.on::before{background:radial-gradient(circle at 40% 30%,#c8ffb0,#2fae3a)}
+html.sb4 #more #moreS #moreC .tier button.on::after{content:"✓"}
+html.sb4 #more #moreS #moreC .tier.lock button{filter:saturate(.45);opacity:1!important}
+html.sb4 #more #moreS #moreC .tier.lock button::after{content:"🔒";font-size:15px}
+html.sb4 #more #moreS #moreC .tier:has(button[data-t="3"]) button::before{background:radial-gradient(circle at 40% 30%,#ffe9a6,#f08a0c)}
+html.sb4 #more #moreS #moreC .tier:has(button[data-t="3"]) button::after{content:"★"}
+html.sb4 #more #moreS #moreC .tier.lock:has(button[data-t="3"]) button::after{content:"🔒"}
+/* upgrades */
+html.sb4 #ups .up{background:linear-gradient(#fffdf6,#f1ead8)!important;border:0!important;border-radius:20px!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #5a8ad8,0 6px 12px rgba(0,0,0,.35)!important;color:#1a1440!important;padding:12px 12px 12px 64px!important;position:relative;min-height:66px}
+html.sb4 #ups .up::before{content:"";position:absolute;left:10px;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:14px;background:var(--ui) center/70% no-repeat,radial-gradient(circle at 40% 30%,#8ec0ff,#2a62d8);box-shadow:0 0 0 2px #fff}
+html.sb4 #ups .up:nth-child(1){--ui:url(assets/rw_potion.webp)}html.sb4 #ups .up:nth-child(2){--ui:url(assets/ui_n_shield.webp)}html.sb4 #ups .up:nth-child(3){--ui:url(assets/ui_n_play.webp)}html.sb4 #ups .up:nth-child(4){--ui:url(assets/rw_star.webp)}html.sb4 #ups .up:nth-child(n+5){--ui:url(assets/rw_scroll.webp)}
+html.sb4 #ups .up b{color:#1a1440!important;-webkit-text-stroke:0!important;font:400 17px var(--fd)!important}
+html.sb4 #ups .up small{color:#5a5070!important}
+html.sb4 #ups .up i,html.sb4 #ups .up .pips i,html.sb4 #ups .up u{background-color:#d8cfb8}
+html.sb4 #ups .up button{border:0!important;border-radius:14px!important;font:400 18px var(--fd)!important;color:#fff!important;-webkit-text-stroke:3px #5a2600!important;paint-order:stroke fill;background:linear-gradient(#ffe27a,#ffb020 45%,#f08a0c 55%,#d86a06)!important;box-shadow:inset 0 0 0 2.5px #7a3a00,inset 0 4px 0 rgba(255,255,255,.65),0 4px 0 #5a2600!important;min-width:70px}
+html.sb4 #ups .up button:disabled{filter:grayscale(.7);opacity:.7}
+/* end screen */
+html.sb4 #end #duelTip,html.sb4 #end~#duelTip{display:none!important}
+html.sb4 #passGain{background:linear-gradient(#fff4c8,#ffe08a)!important;border:0!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #ffb020,0 6px 12px rgba(0,0,0,.35)!important;color:#5a2600!important}
+html.sb4 #passGain b,html.sb4 #passGain span{color:#5a2600!important;-webkit-text-stroke:0!important}
+html.sb4 #etab td{background:rgba(255,255,255,.12)!important}
+html.sb4 #etab tr.me td{background:linear-gradient(#fff4c8,#ffe08a)!important;color:#5a2600!important;box-shadow:none!important}
+html.sb4 #end #etab tr.me td,html.sb4 #end #etab tr.me td b{color:#5a2600!important}
+html.sb4 #etab tr.me td small{color:#8a5a10!important}
+html.sb4 #etab tr.me td,html.sb4 #etab tr.me td b,html.sb4 #etab tr.me td *{-webkit-text-stroke:0!important;text-shadow:none!important}
+html.sb4 #esheet{background:linear-gradient(180deg,#2552c0,#173a8a 60%,#0f2a66)!important}
+`;document.head.appendChild(st);setInterval(()=>{const e=document.getElementById("end"),d=document.getElementById("duelTip");if(e&&d)d.style.visibility=e.classList.contains("show")?"hidden":""},300)}
 ;window.__HEROES=tt;
