@@ -5607,7 +5607,7 @@ let st=0;const L0=Le;Le=function(t){L0.apply(this,arguments);try{st+=t;
  const seg=document.querySelector('.seg[data-k="map"]');if(seg){const r=seg.querySelector('button[data-v="r"]');for(const k of Object.keys(IDX)){const c=document.createElement("button");c.dataset.v=k;c.textContent=ki[k].n;seg.insertBefore(c,r||null)}}
 }}
 ;{if(!/[?&]oldmenu=1/.test(location.search)){const MB=window.__menuBg={on:!1,err:null};
- const img=new Image();const tex=new Za(img);tex.colorSpace=un;img.onload=()=>{tex.needsUpdate=!0;MB.ok=1};img.src="assets/bg_home.jpg?v=1";
+ const img=new Image();const tex=new Za(img);tex.colorSpace=un;img.onload=()=>{tex.needsUpdate=!0;MB.ok=1};img.src="assets/bg_home.jpg?v=2";
  const L=6,IA=864/1536,PU=.5,PV=.405;let prevBg=null,prevMask=1,acc=9;const V=ut.position.clone();
  const tag=()=>{for(const h of pi){h.g.children[0]&&h.g.children[0].traverse(o=>o.layers.enable(L));h.sp&&h.sp.layers.enable(L)}Ie.traverse(o=>{o.isLight&&o.layers.enable(L)})};
  const L0=Le;Le=function(t){L0.apply(this,arguments);try{const m=document.getElementById("menu");const home=x.mode==="menu"&&!x.podium&&m&&m.classList.contains("show")&&m.dataset.page==="home"&&MB.ok;
