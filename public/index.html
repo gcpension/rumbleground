@@ -390,7 +390,7 @@ body.intro #hud,body.intro #touch{opacity:0!important;pointer-events:none}
   <button class="ib" id="zoomB" aria-label="Zoom"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></svg></button>
   <button class="ib" id="viewB" aria-label="Camera angle"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
   <div id="feed"></div>
-  <div id="ann"></div><div id="sub"></div>
+  <div id="arenaNotice"><div id="ann"></div><div id="sub"></div></div>
   <div id="resp"></div>
   <div id="buffs"></div>
   <div id="arrow"></div><i class="thr"></i><i class="thr"></i><i class="thr"></i>
@@ -631,7 +631,7 @@ body.intro #blkB,body.intro #duelTip{opacity:0!important}
 <script src="/__/firebase/init.js"></script>
 <script>addEventListener("error",function(e){if(e&&e.filename&&/ktx2\.js/.test(e.filename))window.__ktxErr="js:"+e.message},true)</script>
 <script src="ktx2.js?v=3"></script>
-<script type="module" src="game.js?v=k28"></script>
+<script type="module" src="game.js?v=k28-arena1"></script>
 <style id="skin">
 /*SKIN*/
 /* ================= skin: tournament heraldry in toy plastic =================
@@ -852,6 +852,66 @@ html.rtl #prof #pname{font-size:14px;letter-spacing:0}
 @media (min-aspect-ratio:1/1){#load{padding-top:calc(3.5vh + var(--st,0px))}#loadArt{background:url(assets/splash3_p.jpg) 50% 40%/contain no-repeat,linear-gradient(rgba(30,16,50,.6),rgba(30,16,50,.6)),url(assets/splash3_p.jpg) 50% 45%/cover no-repeat}#load .logo{align-self:flex-start;margin-left:2.5vw;transform:rotate(-4deg) scale(.6);transform-origin:0 0}}
 @media (prefers-reduced-motion:reduce){#loadBar:after{animation:none}}
 /*END*/
+</style>
+<script>
+{
+ const err=document.getElementById('err');
+ const recover=()=>{
+   if(!err||!err.textContent.includes('This device cannot show 3D graphics.')||err.querySelector('button'))return;
+   const he=navigator.language.startsWith('he');
+   err.dir=he?'rtl':'ltr';
+   const title=document.createElement('strong'), explain=document.createElement('p'),retry=document.createElement('button'),copy=document.createElement('button');
+   title.textContent='RUMBLEGROUND';
+   explain.textContent=he?'תצוגת התלת־ממד לא זמינה. נסו לטעון שוב או לפתוח את הקישור בדפדפן שתומך ב־WebGL 2.':'3D graphics are unavailable. Retry or open the link in a browser with WebGL 2 enabled.';
+   retry.textContent=he?'לנסות שוב':'Retry';
+   copy.textContent=he?'העתקת קישור':'Copy link';
+   retry.onclick=()=>location.reload();
+   copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);copy.textContent=he?'הועתק':'Copied'}catch{copy.textContent=he?'העתיקו משורת הכתובת':'Copy from the address bar'}};
+   err.classList.add('recover');err.replaceChildren(title,explain,retry,copy);
+ };
+ if(err){new MutationObserver(recover).observe(err,{childList:true});recover()}
+}
+</script>
+<style id="arena-polish">
+#err.recover{flex-direction:column;gap:14px;background:radial-gradient(ellipse at 50% 20%,#265297,#0d1738);color:white}
+#err.recover strong{color:#ffdb71;font:900 clamp(20px,6vw,35px) system-ui}
+#err.recover p{max-width:390px;margin:0 0 8px}
+#err.recover button{font:800 17px system-ui;background:#ffd15f;color:#392305;padding:12px 18px;border:0;border-radius:14px;min-width:190px}
+#err.recover button+button{background:#253d74;color:white;border:1px solid #799bda}
+#arenaNotice{position:absolute;inset-inline:0;top:calc(var(--st,0px) + 162px);margin:auto;width:min(74vw,350px);pointer-events:none;z-index:4}
+#hud #arenaNotice :is(#ann,#sub){position:static;letter-spacing:.02em;line-height:1.14;overflow-wrap:anywhere;text-shadow:0 2px 2px #080f24;-webkit-text-stroke:0;background:rgba(11,21,46,.92);margin:0}
+#hud #arenaNotice #ann{border-radius:14px;padding:6px 10px;font-size:clamp(15px,4.3vw,20px);border-inline-start:3px solid currentColor;border-inline-end:3px solid currentColor}
+#hud #arenaNotice #ann.detail{border-radius:14px 14px 0 0;border-color:transparent}
+#hud #arenaNotice #sub{font:700 12px/1.2 var(--f,system-ui);padding:0 9px 6px;border-radius:0 0 14px 14px;color:#eef4ff}
+#arenaNotice #sub:empty,#arenaNotice #ann:not(.on){display:none}
+#hud:has(#ann.on) #feed{top:calc(var(--st,0px) + 228px)}
+#hud #feed div.personal{background:#102d35;color:#fff;border-inline-start:3px solid #69faca;box-shadow:0 2px 6px #08132a55}
+#touch:not(.desk) :is(.cb,#joyBase,#fireKnob,#joyKnob){backdrop-filter:none;-webkit-backdrop-filter:none}
+#touch:not(.desk) .cb .ic{width:calc(22px * var(--k,1));height:calc(22px * var(--k,1))}
+#touch:not(.desk) .cb span{font-size:clamp(8px,2.4vw,11px);letter-spacing:.025em}
+#touch:not(.desk) #specB{background:radial-gradient(circle at 40% 16%,#176da7e8,#0b2549ed)}
+#touch:not(.desk) #dodgeB{background:radial-gradient(circle at 40% 16%,#278662e8,#0a352ded)}
+#touch:not(.desk) #ultB:not(.rdy){background:radial-gradient(circle at 40% 16%,#674824e8,#251938ed)}
+#touch:not(.desk) #ultB.rdy{box-shadow:0 0 0 3px #fff5bf,0 0 20px #ffbd28}
+#arenaGuide,#pause.arenaQuick #help{display:none}
+#pause.arenaQuick{background:#061031d9;gap:12px;overflow:auto;justify-content:safe center;padding:calc(12px + var(--st,0px)) 12px calc(12px + var(--sb,0px));touch-action:pan-y}
+#pause.arenaQuick .big1{font-size:clamp(24px,6vh,42px)}
+#pause.arenaQuick #arenaGuide{display:block;width:min(94%,400px);background:linear-gradient(148deg,#233f78,#101d41);border:1px solid #7597d6;border-radius:18px;padding:3px 15px;box-sizing:border-box;box-shadow:0 5px 0 #06132c}
+#arenaGuide div{display:grid;grid-template-columns:26% 1fr;text-align:start;gap:6px;padding:10px 0;color:#f5f8ff;font:600 14px/1.25 system-ui}
+#arenaGuide div+div{border-top:1px solid #ffffff21}
+#arenaGuide b{color:#9ae6ff}
+#arenaGuide div:first-child b{color:#ffda73}
+#pause.arenaQuick .row2{display:flex;max-width:400px;flex-wrap:wrap;justify-content:center;gap:9px}
+#pause.arenaQuick #resB{min-width:46%}
+@media(max-height:520px){
+ #hud #arenaNotice{top:calc(var(--st,0px) + 78px);width:min(42vw,320px)}
+ #hud #arenaNotice #ann{font-size:14px;padding:4px}
+ #hud #arenaNotice #sub{font-size:11px}
+ #hud:has(#ann.on) #feed{top:calc(var(--st,0px) + 132px)}
+ #arenaGuide div{padding:4px 0;font-size:12px}
+ #pause.arenaQuick{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){#touch #ultB.rdy,#arenaNotice #ann{animation:none!important;transition:none!important}}
 </style>
 </body>
 </html>
