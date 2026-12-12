@@ -6017,4 +6017,79 @@ html.sb4 #passS .pf span,html.sb4 #passS .pv span{color:#fff!important;-webkit-t
   const so=$("#shop"),sOn=!!so&&so.classList.contains("show")&&!SP.dataset.ups&&!$("#passO.show")&&!($("#moreO")&&$("#moreO").classList.contains("show"));if(sOn!==SP.classList.contains("show")){SP.classList.toggle("show",sOn);if(sOn){const w=$('#shopTabs button[data-t="w"]');w&&!w.classList.contains("on")&&w.click();sRender()}}
   if(so&&!so.classList.contains("show"))delete SP.dataset.ups}catch(e){window.__pg2Err=String(e)}},150);
 }}
+;{if(!/[?&]oldmenu=1/.test(location.search)){const st=document.createElement("style");st.id="pgrcss";st.textContent=`
+#lpg .bg{background-image:url(assets/art2_league.jpg?v=1);background-position:center 30%}
+#lpg .crest{display:block;width:180px;height:180px;margin:6px auto 0;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));animation:wBob 2.6s ease-in-out infinite}
+#lpg .cur{text-align:center;margin-top:-6px}
+#lpg .cur .rib{font-size:26px}
+#lpg .rt{margin:14px 14px 0;padding:14px 16px}
+#lpg .rt .tp{display:flex;justify-content:space-between;font-size:16px}
+#lpg .rt .bar{position:relative;height:20px;margin-top:8px;border-radius:10px;background:rgba(0,0,0,.35);overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
+#lpg .rt .bar u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ffe27a,#f0960c);box-shadow:inset 0 3px 0 rgba(255,255,255,.45)}
+#lpg .rt small{display:block;margin-top:8px;font:700 13px var(--f,sans-serif);color:#dce8ff}
+#lpg .ladder{display:flex;gap:6px;overflow-x:auto;padding:16px 14px 8px;scrollbar-width:none}
+#lpg .ladder .tier{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;padding:10px 4px;text-align:center;border-radius:18px;font-size:14px;white-space:nowrap}
+#lpg .ladder .tier img{width:64px;height:70px;object-fit:contain;display:block;margin:0 auto 4px}
+#lpg .tier small{display:block;font-size:12px;color:#ffe27a}
+#lpg .tier.lk img{filter:grayscale(.8) brightness(.6)}
+#lpg .tier.on{box-shadow:inset 0 0 0 3px #ffd85a,0 0 18px rgba(255,210,60,.55),0 8px 18px rgba(0,0,0,.4)}
+#lpg .rw{margin:10px 14px 0;padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:16px}
+#lpg .rw img{width:56px;height:56px;object-fit:contain}
+#lpg .rw span{display:block;font:700 12.5px var(--f,sans-serif);color:#dce8ff}
+/* pager */
+#pgr{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:61;height:66px;display:none;border-radius:24px;background:linear-gradient(#ffffff,#e4ecfb);box-shadow:0 5px 0 #9fb2d8,0 10px 22px rgba(0,0,0,.4);font-family:var(--fd);max-width:460px;margin:0 auto}
+#pgr.show{display:flex}
+#pgr button{flex:1;position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;font:400 11.5px var(--fd);color:#2a3a66}
+#pgr img{position:absolute;bottom:20px;width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));transition:transform .25s}
+#pgr .on{flex:1.35}
+#pgr .on::before{content:"";position:absolute;left:50%;top:-22px;width:70px;height:70px;margin-left:-35px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff2a0,#ffb21e 60%,#e07a06);box-shadow:0 0 0 4px #fff,0 5px 0 4px #9fb2d8,0 0 20px rgba(255,170,40,.6)}
+#pgr .on img{width:54px;height:54px;bottom:24px}
+#pgr .on span{position:relative;padding:2px 9px;border-radius:9px;background:linear-gradient(#3a7ae8,#1f4aaa);color:#fff;-webkit-text-stroke:2.5px #0b1c48;paint-order:stroke fill}
+#pgr .dot{position:absolute;top:6px;right:22%;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e0382c;color:#fff;font-size:12px;line-height:18px;box-shadow:0 0 0 2px #fff}
+.pg2 .body{padding-bottom:150px!important}
+.pg2 .foot{bottom:calc(74px + env(safe-area-inset-bottom))!important;background:none!important;padding-top:0!important}
+.pg2.slide-l{animation:pgL .28s cubic-bezier(.2,.9,.3,1)}.pg2.slide-r{animation:pgR .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes pgL{from{transform:translateX(30%);opacity:.3}to{transform:none;opacity:1}}@keyframes pgR{from{transform:translateX(-30%);opacity:.3}to{transform:none;opacity:1}}
+#evh{z-index:57!important}#evh .in{padding-bottom:100px!important}
+html.pgr-on #bnav{visibility:hidden}
+#pgDots{position:fixed;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom));z-index:61;display:none;justify-content:center;gap:6px;pointer-events:none}
+#pgDots.show{display:flex}#pgDots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.45);transition:width .2s}#pgDots i.on{width:20px;background:#ffd85a}
+`;document.head.appendChild(st);
+ const $=(q,r=document)=>r.querySelector(q);
+ /* ===== LEAGUE page ===== */
+ const LP=document.createElement("div");LP.id="lpg";LP.className="pg2";document.body.appendChild(LP);
+ const LN=["bronze","silver","gold","platinum","diamond","legend"];
+ const lRender=()=>{const r=fa.r|0,t=Xo(r),nx=Xi[t+1],lo=Xi[t][1],hi=nx?nx[1]:lo,pc=nx?Math.round((r-lo)/(hi-lo)*100):100,rew=t*60;
+  LP.innerHTML=`<div class="bg"></div><div class="top"><b class="ttl rpt">League</b><span class="coin2 rpt"><img src="assets/rw2_coins.png"><span>${$("#coinN")?$("#coinN").textContent:0}</span></span><button class="x" data-a="home">✕</button></div>
+  <div class="body"><img class="crest" src="assets/lg_${LN[t]}.png"><div class="cur"><span class="rib rpt">${Xi[t][0]} League</span></div>
+  <div class="glass rt rpt"><div class="tp"><span>Rating ${r}</span><span>${nx?nx[0]+" at "+hi:"Top league!"}</span></div><div class="bar"><u style="width:${pc}%"></u></div><small>Win online battles to climb. ${nx?(hi-r)+" points to "+nx[0]+".":""}</small></div>
+  <div class="ladder">${Xi.map((e,i)=>`<div class="tier glass rpt ${i===t?"on":""} ${i>t?"lk":""}"><img src="assets/lg_${LN[i]}.png">${e[0]}<small>${e[1]}+</small></div>`).join("")}</div>
+  <div class="glass rw rpt"><img src="assets/rw2_chest_gold.png"><div>Season reward<span>End the season in ${Xi[t][0]} to get ${rew} coins. Higher league = bigger reward.</span></div></div></div>`;
+  const L=$(".ladder",LP),on=$(".tier.on",LP);on&&(L.scrollLeft=on.offsetLeft-120)};
+ /* ===== PAGER ===== */
+ const PAGES=[["shop","Shop","assets/rw2_chest_gold.png"],["heroes","Heroes","assets/pt_knight.jpg"],["home","Battle","assets/ui_n_play.webp"],["league","League","assets/lg_gold.png"],["events","Events","assets/pt_barbarian.jpg"]];
+ const P=document.createElement("nav");P.id="pgr";P.innerHTML=PAGES.map(p=>`<button data-p="${p[0]}"><img src="${p[2]}" style="${p[0]==="heroes"||p[0]==="events"?"border-radius:12px":""}"><span>${p[1]}</span></button>`).join("");document.body.appendChild(P);
+ const D=document.createElement("div");D.id="pgDots";D.innerHTML=PAGES.map(()=>"<i></i>").join("");document.body.appendChild(D);
+ let EV=$("#evh");const HP=$("#hpg"),SP=$("#spg"),menu=$("#menu");setInterval(()=>{EV=EV||$("#evh")},300);
+ const closeAll=()=>{["#shop","#passO","#moreO","#questO"].forEach(q=>{const o=$(q);o&&o.classList.remove("show")});EV&&EV.classList.remove("show");LP.classList.remove("show");if(menu.dataset.page!=="home"){const b=$("#heroBack");menu.dataset.page==="heroes"&&b?b.click():(menu.dataset.page="home")}};
+ let cur="home";
+ const go=(p,dir)=>{if(p===cur&&p!=="home")return;closeAll();cur=p;
+  if(p==="shop"){const b=$("#shopB");b&&b.click()}else if(p==="heroes"){const b=$("#heroesB");b&&b.click()}else if(p==="league"){lRender();LP.classList.add("show")}else if(p==="events"){EV&&EV.classList.add("show")}
+  setTimeout(()=>{const el=p==="shop"?SP:p==="heroes"?HP:p==="league"?LP:p==="events"?EV:null;if(el&&dir){el.classList.remove("slide-l","slide-r");void el.offsetWidth;el.classList.add(dir>0?"slide-l":"slide-r")}},60)};
+ P.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const a=PAGES.findIndex(q=>q[0]===cur),n=PAGES.findIndex(q=>q[0]===b.dataset.p);try{oe.ui()}catch(er){}go(b.dataset.p,n-a)});
+ LP.addEventListener("click",e=>{if(e.target.closest("[data-a=home]"))go("home",-1)});
+ const lb=$("#lgB");if(lb)lb.addEventListener("click",e=>{if(!document.documentElement.classList.contains("pgr-on"))return;e.stopImmediatePropagation();go("league",1)},true);
+ /* swipe */
+ let sx=0,sy=0,st0=0,ok=0;
+ window.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st0=Date.now();ok=P.classList.contains("show")&&!e.target.closest(".ladder,.hs,#rp,input,#chips,.whs")},{passive:true});
+ window.addEventListener("touchend",e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-st0>700)return;
+  const i=PAGES.findIndex(q=>q[0]===cur),n=i+(dx<0?1:-1);if(n<0||n>=PAGES.length)return;try{oe.ui()}catch(er){}go(PAGES[n][0],dx<0?1:-1)},{passive:true});
+ /* state sync */
+ setInterval(()=>{try{const inMenu=x.mode==="menu"&&!x.podium&&menu.classList.contains("show");const over=$("#passO.show")||$("#moreO.show")||$("#questO.show")||$("#setupB")&&menu.dataset.page==="setup"||menu.dataset.page==="net";
+   const vis=inMenu&&!over;P.classList.toggle("show",vis);D.classList.toggle("show",vis);document.documentElement.classList.toggle("pgr-on",inMenu);
+   let now="home";if(SP&&SP.classList.contains("show"))now="shop";else if(HP&&HP.classList.contains("show"))now="heroes";else if(LP.classList.contains("show"))now="league";else if(EV&&EV.classList.contains("show"))now="events";
+   if(!LP.classList.contains("show")&&cur==="league"&&now==="home"){}cur=now;
+   P.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.p===cur));D.querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",PAGES[k][0]===cur));
+   const ev=P.querySelector('[data-p=events]');let n=((($("#misN")||{}).textContent)||"").trim();let d=ev.querySelector(".dot");if(n&&n!=="0"){d||(d=document.createElement("b"),d.className="dot",ev.appendChild(d));d.textContent=n}else d&&d.remove()}catch(e){window.__pgrErr=String(e)}},150);
+}}
 ;window.__HEROES=tt;
