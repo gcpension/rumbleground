@@ -6127,8 +6127,8 @@ html.rg5drag #hm{transition:none}
   const ensureW=()=>{const g=$('#shopTabs button[data-t="w"]');g&&!g.classList.contains("on")&&g.click()};
   let rq=0,pend=null;const apply=()=>{rq=0;if(!pend)return;const[px,anim]=pend;pend=null;T.classList.toggle("anim",!!anim);T.style.transform=`translate3d(${px}px,0,0)`;const hm=$("#hm");if(hm){hm.style.willChange="opacity";const d=Math.min(1,Math.abs(px+2*W)/W);hm.style.opacity=String(1-d)}};const setX=(px,anim)=>{pend=[px,anim];if(anim){apply();return}rq||(rq=requestAnimationFrame(apply))};
   const bar=()=>{P.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.p===ORDER[idx]));D.querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",k===idx))};
-  const done={};let rt=0;const go=(i,anim=true)=>{i=Math.max(0,Math.min(4,i));const ch=i!==idx;idx=i;W=innerWidth;setX(-i*W,anim);bar();cur5();if(i===2&&anim){window.__rgPause=true;clearTimeout(window.__rgPT);window.__rgPT=setTimeout(()=>{if(!drag&&idx===2)window.__rgPause=false},360)}if(ch){try{oe.ui()}catch(e){}}clearTimeout(rt);rt=setTimeout(()=>{if(drag)return;if(ORDER[i]==="shop")ensureW();if(ch||!done[ORDER[i]]){render(ORDER[i]);done[ORDER[i]]=1}ORDER.forEach((k,j)=>{if(Math.abs(j-i)===1&&!done[k]){render(k);done[k]=1}})},anim?420:0)};const cur5=()=>{T.querySelectorAll(".pn").forEach((p,j)=>{p.classList.toggle("cur",j===idx);p.classList.toggle("near",Math.abs(j-idx)<=1)});window.__rgPause=idx!==2;clearTimeout(window.__rgPT);if(idx===2)window.__rgPause=false};
-  window.__rgGo=k=>go(ORDER.indexOf(k));
+  const done={};let rt=0;const go=(i,anim=true)=>{i=Math.max(0,Math.min(4,i));const ch=i!==idx;idx=i;W=innerWidth;if(window.__rgNative){T.scrollTo({left:i*T.clientWidth,behavior:anim?"smooth":"auto"})}else setX(-i*W,anim);bar();cur5();if(i===2&&anim){window.__rgPause=true;clearTimeout(window.__rgPT);window.__rgPT=setTimeout(()=>{if(!drag&&idx===2)window.__rgPause=false},360)}if(ch){try{oe.ui()}catch(e){}}clearTimeout(rt);rt=setTimeout(()=>{if(drag)return;if(ORDER[i]==="shop")ensureW();if(ch||!done[ORDER[i]]){render(ORDER[i]);done[ORDER[i]]=1}ORDER.forEach((k,j)=>{if(Math.abs(j-i)===1&&!done[k]){render(k);done[k]=1}})},anim?420:0)};const cur5=()=>{T.querySelectorAll(".pn").forEach((p,j)=>{p.classList.toggle("cur",j===idx);p.classList.toggle("near",Math.abs(j-idx)<=1)});window.__rgPause=idx!==2;clearTimeout(window.__rgPT);if(idx===2)window.__rgPause=false};
+  window.__rgGo=k=>go(ORDER.indexOf(k));window.__rgI=()=>idx;window.__rgSet=i=>{idx=i;bar();cur5();if(ORDER[i]==="shop")ensureW();render(ORDER[i]);ORDER.forEach((k,j)=>Math.abs(j-i)===1&&!done[k]&&(render(k),done[k]=1))};
   P.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;e.stopImmediatePropagation();go(ORDER.indexOf(b.dataset.p))},true);
   // hijack old entry points
   const hijack=(id,k)=>{const b=document.getElementById(id);b&&b.addEventListener("click",e=>{if(window.__rgBypass)return;e.stopImmediatePropagation();e.preventDefault();go(ORDER.indexOf(k))},true)};
@@ -6149,7 +6149,7 @@ html.rg5drag #hm{transition:none}
    e.stopImmediatePropagation();const t=document.getElementById(a);t&&t.click()},true);
   // drag
   const skip=t=>t.closest&&t.closest("input,textarea");const scr=t=>t.closest&&t.closest(".hs,.ladder,#chips,.whs");
-  window.addEventListener("touchstart",e=>{if(!R.classList.contains("show")||e.touches.length>1||skip(e.target))return;const t=e.touches[0];drag={x:t.clientX,y:t.clientY,t:Date.now(),lock:0,dx:0,sc:scr(e.target)}},{passive:true});
+  window.addEventListener("touchstart",e=>{if(window.__rgNative||!R.classList.contains("show")||e.touches.length>1||skip(e.target))return;const t=e.touches[0];drag={x:t.clientX,y:t.clientY,t:Date.now(),lock:0,dx:0,sc:scr(e.target)}},{passive:true});
   window.addEventListener("touchmove",e=>{if(!drag)return;const t=e.touches[0],dx=t.clientX-drag.x,dy=t.clientY-drag.y;
    if(!drag.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;drag.lock=Math.abs(dx)>Math.abs(dy)*1.15?1:2;const sc=drag.sc;if(drag.lock===1&&sc&&((dx<0&&sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2)||(dx>0&&sc.scrollLeft>2)))drag.lock=2;if(drag.lock===1){document.documentElement.classList.add("rg5drag");window.__rgPause=true;T.querySelectorAll(".pn").forEach((p,j)=>p.classList.toggle("near",Math.abs(j-idx)<=1))}}
    if(drag.lock!==1)return;const nw=performance.now();if(drag.lt){drag.v=(t.clientX-drag.lx)/Math.max(1,nw-drag.lt)}drag.lx=t.clientX;drag.lt=nw;let d=dx;if((idx===0&&d>0)||(idx===4&&d<0))d*=.3;drag.dx=d;setX(-idx*W+d,false);},{passive:true});
@@ -6218,4 +6218,32 @@ html.sb4 #esheet{background:linear-gradient(180deg,#2552c0,#173a8a 60%,#0f2a66)!
 `;document.head.appendChild(st);setInterval(()=>{const e=document.getElementById("end"),d=document.getElementById("duelTip");if(e&&d)d.style.visibility=e.classList.contains("show")?"hidden":""},300)}
 ;{const L1=Le;Le=function(t){const r=document.getElementById("rg5");if(window.__rgPause&&r&&r.classList.contains("show"))return;return L1.apply(this,arguments)};window.__step=Le;
  const st=document.createElement("style");st.textContent=`#rg5 .pn:not(.near){visibility:hidden}#rg5 .pn{will-change:transform}#rg5 .trk{will-change:transform}html.rg5drag #rg5 .pg2 .bg::after,html.rg5drag #hm::before{transition:none}`;document.head.appendChild(st)}
+;{if(!/[?&]oldmenu=1/.test(location.search)&&!/[?&]jsswipe=1/.test(location.search)){const st=document.createElement("style");st.textContent=`
+html.rgN #rg5 .trk{position:absolute;inset:0;width:auto!important;transform:none!important;transition:none!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;display:flex;pointer-events:auto;touch-action:pan-x pan-y}
+html.rgN #rg5 .trk::-webkit-scrollbar{display:none}
+html.rgN #rg5 .pn,html.rgN #rg5 .pn *{touch-action:pan-x pan-y!important}
+html.rgN #rg5 .pg2 .body,html.rgN #rg5 #evh,html.rgN #rg5 #rpR{overflow-x:hidden!important;overscroll-behavior-x:auto!important;overscroll-behavior-y:contain!important}
+html.rgN #rg5 .pn .hs,html.rgN #rg5 .pn .ladder{overscroll-behavior-x:auto}
+html.rgN #rg5 .pn{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;transform:none!important;will-change:auto!important;contain:paint}
+html.rgN #rg5 .pn:not(.near){visibility:visible}
+html.rgN #rg5 .pn.home{pointer-events:auto}
+html.rgN #rg5 .pn.home>#hm{position:absolute!important;inset:0;z-index:1;pointer-events:none;opacity:1!important}
+html.rgN #rg5 .pn.home>.mt{position:absolute;left:0;right:0;top:0;z-index:2;padding:var(--st,10px) var(--sr,10px) 0 var(--sl,10px);display:flex;justify-content:center;pointer-events:none}
+html.rgN #rg5 .pn.home>.mt>#mtop{width:min(430px,100%);pointer-events:auto}
+html.rgN #menu[data-page=home] #mtop{display:flex}
+`;document.head.appendChild(st);
+ const iv=setInterval(()=>{const R=document.getElementById("rg5"),hm=document.getElementById("hm"),mt=document.getElementById("mtop");if(!R||!hm||!mt||!window.__rgSet)return;clearInterval(iv);
+  const T=R.querySelector(".trk"),H=R.querySelector(".pn.home");window.__rgNative=1;document.documentElement.classList.add("rgN");
+  H.appendChild(hm);const w=document.createElement("div");w.className="mt";const ph=document.createElement("i");ph.id="mtopPH";ph.style.display="none";mt.parentNode.insertBefore(ph,mt);w.appendChild(mt);H.appendChild(w);
+  const menu=document.getElementById("menu");
+  // put #mtop back into the menu when the pager is not showing (other menu pages use it)
+  setInterval(()=>{const on=R.classList.contains("show");if(on&&mt.parentNode!==w)w.appendChild(mt);else if(!on&&mt.parentNode===w)ph.parentNode.insertBefore(mt,ph)},200);
+  let last=-1,tm=0,moving=false;
+  const settle=()=>{moving=false;const i=Math.round(T.scrollLeft/T.clientWidth);if(i!==last){last=i;window.__rgSet(i)}window.__rgPause=i!==2};
+  T.addEventListener("scroll",()=>{if(!moving){moving=true;window.__rgPause=true}clearTimeout(tm);tm=setTimeout(settle,90)},{passive:true});
+  if("onscrollend"in T)T.addEventListener("scrollend",()=>{clearTimeout(tm);settle()});
+  const jump=()=>{T.scrollLeft=window.__rgI()*T.clientWidth};jump();last=window.__rgI();
+  addEventListener("resize",()=>setTimeout(jump,50));
+  new MutationObserver(()=>{if(R.classList.contains("show"))requestAnimationFrame(jump)}).observe(R,{attributes:true,attributeFilter:["class"]});
+ },250)}}
 ;window.__HEROES=tt;
