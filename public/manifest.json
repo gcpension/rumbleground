@@ -1,0 +1,23 @@
+{
+ "name": "Rumbleground",
+ "short_name": "Rumbleground",
+ "start_url": "./index.html?pwa=1",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "portrait",
+ "background_color": "#0e1434",
+ "theme_color": "#163a8f",
+ "icons": [
+  {
+   "src": "assets/icon_192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
