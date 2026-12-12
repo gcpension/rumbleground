@@ -51,23 +51,18 @@ function sunforgeFire(){
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
  }`});
- const old=Jp;
- Jp=function(actor,...args){
-  const r=old(actor,...args);
-  if(actor.hero.proj!=="fire")return r;
-  const shot=sa[sa.length-1];
-  if(!shot||shot.k!=="fire")return r;
-  const obj=shot.o;
+ const acquire=HM.fire;
+ HM.fire=function(){
+  const obj=acquire();
   if(!obj.userData.comet){
    const sprite=new le(plane,comet);sprite.frustumCulled=false;sprite.renderOrder=8;
-   obj.children.forEach((child,i)=>{if(i===0||i===1||i===3||child===obj.userData.hl)child.visible=false});
+   obj.children.forEach((child,i)=>{if(i!==2)child.visible=false});
    obj.add(sprite);obj.userData.comet=sprite;
   }
-  obj.userData.tg.material.color.set(0xff8522);
-  return r;
+  return obj
  };
  const step=Le;
- Le=function(dt){const result=step.apply(this,arguments);clock.value=x.t;return result};
+ Le=function(dt){const result=step.apply(this,arguments);clock.value=x.t;for(const shot of sa)if(shot.k==="fire"&&shot.o.userData.comet){shot.o.userData.hl.visible=false;shot.o.userData.tg.material.color.set(0xff751b)}return result};
  window.__step=Le;
  const blast=rf;
  rf=function(shot,...args){
@@ -190,8 +185,8 @@ function sfStart(){
  if(params.get("oasis")!=="1"||params.get("v")==="6")return;
  const map=ki.findIndex(m=>m.n==="Sunken Canyon"),layout=window.__newMaps.IDX[map];
  layout.trees=layout.trees.map(([x,z])=>x===8&&z===8?[7,8]:x===18&&z===6?[19,6]:[x,z]);
- layout.barrels[0]=[17.4,9];layout.barrels[1]=[8.4,9];
- layout.crates[0]=[10,13];
+ layout.barrels[0]=[17.4,9];layout.barrels[1]=[7,10];
+ layout.crates[0]=[10,14];
  const prior=rt;
  sunforgeFire();sfCasks();
  rt=function(){
@@ -199,22 +194,23 @@ function sfStart(){
   if(x.map!==map||z.on||x.gm!==1)return result;
   const parent=window.__rgL.c.g[map];
   if(!parent.userData.sf){
+   for(const node of parent.children)if(node.isInstancedMesh&&node.geometry===ya.grass.geometry)node.count=Math.min(node.count,970);
    sfGroves(parent,layout);sfPalace(parent);parent.userData.sf=true;
   }
   // Keep the near bank open and give opponents clear approaches.
   let count=0;
   for(const c of x.chars)if(c!==x.player){
-   const [px,pz]=c.team===0?[6,22]:count++===0?[10,4]:[16,-8];
+   const [px,pz]=c.team===0?[6,22]:count++===0?[9.8,4.5]:[16,-8];
    if(!Ya(px,pz,ai)){c.pos.set(px,0,pz);c.g.position.copy(c.pos)}
   }
   Object.assign(f4[3],{h:[8.85,10],b:[17.8,14],a:[9,5]});
   Object.assign(Pr,{h:8.85,b:17.8,a:9});
-  St.set(x.player.pos.x,1.25,x.player.pos.z-9*Qc);ut.fov=52;ut.updateProjectionMatrix();
-  On.intensity=3.05;Il.intensity=1.02;On.color.set(0xffebd5);
+  St.set(x.player.pos.x,1.25,x.player.pos.z-9*Qc);ut.fov=55;ut.updateProjectionMatrix();
+  On.intensity=2.62;Il.intensity=1.2;On.color.set(0xffebd5);
   Ie.fog.color.set(0xbceaff);Ie.fog.near=46;Ie.fog.far=161;
   if(aa){aa.uniforms.uSharp.value=.65;aa.uniforms.uSat.value=1.11;aa.uniforms.uVig.value=.14}
   if(x.player.g.children[2]?.material?.color)x.player.g.children[2].material.color.set(0xffbe31);
-  window.sunforge=()=>({shots:sa.filter(s=>s.k==="fire"&&s.owner===x.player&&s.o.userData.comet).map(s=>[s.o.position.x,s.o.position.z]),dpr:Se.dpr});
+  window.sunforge=()=>({shots:sa.filter(s=>s.k==="fire"&&s.owner===x.player&&s.o.userData.comet).map(s=>[s.o.position.x,s.o.position.z]),ammo:x.player.ammo,dpr:Se.dpr});
   return result
  };
 }
