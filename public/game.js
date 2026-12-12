@@ -6548,12 +6548,13 @@ for(const k of [...SP,...UL,"dash","attack"]){const i=new Image();i.src=`assets/
 }
 
 ;{/* painted distant backdrop (Figma AI matte painting): palace, cliffs and waterfalls around the arena */
-if(new URLSearchParams(location.search).get("backdrop")==="1"){
+if(new URLSearchParams(location.search).get("nobackdrop")!=="1"){
  const R=170,HH=92,geo=new dt(R,R,HH,72,1,!0);
  const mat=new at({transparent:!0,depthWrite:!1,fog:!1,side:1,color:16777215});mat.userData.noAO=!0;
  const m=new le(geo,mat);m.position.set(0,HH/2-14,0);m.rotation.y=window.__bdRot!=null?window.__bdRot:Math.PI*.5;m.renderOrder=-5;m.frustumCulled=!1;m.name="rgBackdrop";m.visible=!1;Ie.add(m);
  new po().loadAsync("assets/ui/backdrop.webp").then(t=>{t.colorSpace=un;t.anisotropy=4;mat.map=t;mat.needsUpdate=!0;m.visible=!0}).catch(e=>console.warn("backdrop",e));
- const o=Le;Le=function(d){o(d);m.visible=!!mat.map&&Hr!==1};window.__step=Le;
+ const outer=new Set();let scanned=null;function scan(){outer.clear();Ie.traverse(q=>{if(!q.isMesh||q===m)return;if(q.material===mk||(q.material===Ky&&!q.castShadow))outer.add(q)});scanned=Hr}
+ const o=Le;Le=function(d){o(d);const on=!!mat.map&&Hr===0;m.visible=on;if(scanned!==Hr||!outer.size)scan();for(const q of outer){if(on){if(!q.userData.rgBd){q.userData.rgBd=1;q.userData.rgVis=q.visible}q.visible=!1}else if(q.userData.rgBd){q.visible=q.userData.rgVis;q.userData.rgBd=0}}};window.__step=Le;
  (window.__rgCrit||(window.__rgCrit={})).backdrop=m;
 }}
 
