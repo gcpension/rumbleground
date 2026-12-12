@@ -1,0 +1,37 @@
+name: Oasis preview only
+on:
+  push:
+    branches: ['codex/arena-polish-k28']
+    paths: ['.github/workflows/oasis-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify build and isolate demo from production multiplayer
+        run: |
+          node --check --input-type=module < public/game.js
+          node arena-check.cjs
+          node oasis-check.cjs
+          sed -i -e 's/window.__SITE=1/window.__SITE=0/' -e '/src="\/__\/firebase\//d' public/index.html
+          grep -q 'window.__SITE=0' public/index.html
+          grep -q 'k28-oasis2' public/index.html
+      - name: Publish isolated preview
+        id: oasis
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: fire-arena-5feed
+          channelId: oasis-k28
+          expires: 30d
+      - name: Show preview URL
+        env:
+          PREVIEW: ${{ steps.oasis.outputs.details_url }}
+        run: |
+          echo "$PREVIEW"
+          echo "$PREVIEW" >> "$GITHUB_STEP_SUMMARY"
