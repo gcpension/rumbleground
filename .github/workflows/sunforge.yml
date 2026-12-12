@@ -24,7 +24,7 @@ jobs:
           grep -q 'k28-oasis2' public/index.html
           sed -i 's/t=Pe.get("ctf_mapr",!0)/t=new URLSearchParams(location.search).get("oasis")==="1"?false:Pe.get("ctf_mapr",!0)/' public/game.js
           sed -i 's/\["mknight","mrogue","mbarbarian","mmage",/["mmage","mknight","mrogue","mbarbarian",/' public/game.js
-          sed -i 's/window.__lockQ?0:1200);var ma/0);var ma/;s/Se.dpr=Math.max(.6,Math.round(f()/Se.dpr=Math.max(Math.min(1.1,f()),Math.round(f()/;s/vec3 ochre=vec3(1.,.73,.405)\*(.32+.64\*grain)/vec3 ochre=vec3(1.,.68,.32)*(.49+.59*grain)/' public/game.js
+          sed -i 's/window.__lockQ?0:1200);var ma/0);var ma/;s/Se.dpr=Math.max(.6,Math.round(f()/Se.dpr=Math.max(Math.min(1.38,f()),Math.round(f()/;s/vec3 ochre=vec3(1.,.73,.405)\*(.32+.64\*grain)/vec3 ochre=vec3(1.,.68,.32)*(.49+.59*grain)/' public/game.js
           cat lagoon-preview.js sunforge.js >> public/game.js
           cat >> public/game.js <<'DEMO'
           ;if(new URLSearchParams(location.search).get('oasis')==='1'){
@@ -54,7 +54,7 @@ jobs:
             window.oasisStatus=()=>[x.mode,x.player?.hero?.id,ki[x.map]?.n,x.gm,x.time,x.player?.pos.x,x.player?.pos.z,!!x.player?.body?.userData?.meshy];
           }
           DEMO
-          sed -i 's/k28-oasis2/k28-oasis-sun9/g' public/index.html
+          sed -i 's/k28-oasis2/k28-oasis-sun10/g' public/index.html
           node --check --input-type=module < public/game.js
       - name: Publish isolated preview
         id: oasis
@@ -85,7 +85,7 @@ jobs:
               let errors=0;
               p.on('pageerror',e=>{if(errors++<4)console.log('OASISTEST',e.message.slice(0,160),e.stack?.slice(0,220))});
               p.on('console',m=>{if(m.type()==='error'&&errors++<5)console.log('OASISTEST',m.text().slice(0,250))});
-              await p.goto(process.env.PREVIEW+'/?oasis=1&nosw=1&v=9',{waitUntil:'domcontentloaded',timeout:60000});
+              await p.goto(process.env.PREVIEW+'/?oasis=1&nosw=1&v=10',{waitUntil:'domcontentloaded',timeout:60000});
               await p.waitForFunction(()=>window.oasisStatus?.()[0]==="play",{},{timeout:140000});
               console.log('OASISTEST menu',await p.evaluate(()=>window.oasisStatus()));
               try{await p.waitForFunction(()=>window.oasisStatus()[0]==='play'&&window.oasisStatus()[4]<179.55,null,{timeout:110000});}catch(err){console.log("OASISTEST slow");process.exitCode=1}
