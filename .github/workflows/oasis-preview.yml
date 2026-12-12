@@ -21,8 +21,10 @@ jobs:
           sed -i -e 's/window.__SITE=1/window.__SITE=0/' -e '/src="\/__\/firebase\//d' public/index.html
           grep -q 'window.__SITE=0' public/index.html
           grep -q 'k28-oasis2' public/index.html
+          sed -i 's/t=Pe.get("ctf_mapr",!0)/t=new URLSearchParams(location.search).get("oasis")==="1"?false:Pe.get("ctf_mapr",!0)/' public/game.js
           cat >> public/game.js <<'DEMO'
           ;if(new URLSearchParams(location.search).get('oasis')==='1'){
+            if(!Li.includes("mage"))Li.push("mage");
             const desert=ki.findIndex(m=>m.n==='Sunken Canyon');
             const pick=()=>{
               x.hero=tt.findIndex(hero=>hero.id==='mage');
@@ -42,7 +44,7 @@ jobs:
             window.oasisStatus=()=>[x.mode,x.player?.hero?.id,ki[x.map]?.n,x.gm,x.time];
           }
           DEMO
-          sed -i 's/k28-oasis2/k28-oasis-demo2/g' public/index.html
+          sed -i 's/k28-oasis2/k28-oasis-demo3/g' public/index.html
           node --check --input-type=module < public/game.js
       - name: Publish isolated preview
         id: oasis
@@ -73,11 +75,13 @@ jobs:
               let errors=0;
               p.on('pageerror',e=>{if(errors++<4)console.log('OASISTEST',e.message.slice(0,160),e.stack?.slice(0,220))});
               p.on('console',m=>{if(m.type()==='error'&&errors++<5)console.log('OASISTEST',m.text().slice(0,250))});
-              await p.goto(process.env.PREVIEW+'/?oasis=1&nosw=1&v=2',{waitUntil:'domcontentloaded',timeout:60000});
+              await p.goto(process.env.PREVIEW+'/?oasis=1&nosw=1&v=3',{waitUntil:'domcontentloaded',timeout:60000});
               await p.waitForFunction(()=>window.oasisStatus,{},{timeout:85000});
               console.log('OASISTEST menu',await p.evaluate(()=>window.oasisStatus()));
-              try{await p.waitForFunction(()=>window.oasisStatus()[0]==='play'&&window.oasisStatus()[4]<179.9,null,{timeout:65000});}catch(err){console.log("OASISTEST slow");process.exitCode=1}
+              try{await p.waitForFunction(()=>window.oasisStatus()[0]==='play'&&window.oasisStatus()[4]<179.55,null,{timeout:65000});}catch(err){console.log("OASISTEST slow");process.exitCode=1}
               console.log('OASISTEST match',await p.evaluate(()=>window.oasisStatus()));
+              const state=await p.evaluate(()=>window.oasisStatus());
+              if(state[1]!=='mage'||state[2]!=='Sunken Canyon')process.exitCode=1;
               await p.touchscreen.tap(302,670);
               const jpeg=(await p.screenshot({type:'jpeg',quality:68})).toString('base64');
               for(const part of jpeg.match(/.{1,2600}/g))console.log('ARENAIMG '+part);
