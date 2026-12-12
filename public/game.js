@@ -6519,3 +6519,40 @@ try{calm()}catch(e){console.warn("calm",e)}
 {const o=rt;rt=function(...a){try{calm()}catch{}const r=o.apply(this,a);try{rims()}catch{}return r};window.__start=rt}
 RG.rims=rims;
 }
+
+;{/* painted skill buttons (Figma AI art): per-hero special/ultimate icons, dash and attack */
+const css=document.createElement("style");css.id="rg-art-btn";css.textContent=`
+#touch:not(.desk) .cb.rgArt{border:0!important;background:var(--art) center/100% 100% no-repeat!important;box-shadow:0 4px 8px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible}
+#touch:not(.desk) .cb.rgArt>svg.ic{display:none}
+#touch:not(.desk) .cb.rgArt span{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);white-space:nowrap;font:900 calc(10.5px*var(--k,1))/1 var(--f,system-ui);letter-spacing:.04em;color:#fff;
+ text-shadow:0 0 2px #1a0e00,0 1px 0 #1a0e00,1px 0 0 #1a0e00,-1px 0 0 #1a0e00,0 -1px 0 #1a0e00,0 2px 4px rgba(0,0,0,.6);z-index:2}
+#touch:not(.desk) #specB.rgArt,#touch:not(.desk) #ultB.rgArt{width:calc(66px*var(--k,1))!important;height:calc(66px*var(--k,1))!important}
+#touch:not(.desk) #dodgeB.rgArt{width:calc(58px*var(--k,1))!important;height:calc(58px*var(--k,1))!important}
+#touch:not(.desk) .cb.rgArt::after{inset:9%!important;border-radius:50%}
+#touch:not(.desk) #ultB.rgArt:not(.rdy){filter:saturate(.35) brightness(.72)}
+#touch:not(.desk) #ultB.rgArt::before{inset:-4px;border-radius:50%;background:conic-gradient(#ffd23f calc(var(--ch,0)*360deg),rgba(0,0,0,.35) 0)!important;opacity:1!important;display:block!important;z-index:-1;-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
+#touch:not(.desk) #ultB.rgArt.rdy{filter:none;animation:rgUlt .9s ease-in-out infinite alternate}
+#touch:not(.desk) #ultB.rgArt.rdy::before{background:conic-gradient(#ffe27a 0 360deg)!important;filter:drop-shadow(0 0 8px #ffbd28)}
+@keyframes rgUlt{from{transform:scale(1)}to{transform:scale(1.08)}}
+#touch:not(.desk) #specB.rgArt.off{filter:saturate(.4) brightness(.7)}
+#touch:not(.desk) #fireKnob.rgArt{background:url(assets/ui/attack.webp) center/100% 100% no-repeat!important;border:0!important;box-shadow:0 5px 10px rgba(0,0,0,.45)!important}
+#touch:not(.desk) #fireKnob.rgArt>svg{display:none}
+@media(prefers-reduced-motion:reduce){#touch #ultB.rgArt.rdy{animation:none}}
+`;document.head.appendChild(css);
+const SP=new Set(["barrel","blink","charge","hook","pierce","shadow","spin","volley"]),UL=new Set(["meteor","quake","rain","rage","blades","rail","carpet","hurl"]);
+const off=new URLSearchParams(location.search).get("oldbtn")==="1";
+function art(el,key){if(!el)return;if(off||!key){el.classList.remove("rgArt");return}el.style.setProperty("--art",`url(assets/ui/${key}.webp)`);el.classList.add("rgArt")}
+function apply(){const p=x.player;if(!p||!p.hero)return;const h=p.hero;art(H("#specB"),SP.has(h.sp)?h.sp:null);art(H("#ultB"),UL.has(h.ult)?h.ult:null);art(H("#dodgeB"),"dash");const k=H("#fireKnob");k&&!off&&k.classList.add("rgArt")}
+for(const k of [...SP,...UL,"dash","attack"]){const i=new Image();i.src=`assets/ui/${k}.webp`}
+{const o=rt;rt=function(...a){const r=o.apply(this,a);try{apply()}catch(e){console.warn("rgArt",e)}return r};window.__start=rt}
+}
+
+;{/* painted distant backdrop (Figma AI matte painting): palace, cliffs and waterfalls around the arena */
+if(new URLSearchParams(location.search).get("backdrop")==="1"){
+ const R=170,HH=92,geo=new dt(R,R,HH,72,1,!0);
+ const mat=new at({transparent:!0,depthWrite:!1,fog:!1,side:1,color:16777215});mat.userData.noAO=!0;
+ const m=new le(geo,mat);m.position.set(0,HH/2-14,0);m.rotation.y=window.__bdRot!=null?window.__bdRot:Math.PI*.5;m.renderOrder=-5;m.frustumCulled=!1;m.name="rgBackdrop";m.visible=!1;Ie.add(m);
+ new po().loadAsync("assets/ui/backdrop.webp").then(t=>{t.colorSpace=un;t.anisotropy=4;mat.map=t;mat.needsUpdate=!0;m.visible=!0}).catch(e=>console.warn("backdrop",e));
+ const o=Le;Le=function(d){o(d);m.visible=!!mat.map&&Hr!==1};window.__step=Le;
+ (window.__rgCrit||(window.__rgCrit={})).backdrop=m;
+}}
