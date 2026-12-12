@@ -6556,3 +6556,16 @@ if(new URLSearchParams(location.search).get("backdrop")==="1"){
  const o=Le;Le=function(d){o(d);m.visible=!!mat.map&&Hr!==1};window.__step=Le;
  (window.__rgCrit||(window.__rgCrit={})).backdrop=m;
 }}
+
+;{/* sharper mage fireball: a long white-hot streak trailing the fire projectile (reference look) */
+if(new URLSearchParams(location.search).get("oldfireball")!=="1"){
+ const c=document.createElement("canvas");c.width=64;c.height=256;const g=c.getContext("2d");
+ const lg=g.createLinearGradient(0,0,0,256);lg.addColorStop(0,"rgba(255,255,235,1)");lg.addColorStop(.12,"rgba(255,226,120,.95)");lg.addColorStop(.45,"rgba(255,120,30,.6)");lg.addColorStop(1,"rgba(255,60,0,0)");
+ g.fillStyle=lg;g.beginPath();g.moveTo(32-26,0);g.quadraticCurveTo(32,-6,32+26,0);g.lineTo(32+3,256);g.lineTo(32-3,256);g.closePath();g.fill();
+ const ig=g.createLinearGradient(0,0,0,150);ig.addColorStop(0,"rgba(255,255,255,1)");ig.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=ig;g.beginPath();g.moveTo(32-9,0);g.lineTo(32+9,0);g.lineTo(33,150);g.lineTo(31,150);g.closePath();g.fill();
+ let tex=null;new po().loadAsync(c.toDataURL()).then(t=>{t.colorSpace=un;tex=t});
+ const L=6.5,W=1.05;
+ function streak(o){const grp=new Je;for(const r of [0,Math.PI/2]){const ge=new jt(W,L).rotateX(-Math.PI/2);r&&ge.rotateZ(r);ge.translate(0,0,-L/2+.35);const m=new le(ge,new at({map:tex,transparent:!0,blending:An,depthWrite:!1,side:2,fog:!1}));m.renderOrder=6;m.frustumCulled=!1;grp.add(m)}
+  const halo=new le(new jt(2.6,2.6),Tn({map:Na,color:st(16770240,1.6),opacity:.9}));halo.renderOrder=7;halo.userData.bb=1;grp.add(halo);grp.userData.halo=halo;o.add(grp);o.userData.rgStreak=grp}
+ const o=Le;Le=function(d){o(d);if(!tex)return;for(const p of sa){if(p.k!=="fire")continue;const ob=p.o;if(!ob.userData.rgStreak)streak(ob);const h=ob.userData.rgStreak.userData.halo;h.quaternion.copy(ut.quaternion);ob.updateMatrixWorld();h.quaternion.premultiply(ob.getWorldQuaternion(h.quaternion.clone()).invert())}};window.__step=Le;
+}}
