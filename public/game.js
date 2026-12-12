@@ -6370,3 +6370,129 @@ function updateGuide(){
 }
 new MutationObserver(updateGuide).observe(panel,{attributes:true,attributeFilter:["class"]});
 }
+
+;{/* critique pass 12/12 (GPT Astra review): occlusion holes, combat readability, KO feedback, respawn card, button arc, first-time notices, High-mode safety net */
+const RG=window.__rgCrit={};
+const qs=new URLSearchParams(location.search),off=k=>qs.get(k)==="1";
+/* ---------- 1. see-through scenery around your hero (screen-space dither hole) ---------- */
+const occU={uOcc:{value:{x:0,y:0,z:0,w:0}},uOccR:{value:{x:80,y:110}}};
+const occDone=new WeakSet();
+function occPatch(m){
+ if(!m||occDone.has(m)||m.transparent||m.isShaderMaterial||m.isRawShaderMaterial||m.isPointsMaterial||m.isSpriteMaterial||m.isLineBasicMaterial)return;
+ occDone.add(m);
+ const prevB=m.onBeforeCompile,prevK=m.customProgramCacheKey.bind(m);
+ m.onBeforeCompile=function(s,r){prevB&&prevB.call(this,s,r);
+  if(!s.vertexShader.includes("#include <project_vertex>")||!s.fragmentShader.includes("#include <clipping_planes_fragment>"))return;
+  s.uniforms.uOcc=occU.uOcc;s.uniforms.uOccR=occU.uOccR;
+  s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nvarying float vOccY;varying float vOccZ;").replace("#include <project_vertex>","#include <project_vertex>\n{vec4 oW=vec4(transformed,1.);\n#ifdef USE_INSTANCING\noW=instanceMatrix*oW;\n#endif\noW=modelMatrix*oW;vOccY=oW.y;vOccZ=-mvPosition.z;}");
+  s.fragmentShader=s.fragmentShader.replace("#include <common>","#include <common>\nuniform vec4 uOcc;uniform vec2 uOccR;varying float vOccY;varying float vOccZ;").replace("#include <clipping_planes_fragment>","#include <clipping_planes_fragment>\nif(uOcc.w>.5&&vOccY>.3&&vOccZ<uOcc.z-1.1){vec2 od=(gl_FragCoord.xy-uOcc.xy)/uOccR;float orr=length(od);if(orr<1.){float oa=smoothstep(1.,.5,orr)*.9;float oth=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(oth<oa)discard;}}");
+ };
+ m.customProgramCacheKey=()=>prevK()+"|occ1";
+ m.needsUpdate=!0;
+}
+function occSweep(){
+ if(off("noocc"))return;
+ const charSet=new Set();for(const c of x.chars||[])c.g&&c.g.traverse(o=>charSet.add(o));
+ Ie.traverse(o=>{
+  if(!o.isMesh||o.isSkinnedMesh||charSet.has(o)||!o.geometry)return;
+  const g=o.geometry;if(!g.boundingBox)try{g.computeBoundingBox()}catch{return}
+  const b=g.boundingBox;if(!b)return;
+  const sy=o.isInstancedMesh?1:Math.abs(o.scale.y||1);
+  if((b.max.y-b.min.y)*sy<1)return;
+  (Array.isArray(o.material)?o.material:[o.material]).forEach(occPatch);
+ });
+}
+RG.occSweep=occSweep;RG.occ=occU;
+const ov=mt(),ov2=mt();
+function occFrame(){
+ const p=x.player,u=occU.uOcc.value;
+ if(!p||!p.alive||x.mode!=="play"||x.podium){u.w=0;return}
+ const cv=wt.domElement,W=cv.width,Hh=cv.height;
+ ov.set(p.pos.x,1.3,p.pos.z);ov2.copy(ov).applyMatrix4(ut.matrixWorldInverse);
+ const z=-ov2.z;if(z<.5){u.w=0;return}
+ ov.project(ut);u.x=(ov.x+1)/2*W;u.y=(ov.y+1)/2*Hh;u.z=z;u.w=1;
+ const R=occU.uOccR.value;R.x=Hh*.11;R.y=Hh*.17;
+}
+/* ---------- 2. HUD layer: damage direction, low HP, KO banner, score pulse, respawn card ---------- */
+const css=document.createElement("style");css.id="rg-crit";css.textContent=`
+#rgDir{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:5}
+#rgDir i{position:absolute;left:-17px;top:-74px;width:34px;height:26px;transform-origin:17px 74px;opacity:0;transition:opacity .25s;
+ background:linear-gradient(180deg,#ff5a4a,#b3140c);clip-path:polygon(50% 0,100% 100%,50% 74%,0 100%);filter:drop-shadow(0 0 6px #ff3020)}
+#rgLow{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;
+ background:radial-gradient(ellipse at center,rgba(0,0,0,0) 52%,rgba(190,10,10,.42) 100%)}
+#rgLow.on{opacity:1;animation:rgLowP 1s ease-in-out infinite alternate}
+@keyframes rgLowP{from{opacity:.55}to{opacity:1}}
+#rgBan{position:absolute;left:50%;top:calc(var(--st,0px) + 96px);transform:translate(-50%,-8px) scale(.9);opacity:0;pointer-events:none;z-index:6;
+ display:flex;align-items:center;gap:10px;padding:7px 16px 7px 10px;border-radius:16px;white-space:nowrap;
+ background:linear-gradient(180deg,rgba(28,18,8,.94),rgba(12,10,22,.94));border:2px solid #ffcf4a;box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 22px rgba(255,190,40,.35);
+ font:900 15px/1.05 var(--f,system-ui);color:#fff;letter-spacing:.03em;text-transform:uppercase}
+#rgBan.on{animation:rgBanIn 1.9s cubic-bezier(.2,1.4,.4,1) forwards}
+#rgBan b{color:#ffd84f;font-size:19px;display:block}#rgBan small{font:700 11px/1.2 var(--f,system-ui);color:#cfe0ff;text-transform:none;letter-spacing:0}
+#rgBan .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:radial-gradient(circle at 40% 30%,#ffe98a,#e08a00)}
+#rgBan.tie{border-color:#7fe0ff;box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 22px rgba(80,200,255,.4)}#rgBan.tie b{color:#9ae6ff}#rgBan.tie .ic{background:radial-gradient(circle at 40% 30%,#bff0ff,#2a88d8)}
+@keyframes rgBanIn{0%{opacity:0;transform:translate(-50%,-14px) scale(.7)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}22%{transform:translate(-50%,0) scale(1)}82%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-6px) scale(.96)}}
+#score.rgPulse{animation:rgSc .6s ease-out}
+@keyframes rgSc{0%{transform:scale(1)}30%{transform:scale(1.12)}100%{transform:scale(1)}}
+#rgResp{position:absolute;left:50%;top:calc(44% + 40px);transform:translateX(-50%);display:none;pointer-events:none;text-align:center;
+ background:rgba(10,14,32,.86);border:1.5px solid rgba(255,110,90,.7);border-radius:14px;padding:8px 14px;font:700 13px/1.35 var(--f,system-ui);color:#e8eeff;min-width:200px}
+#rgResp b{color:#ff8a7a}#rgResp .dm{color:#ffd27a}
+#resp{animation:rgRp 1s ease-in-out infinite}
+@keyframes rgRp{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media(max-height:520px){#rgBan{top:calc(var(--st,0px) + 70px);font-size:13px}#rgBan b{font-size:16px}#rgResp{top:calc(44% + 30px)}}
+@media(prefers-reduced-motion:reduce){#rgLow.on,#resp,#rgBan.on{animation:none}#rgBan.on{opacity:1;transform:translate(-50%,0)}}
+`;document.head.appendChild(css);
+const hud=H("#hud")||document.body;
+const dir=document.createElement("div");dir.id="rgDir";dir.innerHTML="<i></i><i></i><i></i>";document.body.appendChild(dir);
+const low=document.createElement("div");low.id="rgLow";document.body.appendChild(low);
+const ban=document.createElement("div");ban.id="rgBan";hud.appendChild(ban);
+const resp=document.createElement("div");resp.id="rgResp";hud.appendChild(resp);
+const arrows=[...dir.children].map(el=>({el,src:null,t:0}));let ai=0;
+const hitLog=[];/* {t,src,dmg} for respawn summary */
+let banT=null;
+function banner(icon,title,sub,cls){ban.className="";void ban.offsetWidth;ban.innerHTML=`<span class="ic">${icon}</span><span><b></b><small></small></span>`;ban.querySelector("b").textContent=title;ban.querySelector("small").textContent=sub||"";if(!sub)ban.querySelector("small").remove();ban.className="on "+(cls||"");clearTimeout(banT);banT=setTimeout(()=>ban.className="",1950)}
+RG.banner=banner;RG.hit=(...a)=>Ct(...a);RG.kill=(...a)=>Ja(...a);
+const heroName=c=>c&&c.hero&&(c.hero.name||c.hero.n)||"";
+{const o=Ct;Ct=function(t,e,n,a){const hp0=t&&t.hp,r=o.apply(this,arguments);try{if(r&&t&&x.player&&t===x.player&&n&&n!==t){const dmg=Math.max(0,(hp0|0)-(t.hp|0));hitLog.push({t:x.t,src:n,dmg});if(hitLog.length>40)hitLog.shift();
+ let slot=arrows.find(s=>s.src===n)||arrows[ai++%arrows.length];slot.src=n;slot.t=.9}}catch{}return r}}
+let prevScore=[0,0],minDiff=0,killerOfMe=null,tiedShown=-1;
+{const o=Ja;Ja=function(t,e){const was=t&&t.alive;o.apply(this,arguments);try{if(!was)return;const p=x.player;
+ if(t===p){killerOfMe=e||null}
+ if(p&&e===p&&t!==p&&!t.boss&&x.mode==="play"){banner("⚔️","Eliminated",(t.name||"Enemy")+(heroName(t)?" \xB7 "+heroName(t):""))}
+ if(t.respawnT>0&&t.respawnT<=5.5&&x.time>vf-60&&!x.over)t.respawnT=Math.min(t.respawnT,3.2)}catch{}}}
+{const o=nh;nh=function(t){o.apply(this,arguments);try{t.hasteT=Math.max(t.hasteT||0,2.2);if(t===x.player){hitLog.length=0;killerOfMe=null}}catch{}}}
+{const o=Kt;const KEY="rg_seenAnn";let seen={};try{seen=JSON.parse(localStorage.getItem(KEY)||"{}")}catch{}
+ Kt=function(t,e,n=""){if(n&&t!=="FIGHT!"&&!/WIN|VICTORY|DEFEAT|DRAW|OVERTIME/i.test(t)){if(seen[t])n="";else{seen[t]=1;try{localStorage.setItem(KEY,JSON.stringify(seen))}catch{}}}return o.call(this,t,e,n)}}
+const pv=mt();
+function hudFrame(dt){
+ const p=x.player,play=x.mode==="play"&&!x.podium&&!x.over&&p;
+ /* damage direction arrows around your hero */
+ if(play&&p.alive){pv.set(p.pos.x,1.2,p.pos.z).project(ut);const cx=(pv.x+1)/2*innerWidth,cy=(1-pv.y)/2*innerHeight;dir.style.transform=`translate(${cx}px,${cy}px)`;
+  for(const s of arrows){if(s.t<=0||!s.src){s.el.style.opacity=0;continue}s.t-=dt;
+   const sx=s.src.pos.x-p.pos.x,sz=s.src.pos.z-p.pos.z;pv.set(p.pos.x+sx,1.2,p.pos.z+sz).project(ut);let ex=(pv.x+1)/2*innerWidth-cx,ey=(1-pv.y)/2*innerHeight-cy;if(pv.z>1){ex=-ex;ey=-ey}
+   const ang=Math.atan2(ex,-ey);s.el.style.transform=`rotate(${ang}rad)`;s.el.style.opacity=Math.min(1,s.t*2.2)}}
+ else for(const s of arrows){s.el.style.opacity=0;s.t=0}
+ /* low health */
+ low.classList.toggle("on",!!(play&&p.alive&&p.hp>0&&p.hp/p.hero.hp<.25));
+ /* score pulse, tie and comeback */
+ if(x.mode==="play"&&x.score){const s=x.score;if(s[0]!==prevScore[0]||s[1]!==prevScore[1]){const sc=H("#score");if(sc){sc.classList.remove("rgPulse");void sc.offsetWidth;sc.classList.add("rgPulse")}
+   const d=s[0]-s[1];if(!x.over&&s[0]+s[1]>0){if(d===0&&tiedShown!==s[0]&&s[0]>prevScore[0]&&prevScore[0]<prevScore[1]){tiedShown=s[0];setTimeout(()=>banner("⚖️","All square",s[0]+" : "+s[1],"tie"),ban.className?1100:0)}else if(d>0&&minDiff<=-2&&prevScore[0]<=prevScore[1]){minDiff=0;setTimeout(()=>banner("🔥","Comeback!",s[0]+" : "+s[1]),ban.className?1100:0)}}
+   minDiff=Math.min(minDiff,d);prevScore=[s[0],s[1]]}}
+ /* respawn card */
+ if(play&&!p.alive&&x.mode==="play"){const k=killerOfMe;let tot=0,by=new Map;for(const h of hitLog){if(x.t-h.t<10){tot+=h.dmg;by.set(h.src,(by.get(h.src)||0)+h.dmg)}}
+  const ks=k&&k!==p?`Eliminated by <b></b>`:"Eliminated";resp.innerHTML=ks+(tot?`<div class="dm">${Math.round(tot)} damage taken in the last 10s</div>`:"");const bb=resp.querySelector("b");if(bb)bb.textContent=(k.name||"Enemy")+(heroName(k)?" \xB7 "+heroName(k):"");resp.style.display="block"}
+ else resp.style.display="none";
+}
+/* ---------- 3. Thumb-friendly arc of skill buttons around the attack button (mobile) ---------- */
+function arc(){if(!pt||off("oldarc"))return;try{const P=(el,l,t)=>{if(!el)return;el.style.left=`calc(100% - var(--sr) - ${l}px*var(--k,1))`;el.style.top=`calc(100% - var(--sb) - ${t}px*var(--k,1))`};
+ P(Vl,196,112);P(jo,168,180);P(jl,104,212);P(Wo,34,196)}catch{}}
+{const o=Lm;Lm=function(){o.apply(this,arguments);arc()};arc();addEventListener("resize",()=>setTimeout(arc,0))}
+/* ---------- 4. Graphics: High on phones keeps quality but never sinks into 20 FPS ---------- */
+let fr=[],acc=0,base=0,bad=0,good=0;
+function hiNet(dt){if(!pt||Se.mode!=="high"||x.mode!=="play"||x.paused||document.hidden||off("nohinet")){fr.length=0;acc=0;return}
+ if(!base)base=Se.dpr;fr.push(dt*1e3);acc+=dt;if(acc<2)return;acc=0;const m=[...fr].sort((a,b)=>a-b)[fr.length>>1]||16;fr.length=0;
+ if(m>38){good=0;if(++bad>=2&&Se.dpr>base*.74){Se.dpr=Math.max(base*.72,Math.round(Se.dpr*.88*100)/100);Ho();bad=0}}
+ else if(m<21){bad=0;if(++good>=3&&Se.dpr<base){Se.dpr=Math.min(base,Math.round(Se.dpr/.88*100)/100);Ho();good=0}}else{bad=good=0}}
+/* ---------- wiring ---------- */
+{const o=rt;rt=function(...a){try{occSweep()}catch(e){console.warn("occ",e)}const r=o.apply(this,a);try{occSweep()}catch{}prevScore=[0,0];minDiff=0;tiedShown=-1;hitLog.length=0;killerOfMe=null;base=0;return r};window.__start=rt}
+{const o=Le;Le=function(t){o(t);try{occFrame();hudFrame(t);hiNet(t)}catch(e){if(!RG.err){RG.err=String(e);console.warn("rgCrit",e)}}};window.__step=Le}
+}
