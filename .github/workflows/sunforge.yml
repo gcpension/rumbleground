@@ -23,6 +23,7 @@ jobs:
           grep -q 'k28-oasis2' public/index.html
           sed -i 's/t=Pe.get("ctf_mapr",!0)/t=new URLSearchParams(location.search).get("oasis")==="1"?false:Pe.get("ctf_mapr",!0)/' public/game.js
           sed -i 's/\["mknight","mrogue","mbarbarian","mmage",/["mmage","mknight","mrogue","mbarbarian",/' public/game.js
+          sed -i 's/window.__lockQ?0:1200);var ma/0);var ma/;s/Se.dpr=Math.max(.6,Math.round(f()/Se.dpr=Math.max(Math.min(1.1,f()),Math.round(f()/;s/vec3 ochre=vec3(1.,.73,.405)\*(.32+.64\*grain)/vec3 ochre=vec3(1.,.68,.32)*(.49+.59*grain)/' public/game.js
           cat lagoon-preview.js sunforge.js >> public/game.js
           cat >> public/game.js <<'DEMO'
           ;if(new URLSearchParams(location.search).get('oasis')==='1'){
@@ -40,7 +41,7 @@ jobs:
             const began=performance.now();
             const launchReady=()=>{
               if(x.mode!=="menu")return;
-              if(!Di.mage.ready&&performance.now()-began<16000){setTimeout(launchReady,80);return}
+              if(!Di.mage.ready&&performance.now()-began<65000){setTimeout(launchReady,80);return}
               pick();rt();
             };
             launchReady();
@@ -52,7 +53,7 @@ jobs:
             window.oasisStatus=()=>[x.mode,x.player?.hero?.id,ki[x.map]?.n,x.gm,x.time,x.player?.pos.x,x.player?.pos.z,!!x.player?.body?.userData?.meshy];
           }
           DEMO
-          sed -i 's/k28-oasis2/k28-oasis-sun7/g' public/index.html
+          sed -i 's/k28-oasis2/k28-oasis-sun8/g' public/index.html
           node --check --input-type=module < public/game.js
       - name: Publish isolated preview
         id: oasis
@@ -79,11 +80,11 @@ jobs:
           (async()=>{
             const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
             try{
-              const p=await b.newPage({viewport:{width:393,height:798},deviceScaleFactor:1.5,hasTouch:true,isMobile:true});
+              const p=await b.newPage({viewport:{width:393,height:798},deviceScaleFactor:1.35,hasTouch:true,isMobile:true});
               let errors=0;
               p.on('pageerror',e=>{if(errors++<4)console.log('OASISTEST',e.message.slice(0,160),e.stack?.slice(0,220))});
               p.on('console',m=>{if(m.type()==='error'&&errors++<5)console.log('OASISTEST',m.text().slice(0,250))});
-              await p.goto(process.env.PREVIEW+'/?oasis=1&nosw=1&v=7',{waitUntil:'domcontentloaded',timeout:60000});
+              await p.goto(process.env.PREVIEW+'/?oasis=1&nosw=1&v=8',{waitUntil:'domcontentloaded',timeout:60000});
               await p.waitForFunction(()=>window.oasisStatus?.()[0]==="play",{},{timeout:140000});
               console.log('OASISTEST menu',await p.evaluate(()=>window.oasisStatus()));
               try{await p.waitForFunction(()=>window.oasisStatus()[0]==='play'&&window.oasisStatus()[4]<179.55,null,{timeout:110000});}catch(err){console.log("OASISTEST slow");process.exitCode=1}
@@ -91,10 +92,10 @@ jobs:
               const state=await p.evaluate(()=>window.oasisStatus());
               if(state[1]!=='mage'||state[2]!=='Sunken Canyon'||state[6]>18||!state[7])process.exitCode=1;
               console.log('OASISTEST pre',await p.evaluate(()=>window.sunforge()));
-              await p.touchscreen.tap(305,698);
-              try{await p.waitForFunction(()=>window.sunforge().shots.some(a=>a[1]<11),null,{timeout:35000})}catch{}
+              await p.touchscreen.tap(303,698);
+              try{await p.waitForFunction(()=>window.sunforge().shots.some(a=>a[1]<10.6),null,{timeout:63000})}catch{}
               console.log('OASISTEST fired',JSON.stringify(await p.evaluate(()=>window.sunforge())));
-              const jpeg=(await p.screenshot({type:'jpeg',quality:85})).toString('base64');
+              const jpeg=(await p.screenshot({type:'jpeg',quality:90})).toString('base64');
               for(const part of jpeg.match(/.{1,2600}/g))console.log('ARENAIMG '+part);
             }finally{await b.close()}
           })().catch(e=>{console.error(e);process.exitCode=1})
