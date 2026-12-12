@@ -6558,7 +6558,7 @@ if(new URLSearchParams(location.search).get("backdrop")==="1"){
 }}
 
 ;{/* sharper mage fireball: a long white-hot streak trailing the fire projectile (reference look) */
-if(new URLSearchParams(location.search).get("oldfireball")!=="1"){
+if(false){
  const c=document.createElement("canvas");c.width=64;c.height=256;const g=c.getContext("2d");
  const lg=g.createLinearGradient(0,0,0,256);lg.addColorStop(0,"rgba(255,255,235,1)");lg.addColorStop(.12,"rgba(255,226,120,.95)");lg.addColorStop(.45,"rgba(255,120,30,.6)");lg.addColorStop(1,"rgba(255,60,0,0)");
  g.fillStyle=lg;g.beginPath();g.moveTo(32-26,0);g.quadraticCurveTo(32,-6,32+26,0);g.lineTo(32+3,256);g.lineTo(32-3,256);g.closePath();g.fill();
@@ -6568,4 +6568,27 @@ if(new URLSearchParams(location.search).get("oldfireball")!=="1"){
  function streak(o){const grp=new Je;for(const r of [0,Math.PI/2]){const ge=new jt(W,L).rotateX(-Math.PI/2);r&&ge.rotateZ(r);ge.translate(0,0,-L/2+.35);const m=new le(ge,new at({map:tex,transparent:!0,blending:An,depthWrite:!1,side:2,fog:!1}));m.renderOrder=6;m.frustumCulled=!1;grp.add(m)}
   const halo=new le(new jt(2.6,2.6),Tn({map:Na,color:st(16770240,1.6),opacity:.9}));halo.renderOrder=7;halo.userData.bb=1;grp.add(halo);grp.userData.halo=halo;o.add(grp);o.userData.rgStreak=grp}
  const o=Le;Le=function(d){o(d);if(!tex)return;for(const p of sa){if(p.k!=="fire")continue;const ob=p.o;if(!ob.userData.rgStreak)streak(ob);const h=ob.userData.rgStreak.userData.halo;h.quaternion.copy(ut.quaternion);ob.updateMatrixWorld();h.quaternion.premultiply(ob.getWorldQuaternion(h.quaternion.clone()).invert())}};window.__step=Le;
+}}
+
+;{/* mage fireball rebuilt from painted VFX sprites: blazing round core + long tapering flame trail with embers */
+if(new URLSearchParams(location.search).get("oldfireball")!=="1"){
+ const ld=new po();let coreT=null,trailT=null;
+ ld.loadAsync("assets/ui/fx_fireball.webp").then(t=>{t.colorSpace=un;coreT=t});
+ ld.loadAsync("assets/ui/fx_firetrail.webp").then(t=>{t.colorSpace=un;trailT=t});
+ const mk=(tex,w,h)=>{const m=new le(new jt(w,h),new at({map:tex,transparent:!0,blending:An,depthWrite:!1,side:2,fog:!1,toneMapped:!1}));m.renderOrder=8;m.frustumCulled=!1;return m};
+ const pool=[],live=new Map();const v1=mt(),v2=mt(),v3=mt(),mx=new nt();
+ const TL=7,TW=TL*128/1024*.85,CS=1.9;
+ function get(){let f=pool.pop();if(!f){f={core:mk(coreT,CS,CS),trail:mk(trailT,TL,TW)};f.core.material.color.setRGB(.82,.74,.66);f.trail.material.color.setRGB(.8,.7,.6);Ie.add(f.core,f.trail)}f.core.visible=f.trail.visible=!0;return f}
+ function put(f){f.core.visible=f.trail.visible=!1;pool.push(f)}
+ const o=Le;Le=function(d){o(d);if(!coreT||!trailT)return;const seen=new Set();const cp=ut.position;
+  for(const p of sa){if(p.k!=="fire")continue;seen.add(p);let f=live.get(p);
+   if(!f){f=get();live.set(p,f);p.o.children.forEach(ch=>{ch.visible=!1});p.o.userData.rgHid=1}
+   const pos=p.o.position,sc=p.o.scale.x||1;
+   f.core.position.copy(pos);f.core.quaternion.copy(ut.quaternion);f.core.scale.setScalar(sc*(1+Math.sin(x.t*40)*.06));f.core.rotateZ(x.t*9%6.283);
+   const sp=Math.hypot(p.vx,p.vz)||1;v1.set(p.vx/sp,0,p.vz/sp);
+   v2.copy(cp).sub(pos);v2.addScaledVector(v1,-v2.dot(v1)).normalize();v3.crossVectors(v2,v1).normalize();
+   mx.makeBasis(v1,v3,v2);f.trail.quaternion.setFromRotationMatrix(mx);
+   f.trail.position.copy(pos).addScaledVector(v1,-TL/2+.25*sc);f.trail.scale.set(1,sc,1)}
+  for(const [p,f] of live)if(!seen.has(p)){live.delete(p);put(f);if(p.o.userData.rgHid){p.o.children.forEach(ch=>{ch.visible=!0});p.o.userData.rgHid=0}}};
+ window.__step=Le;
 }}
