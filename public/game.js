@@ -6667,3 +6667,29 @@ if(new URLSearchParams(location.search).get("norim")!=="1"){
  const o=rt;rt=function(...a){const r=o.apply(this,a);try{sweep();wt.compile(Ie,ut)}catch(e){console.warn("rim",e)}return r};window.__start=rt;
  let acc=0;const o2=Le;Le=function(d){o2(d);if((acc+=d)>3){acc=0;try{sweep()}catch{}}};window.__step=Le;
 }}
+
+;{/* home screen: painted heroes fly across the sky (knight, dragon mage on a magic cloud, dwarf on a rocket barrel) */
+if(new URLSearchParams(location.search).get("nofly")!=="1"){
+ const css=document.createElement("style");css.textContent=`
+ #rgFly{position:fixed;left:0;right:0;top:0;height:46%;pointer-events:none;z-index:0;overflow:hidden;display:none}
+ #rgFly img{position:absolute;left:0;top:0;width:min(26vw,150px);height:auto;filter:drop-shadow(0 8px 10px rgba(0,40,80,.25));will-change:transform;opacity:0}
+ #rgFly img.go{animation:rgFlyX var(--d,7s) linear forwards}
+ #rgFly img.go.bob{animation:rgFlyX var(--d,7s) linear forwards}
+ @keyframes rgFlyX{0%{opacity:0;transform:translate(var(--x0),var(--y0)) rotate(var(--r0)) scale(var(--s,1))}6%{opacity:1}
+  25%{transform:translate(calc(var(--x0) + (var(--x1) - var(--x0))*.25),calc(var(--y0) - 18px)) rotate(var(--r1)) scale(var(--s,1))}
+  50%{transform:translate(calc(var(--x0) + (var(--x1) - var(--x0))*.5),calc(var(--y0) + 10px)) rotate(var(--r0)) scale(var(--s,1))}
+  75%{transform:translate(calc(var(--x0) + (var(--x1) - var(--x0))*.75),calc(var(--y0) - 14px)) rotate(var(--r1)) scale(var(--s,1))}
+  94%{opacity:1}100%{opacity:0;transform:translate(var(--x1),var(--y0)) rotate(var(--r0)) scale(var(--s,1))}}
+ @media(prefers-reduced-motion:reduce){#rgFly{display:none!important}}`;document.head.appendChild(css);
+ const box=document.createElement("div");box.id="rgFly";const menu=H("#menu");(menu||document.body).prepend(box);
+ const K=[{k:"knight",r0:-8,r1:-2},{k:"mage",r0:0,r1:4},{k:"dwarf",r0:-12,r1:-6}];
+ const imgs=K.map(o=>{const i=new Image();i.src=`assets/ui/fly_${o.k}.webp`;i.alt="";box.appendChild(i);return Object.assign(i,{cfg:o})});
+ let n=0,t=null;
+ function fly(){const m=H("#menu");const home=m&&m.classList.contains("show")&&m.dataset.page==="home"&&x.mode==="menu";box.style.display=home?"block":"none";if(!home){t=setTimeout(fly,1500);return}
+  const i=imgs[n++%imgs.length],W=innerWidth,Hh=box.clientHeight||innerHeight*.46,ltr=Math.random()<.7,sz=Math.min(W*.26,150);
+  i.classList.remove("go");void i.offsetWidth;
+  const y=Hh*(.06+Math.random()*.2);i.style.setProperty("--x0",(ltr?-sz:W+sz*.2)+"px");i.style.setProperty("--x1",(ltr?W+sz*.2:-sz)+"px");i.style.setProperty("--y0",y+"px");
+  i.style.setProperty("--r0",i.cfg.r0*(ltr?1:-1)+"deg");i.style.setProperty("--r1",i.cfg.r1*(ltr?1:-1)+"deg");i.style.setProperty("--s",(ltr?1:-1)+",1");i.style.transformOrigin="center";
+  i.style.setProperty("--d",(6+Math.random()*2.5).toFixed(1)+"s");i.classList.add("go");t=setTimeout(fly,3800+Math.random()*2500)}
+ setTimeout(fly,1200);
+}}
