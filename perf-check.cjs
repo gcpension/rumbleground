@@ -12,6 +12,9 @@ once("if ( pointLight.color != vec3( 0.0 ) ) {","flash light costs nothing while
 once("let n=rgDt(Math.min(.05,e));","even frame steps in the main loop")
 once("let $e=de.material;if($e&&de.geometry)if(Array.isArray($e))","warm-up skips objects without geometry")
 once("function bw(t){rgBushMat(t.g,b4)}","burning bush swaps materials on meshes, not on the group")
+once("function uw(t){requestAnimationFrame(uw);rgPaceTick(t);","main loop reports each frame to the steady-30 pacer")
+once("o=0,/[?&]fpsab=1/.test(location.search)&&M(w,R)}","?fps=1 overlay no longer switches effects on and off during a match")
+assert(src.includes("RGP.pace={on:0")&&src.includes("?nopace=1"),"steady-30 pacer with its off switch")
 assert(!/for\(let \w of \w\.g\.children\)\w\.userData\.m0/.test(src),"no code may put a material on a bush group")
 assert(/game\.js\?v=[\w-]+/.test(html))
 // frame-time evening: same source text as the game
@@ -31,4 +34,4 @@ r=run((i,t)=>t+1000/59.94,6000);assert(r.maxDrift<.006,"59.94Hz: game clock stay
 r=run((i,t)=>t+12+rnd()*16);assert(r.maxDrift<.016,"irregular frames are left as they are")
 r=run((i,t)=>t+(i%200===199?300:1000/60));assert(r.maxDrift<.004,"long stalls pass through")
 {const{RGP,fn}=mk();RGP.dt=false;assert.equal(fn(.0163),.0163,"switch off = untouched")}
-console.log("PASS: engine changes present, warm-up guard, bush fix, frame-time evening on 60/120/30/59.94Hz, dropped frames, irregular frames, stalls, off switch")
+console.log("PASS: engine changes present, steady-30 pacer, warm-up guard, bush fix, frame-time evening on 60/120/30/59.94Hz, dropped frames, irregular frames, stalls, off switch")
