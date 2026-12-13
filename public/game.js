@@ -7097,3 +7097,15 @@ html body #load.hide #loadBar:after{animation:none}`;document.head.appendChild(s
   {const c=Cs;Cs=function(t,e){const r=c(t,e);if(t==="battle_end")try{const s=snap();s&&c("perf",Object.assign({gm:x.gm},s))}catch{}return r};window.__track=Cs}
   window.__dbg&&(window.__dbg.perf13=()=>({on:RGP.on,one:RGP.one,two:RGP.two,period:RGP.p||0,match:snap(),frames:F.n}))}catch(e){console.warn("perf13 stat",e)}
 }}
+
+;{/* 13/12: the Friends room lost its way in when the bottom bar became Shop/Heroes/Battle/League/Events, and the mode pictures on the match-settings buttons were painted over by the newer button style. Both back: a Friends button in the home side column opens the room (create / join / invite), and the mode buttons show their pictures again. ?nofr13=1 switches it off */
+if(!/[?&]nofr13=1/.test(location.search))try{
+ const st=document.createElement("style");st.id="rg-fr13";st.textContent=`
+html.sb2.sb2 .seg.artseg button{background:linear-gradient(0deg,rgba(10,14,50,.85) 0%,rgba(10,14,50,.15) 60%),var(--art) center/cover no-repeat!important;border:2.5px solid var(--ink)!important;box-shadow:0 4px 0 #0b1240!important;color:#fff!important;-webkit-text-stroke:0!important}
+html.sb2.sb2 .seg.artseg button.on{background:linear-gradient(0deg,rgba(10,14,50,.7) 0%,rgba(10,14,50,0) 60%),var(--art) center/cover no-repeat!important;box-shadow:0 4px 0 #0b1240!important;-webkit-text-stroke:0!important}
+.hb#hbFr,html.sb2.sb2 #hbFr{background:radial-gradient(circle at 42% 30%,#8fe0ff,#2a86ec 66%,#123f8a)!important}
+html.rgLS #hmL{overflow:visible!important}
+html.rgLS #hbFr{position:absolute!important;left:72px;top:0;margin:0!important}`;document.head.appendChild(st);
+ const add=()=>{const col=H("#hmL");if(!col||H("#hbFr"))return!!col;const b=document.createElement("button");b.className="hb";b.id="hbFr";b.innerHTML='<img src="assets/ui_n_friends.webp" alt=""><span>'+Ce("Friends")+"</span>";col.appendChild(b);b.addEventListener("click",e=>{e.stopPropagation();b.classList.remove("pop");b.offsetWidth;b.classList.add("pop");const o=H("#onlineB");o&&o.click()},!0);return!0};
+ if(!add()){const iv=setInterval(()=>{add()&&clearInterval(iv)},300)}
+}catch(e){console.warn("fr13",e)}}
