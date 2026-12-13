@@ -15,6 +15,10 @@ once("function bw(t){rgBushMat(t.g,b4)}","burning bush swaps materials on meshes
 once("function uw(t){requestAnimationFrame(uw);rgPaceTick(t);","main loop reports each frame to the steady-30 pacer")
 once("o=0,/[?&]fpsab=1/.test(location.search)&&M(w,R)}","?fps=1 overlay no longer switches effects on and off during a match")
 assert(src.includes("RGP.pace={on:0")&&src.includes("?nopace=1"),"steady-30 pacer with its off switch")
+once("h.mixer.update(b),h._rgDt=b,rgLevel(h),h.full&&f(h,h.full,h.fullW)","faces levelled after each animation update")
+once("RGP.roll?rgRoll(v,k,cn):cn(v,k,1,.42)","whole dodge roll")
+once("t.dashT=RGP.roll?.4:.2,","dash spread over the roll")
+assert(src.includes("const rgReweight=")&&src.includes("window.__MFIX={knight:{mixamorigLeftArm:[0,1,0]}}"),"hood weights handed to the head; old crooked head offsets off")
 assert(!/for\(let \w of \w\.g\.children\)\w\.userData\.m0/.test(src),"no code may put a material on a bush group")
 assert(/game\.js\?v=[\w-]+/.test(html))
 // frame-time evening: same source text as the game
@@ -34,4 +38,4 @@ r=run((i,t)=>t+1000/59.94,6000);assert(r.maxDrift<.006,"59.94Hz: game clock stay
 r=run((i,t)=>t+12+rnd()*16);assert(r.maxDrift<.016,"irregular frames are left as they are")
 r=run((i,t)=>t+(i%200===199?300:1000/60));assert(r.maxDrift<.004,"long stalls pass through")
 {const{RGP,fn}=mk();RGP.dt=false;assert.equal(fn(.0163),.0163,"switch off = untouched")}
-console.log("PASS: engine changes present, steady-30 pacer, warm-up guard, bush fix, frame-time evening on 60/120/30/59.94Hz, dropped frames, irregular frames, stalls, off switch")
+console.log("PASS: engine changes present, steady-30 pacer, faces and roll, warm-up guard, bush fix, frame-time evening on 60/120/30/59.94Hz, dropped frames, irregular frames, stalls, off switch")
