@@ -6945,3 +6945,25 @@ if(!/[?&]nocheer=1/.test(location.search)){
   cd=performance.now()+1600;cn(n.an,n.an.A.cheer,1.35,1.3);try{Zn(P.x,P.z,n.L.b,9,1.5,.7,1.6);gn(P.x,1,P.z,n.L.c,.6,5,.6,1.6);oe.ui()}catch{}}catch(er){}},!0);
  const L0=Lf;Lf=function(t,e,n){const r=L0.apply(this,arguments);try{if(x.mode==="play"&&t&&typeof n==="string"&&/captured the flag|scored/i.test(n)){for(const c of x.chars){if(c===t||!c.alive||c.team!==t.team||c.isPlayer||c.net||c.ball||c.flag||!c.an||!c.an.A||!c.an.A.cheer)continue;if(Math.hypot(c.pos.x-t.pos.x,c.pos.z-t.pos.z)>18)continue;cn(c.an,c.an.A.cheer,1.25,.9)}}}catch(er){}return r};
 }}
+
+;{/* map details: walls in sandstone on desert maps and frosted on snow maps, small stones along the path edges (?nodetail=1) */
+if(!/[?&]nodetail=1/.test(location.search)&&window.__rgL){
+ const G=window.__rgL,WM=new Set();
+ const grab=()=>{if(WM.size)return;for(const k of["wall_straight","wall_straight_gate","fence_stone_straight","column","barrier","barrier_column"]){const p=Pf[k];p&&p.traverse(o=>{o.isMesh&&o.material&&WM.add(o.material)})}};
+ const TINT={1:[.98,1.05,1.16],2:[1.3,1.02,.7]};
+ const tint=(g,bio)=>{const t=TINT[bio];if(!t||!g||g.userData.rgT)return;g.userData.rgT=1;grab();const cache=new Map();
+  g.traverse(o=>{if(!o.isMesh||!WM.has(o.material))return;let m=cache.get(o.material);if(!m){const s=o.material;m=s.clone();m.onBeforeCompile=s.onBeforeCompile;s.customProgramCacheKey&&(m.customProgramCacheKey=s.customProgramCacheKey);m.color.setRGB(s.color.r*t[0],s.color.g*t[1],s.color.b*t[2]);cache.set(s,m)}o.material=m})};
+ const PC={0:[.6,.57,.52],1:[.84,.88,.94],2:[.88,.74,.54]};
+ let geo=null,mat=null;
+ const peb=(g,bio)=>{if(!g||g.userData.rgP)return;g.userData.rgP=1;const segs=G.m;if(!segs||!segs.length)return;
+  geo||(geo=new Ns(.22,0),geo.scale(1,.42,1));mat||(mat=new ct({color:16777215,roughness:1,flatShading:!0,envMapIntensity:.3}));
+  const pts=[];for(const s of segs){const dx=s[2]-s[0],dz=s[3]-s[1],L=Math.hypot(dx,dz)||1,nx=-dz/L,nz=dx/L,n=Math.max(1,Math.round(L/.85));
+   for(let i=0;i<n;i++){const t=(i+Math.random())/n,cx=s[0]+dx*t,cz=s[1]+dz*t;for(const sd of[-1,1]){if(Math.random()<.4)continue;const off=2+Math.random()*.8,px=cx+nx*off*sd,pz=cz+nz*off*sd;
+    if(Math.abs(px)>29.5||Math.abs(px)<31&&Math.abs(pz-4*Math.sin(Math.PI*px/13))<3.7)continue;pts.push([px,pz])}}}
+  if(!pts.length)return;const im=new Ia(geo,mat,pts.length),M=new nt(),q=new Sn(),S=new V(),P=new V(),Y=new V(0,1,0),col=new ue(),c=PC[bio]||PC[0];
+  pts.forEach(([px,pz],i)=>{const k=.55+Math.random()*.95;S.set(k*(.8+Math.random()*.5),k,k*(.8+Math.random()*.5));q.setFromAxisAngle(Y,Math.random()*6.28);P.set(px,.03,pz);M.compose(P,q,S);im.setMatrixAt(i,M);const v=.8+Math.random()*.32;col.setRGB(c[0]*v,c[1]*v,c[2]*v);im.setColorAt(i,col)});
+  im.receiveShadow=!0;im.castShadow=!1;im.frustumCulled=!1;g.add(im)};
+ const prev=Ii;
+ Ii=function(P){P=xe(P|0,0,ki.length-1);const r=prev.call(this,P);try{const m=ki[P];if(m.royal){const g=G.c.g[P];tint(g,m.bio);peb(g,m.bio)}else if(typeof wM<"u"&&wM[P])tint(wM[P],m.bio)}catch(e){console.warn("detail",e)}return r};
+ try{Ii(x.map)}catch(e){}
+}}
