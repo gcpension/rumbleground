@@ -6937,7 +6937,7 @@ if(!/[?&]oldshop=1/.test(location.search)){
 ;{/* character life: tap your hero on the home screen and it celebrates; teammates nearby cheer when your team captures or scores (?nocheer=1) */
 if(!/[?&]nocheer=1/.test(location.search)){
  let cd=0;
- const homeOn=()=>{const m=document.querySelector("#menu");return x.mode==="menu"&&m&&m.classList.contains("show")&&(m.dataset.page||"home")==="home"&&!document.querySelector(".ov.show")};
+ const homeOn=()=>{const m=document.querySelector("#menu");return x.mode==="menu"&&m&&m.classList.contains("show")&&(m.dataset.page||"home")==="home"&&!document.querySelector(".ov.show:not(#menu)")};
  const scr=(v)=>{const p=v.clone().project(ut);return[(p.x+1)/2*innerWidth,(1-p.y)/2*innerHeight]};
  addEventListener("click",e=>{try{if(!homeOn()||performance.now()<cd)return;if(e.target.closest("button,a,input,[data-a],[data-hh],[data-wt],.hb,#hmPod,#hmL,#pgr"))return;
   const n=pi[x.hero];if(!n||!n.g.visible)return;const P=n.g.position,[fx,fy]=scr(new V(P.x,0,P.z)),[hx,hy]=scr(new V(P.x,2.6,P.z));
