@@ -7109,3 +7109,40 @@ html.rgLS #hbFr{position:absolute!important;left:72px;top:0;margin:0!important}`
  const add=()=>{const col=H("#hmL");if(!col||H("#hbFr"))return!!col;const b=document.createElement("button");b.className="hb";b.id="hbFr";b.innerHTML='<img src="assets/ui_n_friends.webp" alt=""><span>'+Ce("Friends")+"</span>";col.appendChild(b);b.addEventListener("click",e=>{e.stopPropagation();b.classList.remove("pop");b.offsetWidth;b.classList.add("pop");const o=H("#onlineB");o&&o.click()},!0);return!0};
  if(!add()){const iv=setInterval(()=>{add()&&clearInterval(iv)},300)}
 }catch(e){console.warn("fr13",e)}}
+
+;{/* 13/12: the Friends room as a full page in the style of the League / Heroes / Shop pages (painted hall, title bar with a red close button, glass cards with gold rims, gold / blue / green buttons). Same elements and same room logic underneath, only the look. ?oldroom=1 brings the old sheet back */
+if(!/[?&]oldroom=1/.test(location.search))try{
+ const st=document.createElement("style");st.id="rg-room13";st.textContent=`
+#menu[data-page=net] #pgNet{position:fixed!important;inset:0!important;z-index:57;width:auto!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;display:flex!important;flex-direction:column;align-items:center;gap:10px!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;pointer-events:auto;font-family:var(--fd);color:#fff;
+ padding:calc(env(safe-area-inset-top) + 10px) 14px calc(24px + env(safe-area-inset-bottom))!important;
+ background:linear-gradient(rgba(10,20,60,.45),rgba(10,20,60,.1) 24%,rgba(10,20,60,.25) 55%,rgba(8,16,48,.85)),url(assets/bg_hall.jpg) center 20%/cover no-repeat!important}
+#pgNet>*{width:min(432px,100%)!important;flex:0 0 auto;box-sizing:border-box}
+#pgNet .shh{order:-3;min-height:46px}
+#pgNet .shh b{font:400 28px/1 var(--fd)!important;color:#fff!important;-webkit-text-stroke:3.5px #1a1440!important;paint-order:stroke fill;text-shadow:0 3px 0 #1a1440!important}
+#pgNet #netBack{width:42px!important;min-width:0!important;height:42px!important;padding:0!important;border-radius:13px!important;border:0!important;background:linear-gradient(#ff8a6a,#e0382c)!important;box-shadow:inset 0 0 0 2.5px #4a0a08,inset 0 3px 0 rgba(255,255,255,.5),0 3px 0 #3a0808!important;font-size:0!important;color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;display:grid;place-items:center}
+#pgNet #netBack::before{content:"✕";font:400 22px/1 var(--fd);color:#fff;-webkit-text-stroke:3px #4a0a08;paint-order:stroke fill;transform:translateY(3px)}
+#pgNet::before{content:"";order:-2;width:132px!important;height:132px;background:url(assets/ui_n_friends.webp) center/contain no-repeat;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));animation:wBob 2.6s ease-in-out infinite}
+#pgNet.in::before{width:84px!important;height:84px}
+#pgNet #frB2{order:-1;height:50px!important;margin:0!important;border:0!important;border-radius:16px!important;font:400 19px var(--fd)!important;color:#fff!important;-webkit-text-stroke:3px #0d4a14!important;paint-order:stroke fill;text-shadow:none!important;background:linear-gradient(#9ef07a,#3cbf3a 50%,#24952a)!important;box-shadow:inset 0 0 0 2.5px #0d4a14,inset 0 3px 0 rgba(255,255,255,.55),0 4px 0 #0d3a10!important}
+#pgNet #netJoin,#pgNet #netRoom,#pgNet #frBox{padding:14px!important;gap:12px!important;border-radius:20px;background:linear-gradient(rgba(18,40,110,.88),rgba(10,24,70,.92));box-shadow:inset 0 0 0 2px rgba(255,216,90,.85),0 8px 18px rgba(0,0,0,.4)}
+#pgNet .lab{font:400 15px var(--fd)!important;color:#ffe27a!important;-webkit-text-stroke:0!important;text-align:start;margin:0!important}
+#pgNet #nick,#pgNet #codeIn{height:52px!important;border-radius:14px!important;border:0!important;background:rgba(0,0,0,.38)!important;box-shadow:inset 0 0 0 2px rgba(255,216,90,.45),inset 0 3px 4px rgba(0,0,0,.45)!important;color:#fff!important;font:400 22px/1 var(--fd)!important}
+#pgNet #codeIn::placeholder{color:#9fb4e6;font-size:17px;letter-spacing:0}
+#pgNet #mkRoom,#pgNet #startNet{height:58px!important;border:0!important;border-radius:18px!important;font:400 24px var(--fd)!important;color:#fff!important;-webkit-text-stroke:3.5px #5a2600!important;paint-order:stroke fill;text-shadow:none!important;background:linear-gradient(#ffe27a,#ffb020 45%,#f08a0c 55%,#d86a06)!important;box-shadow:inset 0 0 0 2.5px #7a3a00,inset 0 4px 0 rgba(255,255,255,.65),inset 0 -5px 0 rgba(150,60,0,.35),0 5px 0 #5a2600!important}
+#pgNet #joinB,#pgNet #teamB,#pgNet #heroB2{height:52px!important;border:0!important;border-radius:16px!important;font:400 18px var(--fd)!important;color:#fff!important;-webkit-text-stroke:3px #0b1c48!important;paint-order:stroke fill;text-shadow:none!important;background:linear-gradient(#7fd0ff,#2f8cf0 50%,#1f6ad6)!important;box-shadow:inset 0 0 0 2.5px #0b1c48,inset 0 4px 0 rgba(255,255,255,.55),0 4px 0 #0a2050!important}
+#pgNet #teamB,#pgNet #heroB2{height:46px!important;font-size:16px!important}
+#pgNet #roomCode{font:400 14px var(--fd)!important;letter-spacing:2px;color:#cfe0ff!important;padding:10px 8px 12px;border-radius:16px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 2px rgba(255,216,90,.35)}
+#pgNet #roomCode b{font-size:52px!important;letter-spacing:10px!important;color:#ffe27a!important;-webkit-text-stroke:4px #5a2600;paint-order:stroke fill;text-shadow:0 4px 0 #5a2600;margin-top:4px}
+#pgNet .line{border:0!important;border-radius:14px!important;background:rgba(0,0,0,.3)!important;box-shadow:inset 0 0 0 2px rgba(255,216,90,.35)!important;color:#dce8ff!important;font:700 14px var(--f,sans-serif)!important;padding:11px 14px!important}
+#pgNet .line b{font:400 15px var(--fd);color:#ffe27a}
+#pgNet #shareB b{color:#9ef07a}
+#pgNet #leaveB{justify-content:center;background:rgba(120,20,20,.45)!important;box-shadow:inset 0 0 0 2px rgba(255,138,106,.6)!important;color:#ffd0c4!important}
+#pgNet #roster{gap:7px!important}
+#pgNet .pl{border-radius:14px!important;padding:10px 12px!important;background:rgba(0,0,0,.32)!important;font:400 17px/1 var(--fd)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
+#pgNet .pl small{font:700 12px var(--f,sans-serif)!important;color:#cfe0ff!important}
+#pgNet #netMsg{font:700 14px/1.4 var(--f,sans-serif)!important;color:#fff!important;text-shadow:0 2px 3px rgba(0,0,20,.8);padding:2px 6px}
+#pgNet #netMsg:empty{display:none}
+#pgNet.off #netMsg{padding:16px 14px;border-radius:20px;background:linear-gradient(rgba(18,40,110,.88),rgba(10,24,70,.92));box-shadow:inset 0 0 0 2px rgba(255,216,90,.85),0 8px 18px rgba(0,0,0,.4)}
+html.rgLS #menu[data-page=net] #pgNet::before{width:72px!important;height:72px}
+@media (prefers-reduced-motion:reduce){#pgNet::before{animation:none}}`;document.head.appendChild(st);
+}catch(e){console.warn("room13",e)}}
