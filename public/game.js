@@ -6297,7 +6297,7 @@ html.sb4 tr.me .nm small,tr.me .nm small{color:#7a5a1c!important}
 ;{const U=window.__rgSSU;if(U&&__rgSSI===1){
  const cam=new ro(-1,1,1,-1,.1,500),dm=new eb({depthPacking:3201}),M=new nt,B=new nt().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),v=new V,dir=new V,ldir=new V(9,9,9),cc=new ue;
  let rt=null,set=new Map,bad=new WeakSet,dirty=0,lastBake=-1e9,scanUntil=0,nextScan=0,fc=0,mid=-1;
- const st=window.__ss={bakes:0,n:0,drops:0,ms:0,W:0,H:0};
+ const st=window.__ss={bakes:0,n:0,drops:0,ms:0,W:0,H:0};window.__ssRebake=()=>{dirty=2};
  const chars=()=>{const s=new Set;(x.chars||[]).forEach(c=>c&&c.g&&s.add(c.g));try{pi.forEach(r=>r&&r.g&&s.add(r.g))}catch{}return s};
  const effVis=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return!1;return!0};
  const hsh=o=>{const e=o.matrixWorld.elements;return e[0]+e[5]*3+e[10]*7+e[12]*11+e[13]*13+e[14]*17+e[1]*19+e[8]*23+(o.isInstancedMesh?o.instanceMatrix.version*29+o.count*31:0)};
@@ -6313,7 +6313,7 @@ html.sb4 tr.me .nm small,tr.me .nm small{color:#7a5a1c!important}
   for(const o of items){const s=o.userData.rgLodSet,g=s?s.hi:o.geometry;let bb;if(o.isInstancedMesh){o.computeBoundingBox();bb=o.boundingBox}else{g.boundingBox||g.computeBoundingBox();bb=g.boundingBox}
    for(let k=0;k<8;k++){v.set(k&1?bb.max.x:bb.min.x,k&2?bb.max.y:bb.min.y,k&4?bb.max.z:bb.min.z).applyMatrix4(o.matrixWorld).applyMatrix4(inv);v.x<x0&&(x0=v.x);v.x>x1&&(x1=v.x);v.y<y0&&(y0=v.y);v.y>y1&&(y1=v.y);v.z<z0&&(z0=v.z);v.z>z1&&(z1=v.z)}}
   cam.left=x0-1;cam.right=x1+1;cam.bottom=y0-1;cam.top=y1+1;cam.near=Math.max(.1,-z1-5);cam.far=-z0+160;cam.updateProjectionMatrix();
-  const dens=On.shadow.mapSize.x/(af*2),mx=Math.min(4096,wt.capabilities.maxTextureSize||4096),W=Math.min(mx,Math.ceil((x1-x0+2)*dens)),H=Math.min(mx,Math.ceil((y1-y0+2)*dens));
+  const dens=On.shadow.mapSize.x/(af*2),mx=Math.min(pt?2048:4096,wt.capabilities.maxTextureSize||4096),W=Math.min(mx,Math.ceil((x1-x0+2)*dens)),H=Math.min(mx,Math.ceil((y1-y0+2)*dens));
   if(!rt||rt.width!==W||rt.height!==H){rt&&rt.dispose();rt=new ta(W,H,{minFilter:1003,magFilter:1003})}
   const oT=wt.getRenderTarget(),oac=wt.autoClear,ca=wt.getClearAlpha(),bg=Ie.background,ov=Ie.overrideMaterial,osm=wt.shadowMap.autoUpdate;wt.getClearColor(cc);
   const hid=[];Ie.traverse(o=>{if((o.isMesh||o.isPoints||o.isLine||o.isSprite)&&o.visible&&!set.has(o)){o.visible=!1;hid.push(o)}});
@@ -6995,7 +6995,7 @@ if(!/[?&]nohl=1/.test(location.search)){
   else{let c=HL.ring[HL.i];if(!c){c=HL.ring[HL.i]=mk(w,h)}c.getContext("2d").drawImage(src,0,0,w,h)}
   HL.i=(HL.i+1)%N;HL.n=Math.min(N,HL.n+1)}catch(e){HL.err=String(e)}};
  const toCanvas=o=>{const px=new Uint8Array(o.w*o.h*4);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,o.f);gl.readPixels(0,0,o.w,o.h,gl.RGBA,gl.UNSIGNED_BYTE,px);const c=mk(o.w,o.h),g=c.getContext("2d"),id=g.createImageData(o.w,o.h),row=o.w*4;for(let y=0;y<o.h;y++)id.data.set(px.subarray((o.h-1-y)*row,(o.h-y)*row),y*row);if(FMT===gl.RGB8)for(let p=3;p<id.data.length;p+=4)id.data[p]=255;g.putImageData(id,0,0);return c};
- let fps=60,lt=0;const fpsT=t=>{if(lt){const d=t-lt;d>0&&d<500&&(fps+=(1e3/d-fps)*.05)}lt=t};HL.fps=()=>Math.round(fps);
+ let fps=pt?30:60,lt=0;const fpsT=t=>{if(lt){const d=t-lt;d>0&&d<500&&(fps+=(1e3/d-fps)*.05)}lt=t};HL.fps=()=>Math.round(fps);
  const due=()=>{const t=performance.now();fpsT(t);if(x.mode!=="play"||x.over||x.paused||document.hidden||t-HL.last<1000/FPS)return!1;if(pt&&fps<45&&!/[?&]hl=1/.test(location.search))return!1;HL.last=t;return!0};
  const R0=wt.render.bind(wt);wt.render=function(s,c){R0(s,c);if(s===Ie&&c===ut&&due())grab()};
  const hookPost=()=>{try{if(typeof Nn<"u"&&Nn&&!Nn.__hl){Nn.__hl=1;const P0=Nn.render.bind(Nn);Nn.render=function(...a){const r=P0(...a);due()&&grab();return r}}}catch(e){}};
@@ -7051,3 +7051,9 @@ try{const T=[["Weapons","נשקים"],["Events","אירועים"],["Featured","�
  const K=new Set(T.map(t=>t[0]));const fix=()=>{try{if(typeof Uo>"u"||Uo==="en")return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&K.has(t)){const r=Ce(t);r&&r!==t&&(n.nodeValue=n.nodeValue.replace(t,r))}}}catch(e){}};
  setTimeout(fix,400);setTimeout(fix,2500);}catch(e){}
 }
+
+;{/* if the phone resets the 3D context (it does under graphics-memory pressure), rebuild what is lost: the sky lighting (scene looked darker) and the baked shadows (?norestore=1) */
+if(!/[?&]norestore=1/.test(location.search)){const cv=wt.domElement,C=window.__ctx={lost:0,restored:0};
+ cv.addEventListener("webglcontextlost",()=>{C.lost++},!1);
+ cv.addEventListener("webglcontextrestored",()=>{C.restored++;setTimeout(()=>{try{eM()}catch(e){C.err=String(e)}try{const U=window.__rgSSU;U&&U.rgSSOn&&(U.rgSSOn.value=0)}catch(e){}try{window.__ssRebake&&window.__ssRebake()}catch(e){}try{Ho();Fr()}catch(e){}},30)},!1);
+}}
