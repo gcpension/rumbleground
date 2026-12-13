@@ -6841,3 +6841,107 @@ if(!/[?&]nolsmenu=1/.test(location.search)){
  html.rgLS #hmL{transform:scale(.84);transform-origin:0 0}
  `;document.head.appendChild(st);
 }}
+
+;{/* two more maps with landmarks: Windmill Village (houses, a windmill and a well in the field) and Palm Oasis (palm grove in the desert); plugged into the layout-map system above (?nonewmaps=1) */
+if(!/[?&]nonewmaps=1/.test(location.search)&&window.__rgL&&window.__newMaps){
+ const G=window.__rgL,NM=window.__newMaps,R0=G.o.roads;
+ const MAPS=[
+  {n:"Windmill Village",he:"כפר הטחנה",d:{bio:0,roads:[[[0,37],[5,29.5],[10.5,19],[12.8,10],[13,3.6]],[[0,37],[-5,29.5],[-10.5,19],[-12.8,10],[-13,3.6]]],walls:[[-9,33.5,5,1],[9,33,5,1]],crates:[[-17,13],[-27,38],[26,10]],rocks:[[27,22,3,2]],trees:[[-26,45],[26,46.5],[-27,16],[-16,36]],
+    grass:[[-18,28,2.4],[2,26,2],[-24,10,2.2],[16,26,2.2],[-6,12,2]],pads:{heal:[[-21,12],[17,30]],haste:[[0,28]]},barrels:[[-9,22],[13,23],[20,8],[-4,7]]},
+   X:[{a:"phome",x:0,z:19,r:Math.PI,h:5.2},{a:"pwindmill",x:-23,z:26,r:Math.PI/2,h:10},{a:"pwell",x:17,z:16,r:0,h:2.6},{a:"phome",x:22,z:33,r:-Math.PI/2,h:5}]},
+  {n:"Palm Oasis",he:"נווה הדקלים",d:{bio:2,roads:[[[0,37],[5,29],[11,19],[13,10],[13,3.6]],[[0,37],[-5,29],[-11,19],[-13,10],[-13,3.6]]],walls:[[-9,33.5,5,1],[9,33,5,1]],crates:[[-14,26],[16,28],[2,25]],
+    rocks:[[-22,24,3,3],[24,30,3,2],[0,16,3,2]],trees:[],grass:[[-10,22,2.4],[17,16,2.2],[-24,36,2.2],[6,31,1.8],[-20,10,2.2],[22,22,2]],pads:{heal:[[-26,30],[25,14]],haste:[[0,26]]},barrels:[[-8,18],[8,24],[16,10],[-18,14]]},
+   X:[[-25,45,7.5],[25,46,8],[-16,41,6.5],[26,20,7],[-26,9,7.5],[-28,24,6],[12,30,6.5],[-6,12,7],[20,4,6.5]].map(([x,z,h],i)=>({a:"ppalm",x,z,r:i*1.7,h,b:1.4}))}
+ ];
+ const first=ki.length,IDX={};
+ MAPS.forEach((m,i)=>{const P=first+i;NM.IDX[P]=m.d;IDX[P]=m;ki.push({n:m.n,bio:m.d.bio,royal:1,lay:100+i});try{const t=[m.n,m.he,m.n,m.n,m.n,m.n,m.n,m.n];V2.set(m.n,t);j2.set(m.n.toLowerCase(),t)}catch(e){}});
+ const sz=a=>{const f=Cn[a];if(!f)return null;f.__bb||(f.scene.updateMatrixWorld(!0),f.__bb=new ka().setFromObject(f.scene).getSize(new V));return f.__bb};
+ const each=(m,fn)=>{for(const e of m.X){fn(e,1);fn(Object.assign({},e,{x:-e.x,z:-e.z,r:e.r+Math.PI}),-1)}};
+ const nm=(e,side)=>e.a==="phome"?(side>0?"phome_red":"phome_blue"):e.a;
+ const foot=(e,side)=>{if(e.b)return[e.b,e.b];const s=sz(nm(e,side));if(!s)return[2,2];const k=e.h/s.y;let w=s.x*k*.86,d=s.z*k*.86;if(Math.abs(Math.sin(e.r))>.7)[w,d]=[d,w];return[Math.max(1.4,w),Math.max(1.4,d)]};
+ const build=(P,m)=>{const g=G.c.g[P];if(!g||g.userData.rgx)return;g.userData.rgx=1;
+  each(m,(e,side)=>{const a=nm(e,side),s=sz(a);if(!s)return;const k=e.h/s.y;O1(a,e.x,-.05,e.z,e.r,s.x*k,s.y*k,s.z*k,null,g)})};
+ const prev=Ii;
+ Ii=function(P){P=xe(P|0,0,ki.length-1);const r=prev.call(this,P);const m=IDX[P];if(m){try{build(P,m);each(m,(e,side)=>{const[w,d]=foot(e,side);ca(e.x,e.z,w,d,2)});gf();lw()}catch(e){console.warn("newmap",e)}}return r};
+ const seg=document.querySelector('.seg[data-k="map"]');
+ if(seg){const rb=seg.querySelector('button[data-v="r"]');MAPS.forEach((m,i)=>{const b=document.createElement("button");b.dataset.v=String(first+i);b.textContent=m.n;seg.insertBefore(b,rb||null)})}
+ window.__rgMaps={first,MAPS};
+ try{const sv=Pe.get("ctf_map",0)|0;if(sv>=3&&sv<ki.length&&x.map!==sv){x.map=sv;Ii(sv)}}catch(e){}
+}}
+
+
+;{/* shop: tap a weapon to preview it, compared with the weapon you have equipped (?oldshop=1) */
+if(!/[?&]oldshop=1/.test(location.search)){
+ const he=()=>typeof Uo<"u"&&Uo==="he",T=(en,h)=>he()?h:en;
+ const css=document.createElement("style");css.textContent=`
+ #rgWp{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(6,10,30,.62);padding:12px}
+ #rgWp.on{display:flex}
+ #rgWp .cd{position:relative;width:min(440px,100%);max-height:calc(100vh - 24px);overflow:auto;border-radius:22px;padding:16px;color:#fff;
+  background:linear-gradient(180deg,#3d63c9,#243c8c 60%,#1b2d6c);border:3px solid #1b1430;box-shadow:0 0 0 3px #ffd15f,0 0 0 6px #1b1430,0 18px 40px rgba(0,0,0,.55);display:grid;gap:10px}
+ #rgWp .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:10px;border:2px solid #1b1430;background:linear-gradient(#ff9a86,#e8343a);color:#fff;font:900 16px/1 system-ui;cursor:pointer}
+ #rgWp .hd{display:flex;align-items:center;gap:12px;padding-right:36px}
+ #rgWp .art{width:92px;height:92px;flex:none;border-radius:18px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.35),rgba(255,255,255,.05));display:grid;place-items:center;border:2px solid rgba(255,255,255,.25)}
+ #rgWp .art .wic{width:84px!important;height:84px!important;border-radius:14px}
+ #rgWp small{font:900 12px/1 var(--fd,system-ui);letter-spacing:.8px}
+ #rgWp h3{margin:4px 0 0;font:400 26px/1.05 var(--fd,system-ui);-webkit-text-stroke:4px #1b1430;paint-order:stroke fill}
+ #rgWp .vs{font:800 12px/1.2 system-ui;color:#cfe0ff;margin-top:4px}
+ #rgWp .st{display:grid;gap:6px;background:rgba(0,0,0,.2);border-radius:14px;padding:10px}
+ #rgWp .row{display:grid;grid-template-columns:96px 1fr 74px;align-items:center;gap:8px;font:800 13px/1 system-ui}
+ #rgWp .bar{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+ #rgWp .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+ #rgWp .bar .a{background:#8aa3e0}
+ #rgWp .bar .b{background:linear-gradient(90deg,#5fe052,#a6f78f);mix-blend-mode:screen}
+ #rgWp .bar .b.dn{background:linear-gradient(90deg,#e8343a,#ff9a86)}
+ #rgWp .d{text-align:end}
+ #rgWp .up{color:#7dff7a}#rgWp .dn2{color:#ff8a80}#rgWp .eqv{color:#cfe0ff}
+ #rgWp .fx{border-radius:14px;padding:10px;background:rgba(255,255,255,.08);font:700 13px/1.35 system-ui}
+ #rgWp .fx b{display:block;font:900 11px/1 system-ui;letter-spacing:.6px;margin-bottom:4px;color:#ffd15f}
+ #rgWp .fx.old{opacity:.7}
+ #rgWp .go{height:54px;font-size:22px;width:100%}
+ #rgWp .none{font:700 13px/1.3 system-ui;color:#cfe0ff;text-align:center}
+ html.rgLS #rgWp .cd{width:min(720px,100%);grid-template-columns:240px 1fr;align-items:start}
+ html.rgLS #rgWp .hd{grid-column:1;flex-direction:column;align-items:flex-start;padding-right:0}
+ html.rgLS #rgWp .art{width:120px;height:120px}html.rgLS #rgWp .art .wic{width:110px!important;height:110px!important}
+ html.rgLS #rgWp .rt{grid-column:2;grid-row:1/span 4;display:grid;gap:8px}
+ html.rgLS #rgWp .go{grid-column:1;font-size:18px}
+ html.rgLS #rgWp .rt{padding-right:40px}
+ `;document.head.appendChild(css);
+ const ov=document.createElement("div");ov.id="rgWp";ov.className="notr";document.body.appendChild(ov);
+ const LB={dmg:["Damage","נזק"],hp:["Health","חיים"],range:["Range","טווח"],speed:["Speed","מהירות"],ultDmg:["Ultimate","אולטימט"],spDmg:["Special","יכולת מיוחדת"]};
+ const pc=v=>Math.round(((v||1)-1)*100);
+ let cur=null;
+ const close=()=>{ov.classList.remove("on");cur=null};
+ const open=(hid,l)=>{const H0=$l(hid);if(!H0||!H0.w[l])return;cur=[hid,l];
+  const w=H0.w[l],ei=kf(hid),eq=H0.w[ei],r=Lo[l],own=Ym(hid,l),isEq=ei===l;
+  const keys=Object.keys(LB).filter(k=>w[1][k]||eq[1][k]);
+  const rows=keys.map(k=>{const a=pc(eq[1][k]),b=pc(w[1][k]),d=b-a,sc=v=>Math.min(100,12+v*4);
+   return`<div class="row"><span>${T(LB[k][0],LB[k][1])}</span><div class="bar"><i class="a" style="width:${sc(a)}%"></i><i class="b ${d<0?"dn":""}" style="width:${sc(b)}%;opacity:${isEq?0:.85}"></i></div><span class="d ${isEq?"eqv":d>0?"up":d<0?"dn2":"eqv"}">${isEq?"+"+b+"%":d>0?"▲ +"+d+"%":d<0?"▼ "+d+"%":"="}</span></div>`}).join("");
+  const W=window.RG_WFX||{},fx=w[2]&&W[w[2]],efx=!isEq&&eq[2]&&W[eq[2]];
+  const need=r[2]-Wt;
+  const btn=isEq?`<button class="btn big go green" disabled>${T("Equipped","מצויד")}</button>`:own?`<button class="btn big go blue" data-go>${T("Equip","צייד")}</button>`:need>0?`<button class="btn big go" disabled><i class="coin"></i>${r[2]} · ${T("need "+need+" more","חסרים "+need)}</button>`:`<button class="btn big go" data-go><i class="coin"></i>${r[2]} · ${T("Buy & equip","קנה וצייד")}</button>`;
+  ov.dir=he()?"rtl":"ltr";
+  ov.innerHTML=`<div class="cd"><button class="x" data-x>✕</button><div class="hd"><div class="art">${hh(hid,l)}</div><div><small style="color:${r[1]}">${Ce(r[0]).toUpperCase()}</small><h3>${Ce(w[0])}</h3><div class="vs">${isEq?T("Equipped now","מצויד עכשיו"):T("Compared with","בהשוואה ל")+" "+Ce(eq[0])}</div></div></div>
+   <div class="rt">${rows?`<div class="st">${rows}</div>`:`<div class="none">${T("Starter weapon: no bonuses","נשק התחלתי: בלי בונוסים")}</div>`}
+   ${fx?`<div class="fx"><b>${T("SPECIAL EFFECT","אפקט מיוחד")}</b>${fx.d}</div>`:""}${efx?`<div class="fx old"><b>${T("YOU LOSE","מאבדים")}</b>${efx.d}</div>`:""}</div>${btn}</div>`;
+  ov.classList.add("on")};
+ ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-x]")){try{Nt()}catch{}close();return}
+  if(e.target.closest("[data-go]")&&cur){const[hid,l]=cur;try{Nt()}catch{}const b=document.querySelector(`#wshop [data-wt="${l}"]`);b&&b.click();setTimeout(()=>{try{window.__sR&&window.__sR()}catch{}open(hid,l)},420)}});
+ document.addEventListener("click",e=>{const c=e.target.closest("#spB .grid .wc, #spB .tk");if(!c||e.target.closest("button"))return;
+  const hb=document.querySelector("#spB .hs button.on"),hid=(hb&&hb.dataset.hh)||ws||tt[x.hero].id,H0=$l(hid);if(!H0)return;
+  const nm=(c.querySelector("b")||{}).textContent||"";let l=H0.w.findIndex(w=>Ce(w[0])===nm||w[0]===nm);if(l<0)return;
+  e.stopPropagation();try{Nt();oe.ui()}catch{}open(hid,l)},!0);
+ addEventListener("keydown",e=>{e.key==="Escape"&&ov.classList.contains("on")&&close()});
+ window.__rgWp={open,close};
+}}
+
+;{/* character life: tap your hero on the home screen and it celebrates; teammates nearby cheer when your team captures or scores (?nocheer=1) */
+if(!/[?&]nocheer=1/.test(location.search)){
+ let cd=0;
+ const homeOn=()=>{const m=document.querySelector("#menu");return x.mode==="menu"&&m&&m.classList.contains("show")&&(m.dataset.page||"home")==="home"&&!document.querySelector(".ov.show")};
+ const scr=(v)=>{const p=v.clone().project(ut);return[(p.x+1)/2*innerWidth,(1-p.y)/2*innerHeight]};
+ addEventListener("click",e=>{try{if(!homeOn()||performance.now()<cd)return;if(e.target.closest("button,a,input,[data-a],[data-hh],[data-wt],.hb,#hmPod,#hmL,#pgr"))return;
+  const n=pi[x.hero];if(!n||!n.g.visible)return;const P=n.g.position,[fx,fy]=scr(new V(P.x,0,P.z)),[hx,hy]=scr(new V(P.x,2.6,P.z));
+  const w=Math.max(60,(fy-hy)*.45);if(Math.abs(e.clientX-fx)>w||e.clientY<hy-20||e.clientY>fy+20)return;
+  cd=performance.now()+1600;cn(n.an,n.an.A.cheer,1.35,1.3);try{Zn(P.x,P.z,n.L.b,9,1.5,.7,1.6);gn(P.x,1,P.z,n.L.c,.6,5,.6,1.6);oe.ui()}catch{}}catch(er){}},!0);
+ const L0=Lf;Lf=function(t,e,n){const r=L0.apply(this,arguments);try{if(x.mode==="play"&&t&&typeof n==="string"&&/captured the flag|scored/i.test(n)){for(const c of x.chars){if(c===t||!c.alive||c.team!==t.team||c.isPlayer||c.net||c.ball||c.flag||!c.an||!c.an.A||!c.an.A.cheer)continue;if(Math.hypot(c.pos.x-t.pos.x,c.pos.z-t.pos.z)>18)continue;cn(c.an,c.an.A.cheer,1.25,.9)}}}catch(er){}return r};
+}}
