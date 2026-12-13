@@ -5611,9 +5611,9 @@ let st=0;const L0=Le;Le=function(t){L0.apply(this,arguments);try{st+=t;
  const L=6,PU=.5;let IA=864/1536,PV=.35,bgLS=null;let prevBg=null,prevMask=1,acc=9;const V=ut.position.clone();
  const tag=()=>{for(const h of pi){h.g.children[0]&&h.g.children[0].traverse(o=>o.layers.enable(L));h.sp&&h.sp.layers.enable(L)}Ie.traverse(o=>{o.isLight&&o.layers.enable(L)})};
  const L0=Le;Le=function(t){L0.apply(this,arguments);try{const m=document.getElementById("menu");const home=x.mode==="menu"&&!x.podium&&m&&m.classList.contains("show")&&m.dataset.page==="home"&&MB.ok;
-  if(home){{const LS=innerWidth>innerHeight*1.05;if(LS!==bgLS){bgLS=LS;MB.ok=0;img.src=LS?"assets/bg_home_l.jpg?v=1":"assets/bg_home.jpg?v=3";IA=LS?1536/864:864/1536;PV=LS?.3:.35}}if(!MB.ok){}else if(!MB.on){prevBg=Ie.background;prevMask=ut.layers.mask;MB.on=!0;acc=9}acc+=t;if(acc>1){acc=0;tag()}ut.layers.set(L);Ie.background=tex;
+  if(home){{const LS=innerWidth>innerHeight*1.05;if(LS!==bgLS){bgLS=LS;MB.ok=0;img.src=LS?"assets/bg_home_l.jpg?v=1":"assets/bg_home.jpg?v=3";IA=LS?1536/864:864/1536;PV=LS?.3:.35}}if(!MB.ok){if(MB.on){MB.on=!1;ut.layers.mask=prevMask;Ie.background=prevBg}}else{if(!MB.on){prevBg=Ie.background;prevMask=ut.layers.mask;MB.on=!0;acc=9}acc+=t;if(acc>1){acc=0;tag()}ut.layers.set(L);Ie.background=tex;
    const h=pi.find(q=>q.g.visible&&q.g.scale.x>.5)||pi[x.hero]||pi[0];V.setFromMatrixPosition(h.g.matrixWorld);V.project(ut);const vf=(V.y+1)/2,uf=(V.x+1)/2;const A=innerWidth/innerHeight;
-   let rx,ry;if(A<IA){ry=.92;rx=A/IA*ry}else{rx=.92;ry=IA/A*rx}tex.repeat.set(rx,ry);tex.offset.set(Math.min(1-rx,Math.max(0,PU-uf*rx)),Math.min(1-ry,Math.max(0,PV-vf*ry)))}
+   let rx,ry;if(A<IA){ry=.92;rx=A/IA*ry}else{rx=.92;ry=IA/A*rx}tex.repeat.set(rx,ry);tex.offset.set(Math.min(1-rx,Math.max(0,PU-uf*rx)),Math.min(1-ry,Math.max(0,PV-vf*ry)))}}
   else if(MB.on){MB.on=!1;ut.layers.mask=prevMask;Ie.background=prevBg}}catch(er){MB.err=String(er)}};window.__step=Le}}
 ;{if(!/[?&]oldmenu=1/.test(location.search)){document.documentElement.classList.add("sb2");const st=document.createElement("style");st.id="sb2css";st.textContent=`
 html.sb2{--g1:#ffd77a;--g2:#e7a23a;--br:#7a3f0e;--p1:#2a5bd0;--p2:#163a8f;--p3:#0e2660;--ink:#0b1c48}
@@ -6735,6 +6735,79 @@ if(pt&&new URLSearchParams(location.search).get("norotate")!=="1"){
 }}
 
 ;{/* safety net: after a match starts, nothing from the sport stadium may leak into a flags/brawl match */
-const fix=()=>{try{if(!x.arena&&kn&&kn.g){for(const k in kn.g){const g=kn.g[k];g&&(g.visible=!1)}}if(!qa()){for(const o of [Si,zr,vn,Hi])o&&(o.visible=!1)}}catch(e){console.warn("leakfix",e)}};
+const fix=()=>{try{if(!x.arena&&kn&&kn.g){for(const k in kn.g){const g=kn.g[k];g&&(g.visible=!1)}}}catch(e){console.warn("leakfix",e)}};
 const o=rt;rt=function(...a){const r=o.apply(this,a);fix();setTimeout(fix,0);setTimeout(fix,600);return r};window.__start=rt;
 }
+
+;{/* landscape battle camera on phones: wider view and the hero sits lower on screen, so you see further up the arena under the score bar (?oldlscam=1) */
+if(!/[?&]oldlscam=1/.test(location.search)){
+ const C=()=>window.__lsCam||{fov:57,oy:.29};
+ const on=()=>{const w=innerWidth,h=innerHeight;return x.mode==="play"&&!x.podium&&w/h>1.3&&w<1400};
+ const ap=()=>{try{if(!on())return;const w=innerWidth,h=innerHeight,c=C();ut.fov=c.fov;ut.setViewOffset(w,h,0,-h*c.oy,w,h);ut.updateProjectionMatrix();$d.uScale.value=h*Se.dpr/(2*Math.tan(ut.fov*Math.PI/360))}catch(e){}};
+ const o=Fr;Fr=function(...a){const r=o.apply(this,a);ap();return r};
+ window.__Fr=()=>Fr();window.__rgCam=ut;
+}}
+
+;{/* landscape menus on phones: wider two-column pages, compact bottom bar, no Rumble Pass (?nolsmenu=1) */
+if(!/[?&]nolsmenu=1/.test(location.search)){
+ const R=document.documentElement;const upd=()=>{const on=innerWidth>innerHeight&&innerHeight<560;R.classList.toggle("rgLS",on)};upd();addEventListener("resize",upd);addEventListener("orientationchange",()=>setTimeout(upd,150));
+ const st=document.createElement("style");st.id="rgLScss";st.textContent=`
+ html #rg5 #evh .in>button.ev,html #evh .in>button.ev{display:none!important}
+ html.rgLS{--lsw:min(840px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+ html.rgLS #pgr{height:52px!important;max-width:400px!important;bottom:calc(4px + env(safe-area-inset-bottom))!important;border-radius:18px!important}
+ html.rgLS #pgr button img{transform:scale(.8);transform-origin:50% 0}
+ html.rgLS #pgr button span{font-size:11px!important}
+ html.rgLS #pgDots{display:none!important}
+ html.rgLS #rg5 .pg2 .top{padding-top:calc(env(safe-area-inset-top) + 6px)!important;padding-bottom:0!important;padding-left:max(12px,env(safe-area-inset-left))!important}
+ html.rgLS #rg5 .pg2 .body{width:var(--lsw)!important;padding-bottom:68px!important}
+ html.rgLS #rg5 #hpB>.hstrip{min-height:84px}html.rgLS #rg5 #spB>.hs{min-height:88px}html.rgLS #rg5 #lpg .body>.ladder{min-height:150px}
+ html.rgLS #rg5 .pg2 .foot{bottom:calc(62px + env(safe-area-inset-bottom))!important}
+ /* shop: hero strip + featured on the left, armory cards on the right */
+ html.rgLS #spB:has(>.tk~.grid){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:max-content max-content max-content max-content auto;column-gap:18px;align-content:start}
+ html.rgLS #spB:has(>.tk~.grid)>*{grid-column:1;min-width:0}
+ html.rgLS #spB:has(>.tk~.grid)>.tabs{grid-row:1}
+ html.rgLS #spB:has(>.tk~.grid)>.hs{grid-row:2}
+ html.rgLS #spB:has(>.tk~.grid)>.hs+.sec{grid-row:3}
+ html.rgLS #spB:has(>.tk~.grid)>.tk{grid-row:4;margin-left:0!important;margin-right:0!important}
+ html.rgLS #spB:has(>.tk~.grid)>.tk~.sec{grid-column:2;grid-row:1}
+ html.rgLS #spB:has(>.tk~.grid)>.grid{grid-column:2;grid-row:2/6;margin:0!important}
+ /* heroes: card + Select on the left, stats and abilities on the right */
+ html.rgLS #hpB{display:grid!important;grid-template-columns:330px minmax(0,1fr);grid-template-rows:repeat(8,max-content) auto;column-gap:18px;align-content:start}
+ html.rgLS #hpB>*{grid-column:2;min-width:0;margin-left:0!important;margin-right:0!important;width:auto!important}
+ html.rgLS #hpB>.hstrip{grid-column:1/-1;grid-row:1;padding-top:2px!important;padding-bottom:4px!important}
+ html.rgLS #hpB>.hcard{grid-column:1;grid-row:2/10;align-self:start;position:sticky;top:0}
+ html.rgLS #hpg .foot{left:calc((100vw - var(--lsw))/2)!important;right:auto!important;width:330px!important;box-sizing:border-box;padding-left:0!important;padding-right:0!important}
+ html.rgLS #hpg .foot .gbtn{width:100%!important}
+ /* league: crest on the left, rating, ladder and rewards on the right */
+ html.rgLS #lpg .body{display:grid!important;grid-template-columns:280px minmax(0,1fr);grid-template-rows:max-content max-content max-content auto;column-gap:18px;align-content:start}
+ html.rgLS #lpg .body>*{grid-column:2;min-width:0}
+ html.rgLS #lpg .body>.crest{grid-column:1;grid-row:1/3;align-self:start;justify-self:center;width:170px!important;height:170px!important;margin:0 auto!important}
+ html.rgLS #lpg .body>.cur{grid-column:1;grid-row:1/3;align-self:start;margin-top:176px!important}
+ html.rgLS #lpg .body>.rt{grid-row:1;margin-left:0!important;margin-right:0!important}
+ html.rgLS #lpg .body>.ladder{grid-row:2}
+ html.rgLS #lpg .body>.rw{grid-row:3;margin-left:0!important;margin-right:0!important}
+ /* events: journey + missions on the left, featured modes on the right */
+ html.rgLS #evh .in{width:var(--lsw)!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:max-content max-content max-content auto;column-gap:18px;align-content:start;padding-top:calc(env(safe-area-inset-top) + 52px)!important;padding-bottom:70px!important;box-sizing:border-box}
+ html.rgLS #evh .in>*{grid-column:2;min-width:0}
+ html.rgLS #evh .in>.ttl{grid-column:1/-1}
+ html.rgLS #evh .in>.row2{grid-column:1;grid-row:1/4;align-self:start}
+ html.rgLS #evh .in>.sec{grid-row:1;margin-top:0!important}
+ /* pop-up sheets with a painted banner: banner becomes a left column, content on the right */
+ html.rgLS .ov>div:has(>.rhero){display:grid!important;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:auto minmax(0,1fr) auto;width:min(780px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)))!important;max-width:none!important;max-height:calc(100vh - 16px - env(safe-area-inset-bottom))!important;height:calc(100vh - 16px - env(safe-area-inset-bottom))!important;column-gap:0;align-content:stretch}
+ html.rgLS .ov>div:has(>.rhero)>*{grid-column:2;min-width:0;min-height:0;margin-left:0!important;margin-right:0!important}
+ html.rgLS .ov>div:has(>.rhero)>.rhero{grid-column:1;grid-row:1/-1;height:auto!important;min-height:0!important;align-self:stretch;margin:0!important;background-size:cover!important;background-position:center!important}
+ html.rgLS #questS>.rhero{height:auto!important}
+ /* match settings / online sheets: no banner, wider column, options in more columns */
+ html.rgLS #mcol{width:min(580px,64vw)!important;max-width:none!important}
+ html.rgLS #mcol .pg.sheet>.rhero{display:none!important}
+ html.rgLS #mcol .seg.artseg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html.rgLS #mcol .seg.artseg>button{height:64px!important;min-height:0!important}
+ html.rgLS #pgSetup .orow.col:not(:has(.artseg)) .seg{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ /* end of match: no Rumble Pass line; the Next battle / Menu buttons come right under the score */
+ #passGain{display:none!important}
+ html.rgLS #esheet>.row2{order:-1;margin-top:0!important;margin-bottom:8px!important;flex-shrink:0}
+ html.rgLS #endT img.endBan{max-height:96px;width:auto!important;margin:0 auto;display:block}
+ /* home: smaller side bubbles so Missions is not hidden behind the play panel */
+ html.rgLS #hmL{transform:scale(.84);transform-origin:0 0}
+ `;document.head.appendChild(st);
+}}
