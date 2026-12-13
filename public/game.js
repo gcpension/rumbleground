@@ -6967,3 +6967,50 @@ if(!/[?&]nodetail=1/.test(location.search)&&window.__rgL){
  Ii=function(P){P=xe(P|0,0,ki.length-1);const r=prev.call(this,P);try{const m=ki[P];if(m.royal){const g=G.c.g[P];tint(g,m.bio);peb(g,m.bio)}else if(typeof wM<"u"&&wM[P])tint(wM[P],m.bio)}catch(e){console.warn("detail",e)}return r};
  try{Ii(x.map)}catch(e){}
 }}
+
+;{/* best-moment replay: the last seconds before your best play (capture, goal, multi-KO) are kept and can be replayed from the end screen (?nohl=1) */
+if(!/[?&]nohl=1/.test(location.search)){
+ const FPS=5,N=30,KEEP=26,MAXD=360,HL={ring:[],i:0,n:0,best:null,pend:null,last:0,err:null};window.__rgHL=HL;
+ const mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+ let cw=0,ch=0;
+ const grab=()=>{try{const src=wt.domElement,W=src.width,Hh=src.height;if(!W||!Hh)return;const k=MAXD/Math.max(W,Hh),w=Math.max(8,Math.round(W*k)),h=Math.max(8,Math.round(Hh*k));
+  if(w!==cw||h!==ch){cw=w;ch=h;HL.ring=[];HL.i=0;HL.n=0}
+  let c=HL.ring[HL.i];if(!c){c=HL.ring[HL.i]=mk(w,h)}c.getContext("2d").drawImage(src,0,0,w,h);HL.i=(HL.i+1)%N;HL.n=Math.min(N,HL.n+1)}catch(e){HL.err=String(e)}};
+ const due=()=>{const t=performance.now();if(x.mode!=="play"||x.over||x.paused||document.hidden||t-HL.last<1000/FPS)return!1;HL.last=t;return!0};
+ const R0=wt.render.bind(wt);wt.render=function(s,c){R0(s,c);if(s===Ie&&c===ut&&due())grab()};
+ const hookPost=()=>{try{if(typeof Nn<"u"&&Nn&&!Nn.__hl){Nn.__hl=1;const P0=Nn.render.bind(Nn);Nn.render=function(...a){const r=P0(...a);due()&&grab();return r}}}catch(e){}};
+ const he=()=>typeof Uo<"u"&&Uo==="he";
+ const take=(score,label)=>{if(HL.pend){if(score>HL.pend.score){HL.pend.score=score;HL.pend.label=label}return}HL.pend={score,label};
+  setTimeout(()=>{const p=HL.pend;HL.pend=null;if(!p||HL.n<4)return;if(HL.best&&HL.best.score>p.score)return;
+   const fr=[],n=Math.min(KEEP,HL.n);for(let k=n;k>=1;k--){const c=HL.ring[(HL.i-k+N*2)%N];if(!c)continue;const d=mk(c.width,c.height);d.getContext("2d").drawImage(c,0,0);fr.push(d)}
+   HL.best={score:p.score,label:p.label,fr}},1300)};
+ const L0=Lf;Lf=function(t,e,n){const r=L0.apply(this,arguments);try{if(x.mode==="play"&&t&&t.isPlayer&&typeof n==="string"){
+   if(/captured the flag/i.test(n))take(3,he()?"כבשת את הדגל!":"Flag capture!");else if(/scored/i.test(n))take(3,he()?"גול שלך!":"Your goal!");
+   else if(/eliminated/i.test(n)){const s=t.streak|0;take(s>=3?2.6:s===2?2:1,s>=3?(he()?"הדחה משולשת!":"Triple KO!"):s===2?(he()?"הדחה כפולה!":"Double KO!"):(he()?"הדחה!":"KO!"))}}}catch(er){HL.err=String(er)}return r};
+ const S0=rt;rt=function(...a){HL.best=null;HL.pend=null;HL.n=0;HL.i=0;hookPost();return S0.apply(this,a)};window.__start=rt;
+ const css=document.createElement("style");css.textContent=`
+ #rgHLb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin:0 0 8px;border-radius:14px;border:3px solid #1b1430;cursor:pointer;
+  background:linear-gradient(#ffe57a,#ffcb3a 48%,#f8a414 52%,#f08a00);color:#fff;font:400 18px/1 var(--fd,system-ui);-webkit-text-stroke:3.5px #1b1430;paint-order:stroke fill;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 3px 0 #1b1430;flex-shrink:0}
+ #rgHLb i{font-style:normal;-webkit-text-stroke:0;font-size:16px}
+ #rgHL{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(4,8,24,.82);padding:14px}
+ #rgHL.on{display:flex}
+ #rgHL .fr{position:relative;max-width:min(94vw,760px);max-height:86vh;border-radius:18px;overflow:hidden;border:3px solid #1b1430;box-shadow:0 0 0 3px #ffd15f,0 0 0 6px #1b1430,0 18px 44px rgba(0,0,0,.6);background:#000}
+ #rgHL canvas{display:block;width:min(94vw,760px);height:auto;max-height:86vh;object-fit:contain;image-rendering:auto}
+ #rgHL .cap{position:absolute;left:0;right:0;top:10px;text-align:center;font:400 30px/1 var(--fd,system-ui);color:#ffd84f;-webkit-text-stroke:5px #1b1430;paint-order:stroke fill;text-shadow:0 3px 0 #1b1430}
+ #rgHL .tag{position:absolute;left:10px;bottom:10px;padding:5px 9px;border-radius:9px;background:rgba(0,0,0,.55);color:#fff;font:900 12px/1 system-ui;letter-spacing:.6px}
+ #rgHL .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:10px;border:2px solid #1b1430;background:linear-gradient(#ff9a86,#e8343a);color:#fff;font:900 16px/1 system-ui;cursor:pointer;z-index:2}
+ #rgHL .bar{position:absolute;left:0;bottom:0;height:5px;background:#ffd15f;width:0}`;document.head.appendChild(css);
+ const ov=document.createElement("div");ov.id="rgHL";ov.className="notr";ov.innerHTML='<div class="fr"><canvas></canvas><div class="cap"></div><div class="tag"></div><i class="bar"></i><button class="x">✕</button></div>';document.body.appendChild(ov);
+ let tm=0;const stop=()=>{clearInterval(tm);tm=0;ov.classList.remove("on")};
+ const play=()=>{const b=HL.best;if(!b||!b.fr.length)return;const cv=ov.querySelector("canvas"),f0=b.fr[0];cv.width=f0.width*2;cv.height=f0.height*2;const g=cv.getContext("2d");g.imageSmoothingQuality="high";
+  ov.querySelector(".cap").textContent=b.label;ov.querySelector(".tag").textContent=he()?"הרגע הכי טוב שלך · הילוך איטי":"YOUR BEST MOMENT · SLOW-MO";const bar=ov.querySelector(".bar");
+  let k=0,sub=0;ov.classList.add("on");clearInterval(tm);
+  tm=setInterval(()=>{const a=b.fr[k],nx=b.fr[Math.min(b.fr.length-1,k+1)];g.globalAlpha=1;g.drawImage(a,0,0,cv.width,cv.height);g.globalAlpha=sub/3;g.drawImage(nx,0,0,cv.width,cv.height);g.globalAlpha=1;
+   bar.style.width=((k+sub/3)/(b.fr.length-1)*100)+"%";if(++sub>=3){sub=0;k++;if(k>=b.fr.length-1){k=0}}},1000/(FPS*3*.6))};
+ ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest(".x")){try{Nt()}catch{}stop()}});
+ const sync=()=>{const sh=H("#esheet"),end=H("#end");if(!sh||!end)return;let b=H("#rgHLb");const show=end.classList.contains("show")&&!!(HL.best&&HL.best.fr.length);
+  if(show&&!b){b=document.createElement("button");b.id="rgHLb";b.onclick=()=>{try{Nt();oe.ui()}catch{}play()};const r2=sh.querySelector(".row2");r2?r2.after(b):sh.prepend(b)}
+  if(b){b.style.display=show?"":"none";if(show)b.innerHTML=`<i>▶</i> ${he()?"צפה ברגע הכי טוב":"Watch your best moment"}`}if(!end.classList.contains("show")&&ov.classList.contains("on"))stop()};
+ const E0=Le;Le=function(t){E0(t);if(x.mode!=="play"||x.over){const k=(x.over?1:0)+":"+(HL.best?HL.best.fr.length:0)+":"+(H("#end")&&H("#end").classList.contains("show"));if(k!==HL.k){HL.k=k;sync()}}};window.__step=Le;
+ setInterval(()=>{try{sync()}catch{}},800);
+}}
