@@ -34,7 +34,7 @@ const rgReweight=(sk,head,neck)=>{const g=sk.geometry;if(!g||rgRW.has(g))return;
  SI.needsUpdate=SW.needsUpdate=!0;return n};
 
 /* Heroes look: rim light, livelier colour and a thin ink outline on the hero models (?nolook=1 turns it off) */
-RGP.look=RGP.on&&!/[?&]nolook=1/.test(location.search);
+RGP.look=RGP.on&&!/[?&]nolook=1/.test(location.search);RGP.ol=/[?&]outline=1/.test(location.search);
 const rgLookMat=m=>{if(!m||m.userData.rgLook)return;m.userData.rgLook=1;const ob=m.onBeforeCompile,ck=m.customProgramCacheKey;
  m.onBeforeCompile=function(sh,r){ob&&ob.call(this,sh,r);sh.fragmentShader=sh.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\n{float lu=dot(diffuseColor.rgb,vec3(.299,.587,.114));diffuseColor.rgb=max(mix(vec3(lu),diffuseColor.rgb,1.16),0.);}").replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\n{float rf=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);totalEmissiveRadiance+=(diffuseColor.rgb*.75+vec3(.25,.27,.3))*pow(rf,3.)*.5;}")};
  m.customProgramCacheKey=function(){return(ck?ck.call(this):"")+"rgLook1"};m.needsUpdate=!0};
@@ -44,7 +44,7 @@ const rgOutline=o=>{if(o.userData.rgOLd)return;o.userData.rgOLd=1;if(!o.parent)r
  const ol=new o.constructor(o.geometry,rgOLM);ol.name="rgOutline";ol.userData.rgOL=1;ol.castShadow=ol.receiveShadow=!1;ol.frustumCulled=o.frustumCulled;ol.bind(o.skeleton,o.bindMatrix);ol.position.copy(o.position);ol.quaternion.copy(o.quaternion);ol.scale.copy(o.scale);o.parent.add(ol);o.userData.rgOLm=ol};
 const rgLK=new WeakMap;
 const rgLook=root=>{if(!RGP.look)return;let L=rgLK.get(root);if(L===void 0){L=[];root.traverse(o=>{o.isSkinnedMesh&&!o.userData.rgOL&&o.skeleton&&o.skeleton.bones.some(b=>b.name==="mixamorigHips")&&L.push(o)});rgLK.set(root,L)}
- for(const o of L){const m=o.material;if(m&&!Array.isArray(m)&&!m.userData.rgLook)rgLookMat(m);rgOutline(o);const ol=o.userData.rgOLm;if(ol){ol.visible=o.visible;const om=ol.material;if(m&&m.transparent&&m.opacity<1){if(om===rgOLM){ol.material=rgOLM.clone();ol.material.onBeforeCompile=rgOLM.onBeforeCompile;ol.material.customProgramCacheKey=rgOLM.customProgramCacheKey}ol.material.transparent=!0;ol.material.opacity=m.opacity*m.opacity}else if(om!==rgOLM&&om.opacity!==1){om.opacity=1;om.transparent=!1}}}};
+ for(const o of L){const m=o.material;if(m&&!Array.isArray(m)&&!m.userData.rgLook)rgLookMat(m);RGP.ol&&rgOutline(o);const ol=o.userData.rgOLm;if(ol){ol.visible=o.visible;const om=ol.material;if(m&&m.transparent&&m.opacity<1){if(om===rgOLM){ol.material=rgOLM.clone();ol.material.onBeforeCompile=rgOLM.onBeforeCompile;ol.material.customProgramCacheKey=rgOLM.customProgramCacheKey}ol.material.transparent=!0;ol.material.opacity=m.opacity*m.opacity}else if(om!==rgOLM&&om.opacity!==1){om.opacity=1;om.transparent=!1}}}};
 
 const rgLV=new WeakMap;let rgT=null;
 const rgLevel0=h=>{if(!RGP.lvl||!h||!h.mixer)return;const root=h.mixer._root;if(!root||!root.isObject3D)return;let L=rgLV.get(root);
