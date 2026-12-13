@@ -1,0 +1,17 @@
+{
+  "name": "rumbleground-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Rumbleground iPhone app (Capacitor wrapper around the web game in ../public)",
+  "scripts": {
+    "www": "node copy-www.cjs",
+    "sync": "npm run www && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1"
+  }
+}

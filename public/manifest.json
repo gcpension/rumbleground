@@ -4,7 +4,7 @@
  "start_url": "./index.html?pwa=1",
  "scope": "./",
  "display": "fullscreen",
- "orientation": "portrait",
+ "orientation": "any",
  "background_color": "#0e1434",
  "theme_color": "#163a8f",
  "icons": [

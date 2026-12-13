@@ -1,0 +1,12 @@
+{
+  "appId": "com.gcpension.rumbleground",
+  "appName": "Rumbleground",
+  "webDir": "www",
+  "backgroundColor": "#0e1434",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#0e1434",
+    "allowsLinkPreview": false
+  }
+}
