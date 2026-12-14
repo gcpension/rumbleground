@@ -11,6 +11,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Free Hosting storage (delete old versions)
+        continue-on-error: true
+        run: |
+          T=$(gcloud auth print-access-token)
+          A=https://firebasehosting.googleapis.com/v1beta1
+          SITE=krav-hadgalim
+          KEEP=$(curl -s -H "Authorization: Bearer $T" "$A/sites/$SITE/channels?pageSize=100" | jq -r '.channels[]?.release.version.name // empty')
+          TOK=""; : > v.txt
+          while :; do
+            R=$(curl -s -H "Authorization: Bearer $T" "$A/sites/$SITE/versions?pageSize=100&pageToken=$TOK")
+            echo "$R" | jq -r '.versions[]? | select(.status!="DELETED") | .createTime+" "+.name' >> v.txt
+            TOK=$(echo "$R" | jq -r '.nextPageToken // empty'); [ -z "$TOK" ] && break
+          done
+          echo "versions: $(wc -l < v.txt)"
+          sort -r v.txt | awk '{print $2}' | tail -n +3 | while read V; do
+            echo "$KEEP" | grep -qx "$V" && continue
+            curl -s -o /dev/null -w "%{http_code} $V\n" -X DELETE -H "Authorization: Bearer $T" "$A/$V"
+          done
       - name: Live site (krav-hadgalim.web.app)
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
@@ -18,11 +40,3 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: fire-arena-5feed
           channelId: live
-      - name: Test channel (slice)
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: fire-arena-5feed
-          channelId: slice
-          expires: 30d
