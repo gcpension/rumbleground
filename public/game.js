@@ -7486,14 +7486,22 @@ const st=document.createElement("style");st.textContent=`
 .pfstat b{display:block;font-size:20px}
 .pfstat small{font-family:"Rubik",sans-serif;font-weight:700;font-size:10px;color:#9fb6ff;text-transform:uppercase}
 #prof{cursor:pointer}
-.wcard{position:relative;border-radius:16px!important;border:3px solid var(--rc,#8a96c0)!important;background:radial-gradient(90% 60% at 50% 30%,color-mix(in srgb,var(--rc,#8a96c0) 35%,#1a2466),#141c52 70%)!important;box-shadow:0 4px 0 #070b2a,0 0 14px color-mix(in srgb,var(--rc,#8a96c0) 45%,transparent)!important;overflow:hidden}
-.wcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%);background-size:260% 100%;animation:rgsh 4s infinite}
-.wcard.r0{--rc:#9aa8cc}.wcard.r1,.wcard.r3{--rc:#c77dff}.wcard.r2,.wcard.r4{--rc:#ffc23a}.wcard.r5{--rc:#ff4f7b}
-.wcard.r5{border-image:linear-gradient(135deg,#ff4f7b,#ffd23a,#5fe0ff,#c77dff) 1!important;border-radius:0!important}
-.wcard .wpic{border-radius:12px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rc) 70%,transparent),inset 0 0 22px color-mix(in srgb,var(--rc) 40%,transparent)}
-.wcard small{display:inline-block;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--rc) 25%,#0a0d28);letter-spacing:1px}
-.wcard b{font-size:16px!important}
-.wcard.on{box-shadow:0 0 0 3px #6fff8a,0 4px 0 #070b2a,0 0 24px rgba(110,255,140,.6)!important}
+.wcard.r0{--rc:#b9c6e8}.wcard.r1,.wcard.r3{--rc:#c77dff}.wcard.r2,.wcard.r4{--rc:#ffc23a}.wcard.r5{--rc:#ff4f7b}
+#shop #wshop .wcard{position:relative;overflow:hidden;transition:transform .12s;box-shadow:0 0 0 2px color-mix(in srgb,var(--rc) 60%,transparent),0 0 18px color-mix(in srgb,var(--rc) 45%,transparent),0 5px 0 #070b2a!important}
+#shop #wshop .wcard:active{transform:scale(.96)}
+#shop #wshop .wcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 48%,transparent 60%);background-size:260% 100%;animation:rgsh 4.2s infinite;z-index:3}
+#shop #wshop .wcard .wpic{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 50% 50%,color-mix(in srgb,var(--rc) 70%,transparent) 0%,color-mix(in srgb,var(--rc) 18%,#0b1040) 60%,#0b1040 100%)!important;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rc) 80%,transparent),inset 0 0 24px color-mix(in srgb,var(--rc) 45%,transparent)!important}
+#shop #wshop .wcard .wpic::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rc) 30%,transparent) 0 7deg,transparent 7deg 20deg);animation:rgspin 24s linear infinite;z-index:0}
+#shop #wshop .wcard .wpic .wic{position:relative;z-index:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55)) drop-shadow(0 0 10px color-mix(in srgb,var(--rc) 70%,transparent));animation:rgfl 3.2s ease-in-out infinite}
+@keyframes rgfl{50%{transform:translateY(-4px) rotate(-2deg)}}
+#shop #wshop .wcard small{display:inline-block;padding:2px 10px;border-radius:9px;background:color-mix(in srgb,var(--rc) 30%,#0a0d28);border:1.5px solid color-mix(in srgb,var(--rc) 80%,transparent);letter-spacing:1.2px;color:#fff!important;text-shadow:0 1px 0 #000}
+#shop #wshop .wcard b{font-size:16px!important;text-shadow:0 2px 0 #0a0d28}
+#shop #wshop .wcard span{color:#e8eeff}
+#shop #wshop .wcard span em{display:inline-block;margin-top:3px;padding:2px 6px;border-radius:7px;background:rgba(0,0,0,.3);font-style:normal}
+#shop #wshop .wcard.r5{animation:rgmy 3s linear infinite}
+@keyframes rgmy{0%{box-shadow:0 0 0 3px #ff4f7b,0 0 22px #ff4f7b,0 5px 0 #070b2a}33%{box-shadow:0 0 0 3px #ffd23a,0 0 22px #ffd23a,0 5px 0 #070b2a}66%{box-shadow:0 0 0 3px #5fe0ff,0 0 22px #5fe0ff,0 5px 0 #070b2a}100%{box-shadow:0 0 0 3px #ff4f7b,0 0 22px #ff4f7b,0 5px 0 #070b2a}}
+#shop #wshop .wcard.on{box-shadow:0 0 0 3px #6fff8a,0 0 24px rgba(110,255,140,.7),0 5px 0 #070b2a!important;animation:none}
+.rgov,#rgPf{background:linear-gradient(180deg,rgba(20,26,74,.86),rgba(10,13,40,.94)),url(assets/bg_hall.jpg?v=1) center/cover!important}
 `;document.head.appendChild(st);
 const ov=document.createElement("div");ov.className="rgov";ov.id="rgGal";ov.innerHTML='<div class="rgtop"><h2>Heroes</h2><button class="rgx">✕</button></div><div class="rgscroll"></div>';document.body.appendChild(ov);
 const pf=document.createElement("div");pf.className="rgov";pf.id="rgPf";pf.innerHTML='<div class="rgtop"><h2>Profile</h2><button class="rgx">✕</button></div><div class="rgscroll"></div>';document.body.appendChild(pf);
