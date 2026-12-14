@@ -7592,7 +7592,7 @@ function rgHomeBuild(T,P,opt){opt=opt||{};const G=new T.Group();G.name="rgHome";
  put("pcastle_blue",12,-90,19,.2,6.4);put("ptower_blue",-1,-84,12,0,6.4);put("ptower_red",25,-84,11,0,6.4);for(let i=0;i<9;i++){const a=-2.6+i*.4;put("prock",12+Math.cos(a)*24,-88-Math.sin(a)*14,4+rnd()*3,rnd()*6,-.5)}
  put("pchurch",-26,-60,13,.6);put("pwindmill",-18,-30,11,.9);put("phome_red",-12,-20,5.2,.5);put("phome_blue",-24,-22,5.6,.9);put("phome_red",22,-24,5,-.6);
  put("pbridge",-14,-34,2.2,.3);put("pwell",7.5,-9,3,-.4);put("pbarrel",-5.2,-3.6,1.3,.3);put("pcrates",5.8,-3.2,1.5,-.5);put("pbarrel",-6.3,-2.4,1.0,1);
- for(const [x,z,h,r] of [[-9,-7,6.5,0],[10,-14,7,1],[-15,-11,8,2],[16,-8,6,3],[-30,-36,10,4],[32,-40,11,5],[-6,-30,7,1],[20,-56,9,2],[-36,-14,9,3],[34,-14,9,4]])put("ptree",x,z,h,r);
+ for(const [x,z,h,r] of [[-9,-7,6.5,0],[10,-14,7,1],[-15,-11,8,2],[16,-8,6,3],[-30,-36,10,4],[32,-40,11,5],[-36,-14,9,3]])put("ptree",x,z,h,r);
  for(const [x,z,h,r] of [[-14,-46,2.4,0],[22,-62,2.8,1],[-3,-58,2,2],[30,-50,2.2,3]])put("prock",x,z,h,r);
  /* dirt path to the lake */
  const pathT=cv(128,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,"rgba(170,140,95,0)");gr.addColorStop(.2,"rgba(170,140,95,.95)");gr.addColorStop(.8,"rgba(160,130,88,.95)");gr.addColorStop(1,"rgba(170,140,95,0)");g.fillStyle=gr;g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(${110+rnd()*60},${90+rnd()*40},${60+rnd()*30},.6)`;g.fillRect(20+rnd()*88,rnd()*h,2+rnd()*3,2+rnd()*3)}});
@@ -7624,7 +7624,7 @@ const HL=7;let HG=null,Hon=!1,Hsv=null,Ht=0,Hfail=0;
 const HT={Group:Je,Mesh:le,Plane:jt,Cyl:dt,Sphere:mn,Circle:Os,Basic:at,Lambert:ir,Shader:Qt,Points:xl,PointsMat:gl,Dir:Fc,Hemi:Ou,Color:Be.constructor,Tex:Za,BufGeo:zt,Attr:Mt,Box3:ka,Back:1,Double:2,Add:2,Rep:1e3,srgb:un};
 const PN=["pcastle_blue","ptower_blue","ptower_red","pchurch","pwindmill","phome_red","phome_blue","pbridge","pwell","pbarrel","pcrates","ptree","prock"];
 {const mb=window.__menuBg;mb&&Object.defineProperty(mb,"ok",{get:()=>!HG&&!!mb._ok,set(v){mb._ok=v},configurable:!0})}
-const Hbuild=()=>{if(HG||Hfail>2)return;if(!PN.every(n=>Cn[n]&&Cn[n].scene))return;try{HG=rgHomeBuild(HT,n=>Cn[n]&&Cn[n].scene?Cn[n].scene.clone(!0):null);HG.traverse(o=>{o.layers.set(HL);o.isMesh&&(o.castShadow=!1,o.receiveShadow=!1,o.frustumCulled=o.frustumCulled)});HG.visible=!1;Ie.add(HG)}catch(e){Hfail++;HG=null;console.warn("home3d",e)}};
+const Hbuild=()=>{if(HG||Hfail>2)return;if(!PN.every(n=>Cn[n]&&Cn[n].scene))return;try{HG=rgHomeBuild(HT,n=>Cn[n]&&Cn[n].scene?Cn[n].scene.clone(!0):null);HG.traverse(o=>{o.layers.set(HL);o.isMesh&&(o.castShadow=!1,o.receiveShadow=!1,o.frustumCulled=o.frustumCulled)});HG.visible=!1;Ie.add(HG);try{const W=window.__R;if(W&&W.compileAsync){HG.visible=!0;const m=ut.layers.mask;ut.layers.set(HL);W.compileAsync(Ie,ut).catch(()=>{}).finally(()=>{});ut.layers.mask=m;HG.visible=!1}}catch(e){}}catch(e){Hfail++;HG=null;console.warn("home3d",e)}};
 const Hoff=()=>{if(!Hon)return;Hon=!1;HG&&(HG.visible=!1);if(Hsv){ut.layers.mask=Hsv.mask;Ie.background=Hsv.bg;Ie.fog=Hsv.fog;ut.far=Hsv.far;ut.updateProjectionMatrix()}};
 {const H0=Le;Le=function(t){H0.apply(this,arguments);try{const m=document.getElementById("menu");const home=x.mode==="menu"&&!x.podium&&m&&m.classList.contains("show")&&m.dataset.page==="home";
  if(!home){Hoff();return}Hbuild();if(!HG)return;
@@ -7698,3 +7698,16 @@ try{const L0=Le;Le=function(t){L0.apply(this,arguments);try{if(x.mode!=="menu")r
  if(!d||!d.ready){m.visible=!1;h._wait=1;return}
  if(h._lastM!==m){h._lastM=m;m.traverse(o=>o.layers.enable(7));if(h._wait){h._wait=0;m.visible=!0;h._pop={t:0,s:m.scale.clone()};try{Ma(fe.set(h.g.position.x,1.4,h.g.position.z),16766282,18,1,1,.7);hr(fe.set(h.g.position.x,1.2,h.g.position.z),16772744,14,6,.8,.3)}catch(e){}}}
  const p=h._pop;if(p){p.t+=t;const k=Math.min(1,p.t/.45),e=k<1?1+Math.sin(k*Math.PI)*.12-(1-k)*(1-k)*.55:1;m.scale.copy(p.s).multiplyScalar(e);if(k>=1){m.scale.copy(p.s);h._pop=null}}}catch(e){}};window.__step=Le}catch(e){}
+
+/* smooth25: don't draw the 3D scene when an opaque menu page covers it; compositor-only shine animations; decode card art early */
+try{let skip=!1;const R=window.__R;if(R&&R.render){const oR=R.render;R.render=function(){if(skip)return;return oR.apply(this,arguments)}}
+ const L0=Le;Le=function(t){try{let s=!1;if(x.mode==="menu"&&!x.podium){const hp=document.querySelector("#rg5 .pn.home");if(hp&&document.getElementById("rg5")){const r=hp.getBoundingClientRect();s=!(r.right>4&&r.left<innerWidth-4)}if(!s){const g=document.getElementById("rgPf"),q=document.getElementById("rgGal");s=!!(g&&g.classList.contains("show")||q&&q.classList.contains("show"))}}skip=s;window.__rgSkip3D=s}catch(e){skip=!1}return L0.apply(this,arguments)};window.__step=Le;
+ const st=document.createElement("style");st.textContent=`.rgcard .shine{mix-blend-mode:normal!important;animation:none!important;background:none!important;overflow:hidden}
+.rgcard .shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.32),transparent);transform:translateX(0);animation:rgsh3 3.6s ease-in-out infinite;will-change:transform}
+@keyframes rgsh3{0%{transform:translateX(0)}55%,100%{transform:translateX(420%)}}
+#shop #wshop .wcard::after{animation:none!important;background:none!important}
+#rg5 .trk{will-change:transform}#rg5 .pn{contain:layout style paint}#rgHB{contain:content}.rgov{contain:layout style paint}
+#rgDet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(5,8,28,.78)!important}
+.rgcard img{will-change:auto}`;document.head.appendChild(st);
+ setTimeout(()=>{for(const t of tt){const i=new Image();i.src="assets/cards/"+t.id+".webp?v=1";i.decode&&i.decode().catch(()=>{})}},1500);
+}catch(e){console.warn("smooth25",e)}
