@@ -7401,3 +7401,129 @@ const SKN=["","POWER HIT","SPECIAL+","ULTIMATE+"],SKL=[0,2,5,9];
 const oRt=rt;rt=function(){let r=oRt.apply(this,arguments);try{let k=skT(),s=+(localStorage.getItem("rg_sk")||0);setTimeout(()=>{try{let p=x.player;if(!p)return;if(k>s){localStorage.setItem("rg_sk",k);Kt("NEW ATTACK UNLOCKED!","#ffe27a",k===1?(SK1[p.hero.id]||"POWER HIT")+" — every 3rd hit":SKN[k]+" — Level "+SKL[k])}else if(k<3){Kt("LEVEL "+SKL[k+1],"#9ff4ff","unlocks "+SKN[k+1])}}catch(e){}},3200)}catch(e){}return r};
 window.__rt&&(window.__rt=rt);window.__start&&(window.__start=rt);window.__skills=skT;
 }catch(e){console.warn("skill20",e)}}
+
+/* ui21: hero gallery (big cards + detail), profile collection, weapon card frames (?oldui=1 off) */
+if(!/[?&]oldui=1/.test(location.search)){try{
+const HC={knight:["#ffd84f","#2b4fb8","#0f1c55"],rogue:["#7dffcf","#1f8a6a","#0b3a35"],barbarian:["#ff8a4a","#8a3a1c","#3a160c"],mage:["#ff9b3d","#6a2aa8","#2a0f4a"],assassin:["#d59bff","#5a2a9a","#1e0d3a"],sniper:["#9fe8ff","#2a5a78","#0c1f30"],bomber:["#ffb347","#9a4a12","#3a1a08"],chain:["#ff6a5a","#7a2020","#2c0a0a"]};
+const ART=id=>"assets/cards/"+id+".webp?v=1";
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
+const st=document.createElement("style");st.textContent=`
+.rgov{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;background:radial-gradient(120% 80% at 50% 0%,#2a3a8a 0%,#141a4a 55%,#0a0d28 100%);font-family:"Lilita One",var(--fd,sans-serif);color:#fff;overflow:hidden}
+.rgov.show{display:flex}
+.rgov .rgtop{width:100%;max-width:760px;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;box-sizing:border-box}
+.rgov .rgtop h2{margin:0;flex:1;font-size:26px;letter-spacing:.5px;text-shadow:0 3px 0 #0a0d28,0 0 12px rgba(120,160,255,.5)}
+.rgov .rgx{width:44px;height:44px;border-radius:12px;border:3px solid #3a0a0a;background:linear-gradient(180deg,#ff6a5a,#d0262a);color:#fff;font:inherit;font-size:22px;box-shadow:0 3px 0 #5a0c0c,inset 0 2px 0 rgba(255,255,255,.35)}
+.rgov .rgscroll{flex:1;width:100%;max-width:760px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 12px calc(env(safe-area-inset-bottom) + 24px);box-sizing:border-box}
+.rggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px 10px}
+.rgcard{position:relative;border:0;padding:0;background:none;font:inherit;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.rgcard:active{transform:scale(.95)}
+.rgcard .fr{position:relative;aspect-ratio:3/4;border-radius:14px;padding:4px;background:linear-gradient(160deg,#ffe27a,#d9921a 45%,#ffe9a0 60%,#b86a0a);box-shadow:0 4px 0 #3a2200,0 6px 14px rgba(0,0,0,.45)}
+.rgcard .in{position:relative;width:100%;height:100%;border-radius:10px;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,var(--c1) 0%,var(--c2) 55%,var(--c3) 100%)}
+.rgcard .in::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 40%,rgba(255,255,255,.07) 0 8deg,transparent 8deg 20deg)}
+.rgcard img{position:absolute;left:-4%;bottom:0;width:108%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.rgcard .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);background-size:250% 100%;animation:rgsh 3.6s infinite;mix-blend-mode:overlay}
+@keyframes rgsh{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.rgcard .lv{position:absolute;left:4px;right:4px;bottom:4px;padding:3px 0 2px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,rgba(60,20,110,.0),rgba(60,20,110,.95) 40%);text-align:center;font-size:15px;color:#f3d6ff;text-shadow:0 2px 0 #1a0630}
+.rgcard .bd{position:absolute;top:-6px;left:-6px;width:30px;height:30px;border-radius:50% 50% 50% 8px;background:linear-gradient(180deg,#e06bff,#8a1ec2);border:2px solid #2a0640;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 0 #2a0640}
+.rgcard .nm{display:block;margin-top:7px;font-size:15px;text-shadow:0 2px 0 #0a0d28;text-align:center}
+.rgcard .bar{position:relative;height:16px;margin:5px 2px 0;border-radius:8px;background:#0b1040;border:2px solid #05081f;overflow:hidden}
+.rgcard .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#5fd2ff,#1e7ed8)}
+.rgcard .bar b{position:relative;display:block;text-align:center;font-size:11px;line-height:13px;font-weight:400}
+.rgcard.on .fr{background:linear-gradient(160deg,#9ff,#2ad 45%,#dff 60%,#18a);box-shadow:0 0 0 3px #7fe9ff,0 4px 0 #063a4a,0 0 22px rgba(120,230,255,.7)}
+.rgcard.lock .in{filter:grayscale(1) brightness(.45)}
+.rgcard.lock .fr{background:linear-gradient(160deg,#9aa3b8,#545c70 50%,#8a92a8)}
+.rgcard .lk{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;text-shadow:0 2px 6px #000}
+.rgcard .lk small{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:11px;color:#ffe27a}
+.rgsec{margin:14px 2px 8px;font-size:18px;color:#ffe27a;text-shadow:0 2px 0 #0a0d28;display:flex;justify-content:space-between}
+#rgDet{position:fixed;inset:0;z-index:62;display:none;align-items:center;justify-content:center;background:rgba(5,8,28,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font-family:"Lilita One",var(--fd,sans-serif);color:#fff}
+#rgDet.show{display:flex}
+#rgDet .bx{position:relative;width:min(94vw,430px);max-height:92vh;display:flex;flex-direction:column;border-radius:20px;border:3px solid #0a1240;background:linear-gradient(180deg,#2d58c8,#1a2f86 40%,#152462);box-shadow:0 8px 0 #070b2a,0 20px 40px rgba(0,0,0,.6);overflow:hidden;animation:rgpop .22s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rgpop{from{transform:scale(.8);opacity:0}}
+#rgDet .hero{position:relative;height:min(46vh,330px);background:radial-gradient(70% 70% at 50% 55%,var(--c1) 0%,var(--c2) 45%,transparent 75%),linear-gradient(180deg,#1a3a8a,#1a2f86)}
+#rgDet .hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 55%,rgba(255,255,255,.09) 0 6deg,transparent 6deg 18deg);animation:rgspin 40s linear infinite}
+@keyframes rgspin{to{transform:rotate(360deg)}}
+#rgDet .hero img{position:absolute;left:50%;bottom:-4px;height:104%;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.55));animation:rgbob 3s ease-in-out infinite}
+@keyframes rgbob{50%{transform:translateX(-50%) translateY(-6px)}}
+#rgDet .ttl{position:absolute;right:12px;top:12px;text-align:right}
+#rgDet .ttl b{display:block;font-size:30px;line-height:1;text-shadow:0 3px 0 #0a0d28}
+#rgDet .ttl small{display:block;margin-top:4px;font-size:14px;color:#ffe27a;text-shadow:0 2px 0 #0a0d28}
+#rgDet .mini{position:absolute;left:10px;top:10px;width:64px;height:84px;border-radius:10px;border:3px solid #ffd84f;background-size:cover;background-position:center 20%;box-shadow:0 0 14px rgba(255,216,79,.6)}
+#rgDet .mini i{position:absolute;top:-10px;left:-10px;width:28px;height:28px;border-radius:50% 50% 50% 8px;background:linear-gradient(180deg,#e06bff,#8a1ec2);border:2px solid #2a0640;display:grid;place-items:center;font-style:normal;font-size:15px}
+#rgDet .xb{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:10px;border:3px solid #3a0a0a;background:linear-gradient(180deg,#ff6a5a,#d0262a);color:#fff;font:inherit;font-size:20px;box-shadow:0 3px 0 #5a0c0c}
+#rgDet .body{overflow-y:auto;padding:12px 14px 6px;font-family:"Rubik",sans-serif;font-weight:600}
+#rgDet .ds{font-size:13px;line-height:1.35;color:#dbe6ff;margin:0 0 10px}
+#rgDet .ds b{color:#fff}
+#rgDet .sts{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-bottom:10px}
+#rgDet .sts div{font-size:11px;text-transform:uppercase;color:#9fb6ff;letter-spacing:.5px}
+#rgDet .sts p{margin:3px 0 0;height:9px;border-radius:5px;background:#0b1040;overflow:hidden}
+#rgDet .sts p i{display:block;height:100%;border-radius:5px}
+#rgDet .ab{display:flex;gap:10px;align-items:center;padding:8px;margin-bottom:7px;border-radius:12px;background:rgba(5,10,40,.45);border:2px solid rgba(255,255,255,.08)}
+#rgDet .ab .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid #05081f;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+#rgDet .ab .ic svg{width:22px;height:22px}
+#rgDet .ab span{display:flex;flex-direction:column;font-size:12px;color:#c9d6ff;line-height:1.25}
+#rgDet .ab span b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:15px;color:#fff}
+#rgDet .ab span small{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#ffe27a}
+#rgDet .ab.lk{opacity:.55}
+#rgDet .row{display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom) + 12px)}
+#rgDet .row button{flex:1;height:48px;border-radius:12px;font-family:"Lilita One",sans-serif;font-size:18px;color:#fff;border:3px solid #0a1240;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#rgDet .b1{background:linear-gradient(180deg,#ffcf3a,#f08a0c);box-shadow:0 4px 0 #6a3a00,inset 0 2px 0 rgba(255,255,255,.4)}
+#rgDet .b2{background:linear-gradient(180deg,#5fa8ff,#2a62d8);box-shadow:0 4px 0 #0c2a6a,inset 0 2px 0 rgba(255,255,255,.35)}
+#rgDet .b1:disabled{filter:grayscale(1) brightness(.75)}
+#rgDet .wp{display:flex;gap:10px;align-items:center;padding:8px;margin:4px 0 8px;border-radius:12px;background:linear-gradient(180deg,#3a2a62,#271b45);border:2px solid #120b24}
+#rgDet .wp .wic{width:44px;height:44px}
+#rgDet .wp span{flex:1;display:flex;flex-direction:column;font-size:12px}
+#rgDet .wp span b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:16px}
+#rgDet .wp em{font-style:normal;color:#ffd23a;font-family:"Lilita One",sans-serif}
+.pfhead{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:linear-gradient(180deg,#3360d8,#1f3a9a);border:3px solid #0a1240;box-shadow:0 5px 0 #070b2a}
+.pfhead .av{width:76px;height:76px;flex:none;border-radius:16px;border:3px solid #ffd36b;background-size:cover;background-position:center 18%;box-shadow:0 0 0 2px #3a2200}
+.pfhead .nm{font-size:26px;line-height:1;text-shadow:0 3px 0 #0a0d28}
+.pfhead .tt{font-size:14px;color:#ffe27a;margin:3px 0 7px}
+.pfxp{position:relative;height:20px;border-radius:10px;background:#0b1040;border:2px solid #05081f;overflow:hidden}
+.pfxp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#ffe27a,#f0a010)}
+.pfxp b{position:relative;display:block;text-align:center;font-size:12px;line-height:17px;font-weight:400;text-shadow:0 1px 0 #3a2200}
+.pfstat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.pfstat div{padding:8px 4px;border-radius:12px;background:rgba(5,10,40,.5);border:2px solid rgba(255,255,255,.08);text-align:center}
+.pfstat b{display:block;font-size:20px}
+.pfstat small{font-family:"Rubik",sans-serif;font-weight:700;font-size:10px;color:#9fb6ff;text-transform:uppercase}
+#prof{cursor:pointer}
+.wcard{position:relative;border-radius:16px!important;border:3px solid var(--rc,#8a96c0)!important;background:radial-gradient(90% 60% at 50% 30%,color-mix(in srgb,var(--rc,#8a96c0) 35%,#1a2466),#141c52 70%)!important;box-shadow:0 4px 0 #070b2a,0 0 14px color-mix(in srgb,var(--rc,#8a96c0) 45%,transparent)!important;overflow:hidden}
+.wcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%);background-size:260% 100%;animation:rgsh 4s infinite}
+.wcard.r0{--rc:#9aa8cc}.wcard.r1,.wcard.r3{--rc:#c77dff}.wcard.r2,.wcard.r4{--rc:#ffc23a}.wcard.r5{--rc:#ff4f7b}
+.wcard.r5{border-image:linear-gradient(135deg,#ff4f7b,#ffd23a,#5fe0ff,#c77dff) 1!important;border-radius:0!important}
+.wcard .wpic{border-radius:12px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rc) 70%,transparent),inset 0 0 22px color-mix(in srgb,var(--rc) 40%,transparent)}
+.wcard small{display:inline-block;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--rc) 25%,#0a0d28);letter-spacing:1px}
+.wcard b{font-size:16px!important}
+.wcard.on{box-shadow:0 0 0 3px #6fff8a,0 4px 0 #070b2a,0 0 24px rgba(110,255,140,.6)!important}
+`;document.head.appendChild(st);
+const ov=document.createElement("div");ov.className="rgov";ov.id="rgGal";ov.innerHTML='<div class="rgtop"><h2>Heroes</h2><button class="rgx">✕</button></div><div class="rgscroll"></div>';document.body.appendChild(ov);
+const pf=document.createElement("div");pf.className="rgov";pf.id="rgPf";pf.innerHTML='<div class="rgtop"><h2>Profile</h2><button class="rgx">✕</button></div><div class="rgscroll"></div>';document.body.appendChild(pf);
+const dt=document.createElement("div");dt.id="rgDet";document.body.appendChild(dt);
+const card=(t,i,on)=>{const id=t.id,c=HC[id]||HC.knight,own=ch(i),m=ql(id),r=lm(id),need=hP(id);return`<button class="rgcard${own?"":" lock"}${on?" on":""}" data-i="${i}" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]}"><div class="fr"><div class="in"><img src="${ART(id)}" alt="" loading="lazy"><div class="shine"></div>${own?"":`<div class="lk">\u{1F512}<small>${need?need+" rating":"Box"}</small></div>`}</div>${own?`<div class="lv">Level ${m.l}</div>`:""}</div>${own?`<div class="bd">${m.l}</div>`:""}<span class="nm">${esc(t.name)}</span>${own?`<div class="bar"><i style="width:${m.l>=u1?100:Math.round(m.cur/m.need*100)}%"></i><b>${m.l>=u1?"MAX":m.cur+"/"+m.need}</b></div>`:""}</button>`};
+const gal=()=>{const own=tt.filter((t,i)=>ch(i)).length;ov.querySelector(".rgscroll").innerHTML=`<div class="rgsec"><span>Collection</span><span>${own}/${tt.length}</span></div><div class="rggrid">${tt.map((t,i)=>card(t,i,i===x.hero)).join("")}</div>`};
+const SV={a:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4 20 3.5 19.5 9 9 19.5l-2 .5-.5 2-2-2 2-.5.5-2L14.5 4Z"/><path d="m5 13 6 6"/></svg>',s:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>',u:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4 4 5-8 5 8 4-4-2 11H5L3 8Z"/><path d="M5 19h14"/></svg>',p:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>'};
+const PW={knight:"Every 3rd hit: lightning jumps between up to 3 enemies",assassin:"Every 3rd hit: blink behind the enemy and stab",chain:"Every 3rd hit: yank the enemy to you",rogue:"Every 3rd shot: two extra frost bolts",sniper:"Every 3rd shot: a twin volley",barbarian:"Every 3rd throw: two extra axes",mage:"Every 3rd cast: a nova of fire around you",bomber:"Every 3rd throw: three cluster blasts"};
+const det=i=>{const t=tt[i],id=t.id,c=HC[id]||HC.knight,e=e4[id]||["","","",""],own=ch(i),m=ql(id),tier=window.__skills?window.__skills():0,w=$l(id),wi=kf(id),L=Lo[wi];const bars=[["Health",t.stats[0],"#ff5a6a"],["Damage",t.stats[1],"#ffb23a"],["Range",t.stats[2],"#4fc3ff"],["Speed",xe((t.speed-5.6)/2.6,.12,1),"#6fff8a"]];
+ const ab=(ic,col,k,n,d,lk)=>`<div class="ab${lk?" lk":""}"><div class="ic" style="background:${col}">${ic}</div><span><small>${k}</small><b>${esc(n)}</b>${esc(d)}</span></div>`;
+ dt.innerHTML=`<div class="bx"><div class="hero" style="--c1:${c[0]};--c2:${c[1]}"><img src="${ART(id)}" alt=""><div class="mini" style="background-image:url(assets/pt_${id}.jpg)">${own?`<i>${m.l}</i>`:""}</div><div class="ttl"><b>${esc(t.name)}</b><small>${esc(t.role)}</small></div><button class="xb">✕</button></div>
+ <div class="body"><p class="ds">${t.desc||""}</p><div class="sts">${bars.map(b=>`<div>${b[0]}<p><i style="width:${Math.round(b[1]*100)}%;background:${b[2]}"></i></p></div>`).join("")}</div>
+ ${ab(SV.a,"linear-gradient(180deg,#ffb23a,#d06a0a)","Attack",e[0],e[1])}${ab(SV.s,"linear-gradient(180deg,#5fa8ff,#2a62d8)","Special \xB7 "+(t.spName||""),t.spName||"",e[2])}${ab(SV.u,"linear-gradient(180deg,#e06bff,#8a1ec2)","Ultimate",t.ultName||"",e[3])}${ab(SV.p,"linear-gradient(180deg,#ffe27a,#f0a010)",tier>=1?"Power hit \xB7 unlocked":"Power hit \xB7 player level 2",(window.__skills?"":"")+"Power Hit",PW[id]||"",tier<1)}
+ ${own?`<div class="wp">${hh(id,wi)}<span><small style="color:${L[1]}">${L[0]}</small><b>${esc(w.w[wi][0])}</b></span><em data-a="w">Change ›</em></div>`:""}</div>
+ <div class="row">${own?`<button class="b2" data-a="tal">Talents</button><button class="b1" data-a="use">${i===x.hero?"In use":"Use"}</button>`:`<button class="b1" disabled>\u{1F512} ${hP(id)?hP(id)+" rating":"Open boxes"}</button>`}</div></div>`;
+ dt.dataset.i=i;dt.classList.add("show")};
+let galOn=!1;const showGal=()=>{gal();ov.classList.add("show");galOn=!0};const hideGal=()=>{ov.classList.remove("show");galOn=!1};
+ov.querySelector(".rgx").onclick=()=>{Nt();oe.ui();hideGal();$n(x.pgBack||"home")};
+ov.addEventListener("click",ev=>{const b=ev.target.closest(".rgcard");if(!b)return;Nt();oe.ui();det(+b.dataset.i)});
+pf.querySelector(".rgx").onclick=()=>{Nt();oe.ui();pf.classList.remove("show")};
+pf.addEventListener("click",ev=>{const b=ev.target.closest(".rgcard");if(!b)return;Nt();oe.ui();det(+b.dataset.i)});
+dt.addEventListener("click",ev=>{const i=+dt.dataset.i;if(ev.target===dt||ev.target.closest(".xb")){dt.classList.remove("show");return}const a=ev.target.closest("[data-a]");if(!a)return;const k=a.dataset.a;Nt();oe.ui();
+ if(k==="use"){Wl(i);dt.classList.remove("show");galOn&&gal();pf.classList.contains("show")&&prof()}
+ else if(k==="tal"){Wl(i);dt.classList.remove("show");pf.classList.remove("show");hideGal();x.page!=="heroes"&&$n("heroes");setTimeout(()=>{hideGal();const b=H("#talB");b&&b.click()},80)}
+ else if(k==="w"){ws=tt[i].id;Eo="w";Sf();H("#shop").classList.add("show");dt.classList.remove("show")}});
+const prof=()=>{const n=l1(lf.xp),own=tt.filter((t,i)=>ch(i)).length,tot=tt.reduce((s,t,i)=>s+(ch(i)?ql(t.id).l:0),0);const nm=(H("#pname")||{}).textContent||"Player";
+ pf.querySelector(".rgscroll").innerHTML=`<div class="pfhead"><div class="av" style="background-image:url(assets/pt_${tt[x.hero].id}.jpg)"></div><div style="flex:1;min-width:0"><div class="nm">${esc(nm)}</div><div class="tt">Level ${n.l} \xB7 ${JC(n.l)}</div><div class="pfxp"><i style="width:${Math.round(n.cur/n.need*100)}%"></i><b>${n.cur}/${n.need} XP</b></div></div></div>
+ <div class="pfstat"><div><b>${jd.w}</b><small>Wins</small></div><div><b>${jd.l}</b><small>Losses</small></div><div><b>${sx()}</b><small>Rating</small></div><div><b>${Wt}</b><small>Coins</small></div></div>
+ <div class="rgsec"><span>My Heroes</span><span>${own}/${tt.length} \xB7 ${tot} levels</span></div><div class="rggrid">${tt.map((t,i)=>card(t,i,i===x.hero)).join("")}</div>`;pf.classList.add("show")};
+{const p=H("#prof");p&&p.addEventListener("click",ev=>{ev.stopPropagation();Nt();oe.ui();prof()})}
+{const o$n=$n;$n=function(t){const r=o$n.apply(this,arguments);try{t==="heroes"&&!window.__noGal?showGal():galOn&&hideGal()}catch(e){}return r}}
+window.__rgUI={gal:showGal,prof,det};
+}catch(e){console.warn("ui21",e)}}
