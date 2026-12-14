@@ -7340,6 +7340,6 @@ if(pt&&!/[?&](full|post)=1/.test(location.search)){try{
  Se.noPost=!0;Se.post=!1;let fr=0;
  const oLe=Le;Le=function(d){oLe(d);if(Se.post)Se.post=!1;
   try{for(const M of x.chars)if(M.u&&M.u.uRim&&M._rdR&&!M._mobR){M._mobR=1;M.u.uRim.value.multiplyScalar(.4);M.rim0&&M.rim0!==M.u.uRim.value&&M.rim0.multiplyScalar(.4)}}catch(_){}
-  try{if(On&&On.shadow){On.shadow.autoUpdate=!1;if((fr++&1)===0)On.shadow.needsUpdate=!0}}catch(_){}};
+};
  window.__step=Le;
 }catch(e){console.warn("mob18",e)}}}
