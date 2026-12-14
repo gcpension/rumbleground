@@ -53,8 +53,8 @@ const rgAlt=(()=>{try{const m=/[?&]new=([a-z,]+)/.exec(location.search);return m
 const RG_NEWV="4";
 const rgOldHeroes=/[?&]oldheroes=1/.test(location.search);
 const rgAltHas=id=>!rgOldHeroes&&/^(assassin|barbarian|bomber|chain|knight|mage|rogue|sniper)$/.test(id);
-const rgNewMap=/[?&]newmap=1/.test(location.search),rgMapSet=new Set(["pbarrel","pbridge","pcastle_blue","pcastle_red","pchurch","pcrates","pgate","phome_blue","phome_red","prock","ptower_blue","ptower_red","ptree","pwall","pwell","pwindmill"]);
-const rgAltM=c=>rgAltHas(String(c).slice(1))||rgNewMap&&rgMapSet.has(c)?c+"2":c,rgAltX=u=>rgAltHas(u)?u+"2":u;
+const rgNewAtk=/[?&]newatk=1/.test(location.search),rgNewMap=/[?&]newmap=1/.test(location.search),rgMapSet=new Set(["pbarrel","pbridge","pcastle_blue","pcastle_red","pchurch","pcrates","pgate","phome_blue","phome_red","prock","ptower_blue","ptower_red","ptree","pwall","pwell","pwindmill"]);
+const rgAltM=c=>rgAltHas(String(c).slice(1))||rgNewMap&&rgMapSet.has(c)?c+"2":c,rgAltX=u=>rgAltHas(u)?u+(rgNewAtk?"3":"2"):u;
 
 const rgLV=new WeakMap;let rgT=null;
 const rgLevel0=h=>{if(!RGP.lvl||!h||!h.mixer)return;const root=h.mixer._root;if(!root||!root.isObject3D)return;let L=rgLV.get(root);
