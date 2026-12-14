@@ -7175,7 +7175,26 @@ html.sb2.sb2 .seg.artseg button{background:linear-gradient(0deg,rgba(10,14,50,.8
 html.sb2.sb2 .seg.artseg button.on{background:linear-gradient(0deg,rgba(10,14,50,.7) 0%,rgba(10,14,50,0) 60%),var(--art) center/cover no-repeat!important;box-shadow:0 4px 0 #0b1240!important;-webkit-text-stroke:0!important}
 .hb#hbFr,html.sb2.sb2 #hbFr{background:radial-gradient(circle at 42% 30%,#8fe0ff,#2a86ec 66%,#123f8a)!important}
 html.rgLS #hmL{overflow:visible!important}
-html.rgLS #hbFr{position:absolute!important;left:72px;top:0;margin:0!important}`;document.head.appendChild(st);
+html.rgLS #hbFr{position:absolute!important;left:72px;top:0;margin:0!important}
+#rgDet .bx{background:linear-gradient(180deg,#fff8e6,#f6e6c0 55%,#eed7a4)!important;border:3px solid #8a5a1e!important;box-shadow:0 0 0 3px #f3cf73,0 0 0 6px #8a5a1e,0 18px 40px rgba(0,0,0,.5)!important;color:#4a2c12}
+#rgDet .hero{background:radial-gradient(60% 65% at 50% 58%,var(--c1) 0%,color-mix(in srgb,var(--c1) 45%,#fff3d0) 40%,transparent 72%),linear-gradient(180deg,#bfe6ff 0%,#e8f6ff 55%,#fff4d6 100%)!important;border-bottom:3px solid #c9952f}
+#rgDet .hero::before{background:repeating-conic-gradient(from 0deg at 50% 58%,rgba(255,255,255,.45) 0 6deg,transparent 6deg 18deg)!important;opacity:.7}
+#rgDet .hero img{left:50%!important;height:94%!important;max-width:88%!important}
+#rgDet .rib{position:relative;margin:-18px auto 4px;width:max-content;max-width:80%;padding:6px 30px 7px;text-align:center;background:linear-gradient(180deg,#ffdf7a,#e8a92a);border:3px solid #8a5a1e;border-radius:10px;box-shadow:0 4px 0 #6a3f10,inset 0 2px 0 rgba(255,255,255,.6);z-index:3}
+#rgDet .rib b{display:block;font-size:26px;line-height:1;color:#fff;-webkit-text-stroke:1.5px #6a3f10;paint-order:stroke fill;text-shadow:0 2px 0 #6a3f10}
+#rgDet .rib small{display:block;margin-top:2px;font-size:13px;color:#5a3410}
+#rgDet .body{color:#4a2c12}
+#rgDet .ds{color:#6a4a2a!important}#rgDet .ds b{color:#4a2c12!important}
+#rgDet .sts div{color:#8a5a1e!important}#rgDet .sts p{background:#e0c896!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+#rgDet .ab{background:linear-gradient(180deg,#fffaf0,#f8ebcd)!important;border:2px solid #d9b26a!important;box-shadow:0 2px 0 #c9952f}
+#rgDet .ab span{color:#6a4a2a!important}#rgDet .ab span b{color:#3a200a!important}#rgDet .ab span small{color:#b0701a!important}
+#rgDet .wp{background:linear-gradient(180deg,#fffaf0,#f8ebcd)!important;border:2px solid #d9b26a!important;color:#3a200a}
+#rgDet .wp em{color:#b0701a!important}
+#rgDet .mini{border-color:#f3cf73!important;box-shadow:0 0 0 2px #8a5a1e,0 4px 8px rgba(0,0,0,.3)!important}
+#rgDet .xb{top:10px;bottom:auto!important}
+#rgDet .b2{background:linear-gradient(180deg,#7ed957,#3f9e2a)!important;box-shadow:0 4px 0 #2a5a14,inset 0 2px 0 rgba(255,255,255,.4)!important}
+#rgDet .row button{border-color:#6a3f10!important}
+`;document.head.appendChild(st);
  const add=()=>{const col=H("#hmL");if(!col||H("#hbFr"))return!!col;const b=document.createElement("button");b.className="hb";b.id="hbFr";b.innerHTML='<img src="assets/ui_n_friends.webp" alt=""><span>'+Ce("Friends")+"</span>";col.appendChild(b);b.addEventListener("click",e=>{e.stopPropagation();b.classList.remove("pop");b.offsetWidth;b.classList.add("pop");const o=H("#onlineB");o&&o.click()},!0);return!0};
  if(!add()){const iv=setInterval(()=>{add()&&clearInterval(iv)},300)}
 }catch(e){console.warn("fr13",e)}}
@@ -7512,7 +7531,7 @@ const SV={a:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.
 const PW={knight:"Every 3rd hit: lightning jumps between up to 3 enemies",assassin:"Every 3rd hit: blink behind the enemy and stab",chain:"Every 3rd hit: yank the enemy to you",rogue:"Every 3rd shot: two extra frost bolts",sniper:"Every 3rd shot: a twin volley",barbarian:"Every 3rd throw: two extra axes",mage:"Every 3rd cast: a nova of fire around you",bomber:"Every 3rd throw: three cluster blasts"};
 const det=i=>{const t=tt[i],id=t.id,c=HC[id]||HC.knight,e=e4[id]||["","","",""],own=ch(i),m=ql(id),tier=window.__skills?window.__skills():0,w=$l(id),wi=kf(id),L=Lo[wi];const bars=[["Health",t.stats[0],"#ff5a6a"],["Damage",t.stats[1],"#ffb23a"],["Range",t.stats[2],"#4fc3ff"],["Speed",xe((t.speed-5.6)/2.6,.12,1),"#6fff8a"]];
  const ab=(ic,col,k,n,d,lk)=>`<div class="ab${lk?" lk":""}"><div class="ic" style="background:${col}">${ic}</div><span><small>${k}</small><b>${esc(n)}</b>${esc(d)}</span></div>`;
- dt.innerHTML=`<div class="bx"><div class="hero" style="--c1:${c[0]};--c2:${c[1]}"><img src="${ART(id)}" alt=""><div class="mini" style="background-image:url(assets/pt_${id}.jpg)">${own?`<i>${m.l}</i>`:""}</div><div class="ttl"><b>${esc(t.name)}</b><small>${esc(t.role)}</small></div><button class="xb">✕</button></div>
+ dt.innerHTML=`<div class="bx"><div class="hero" style="--c1:${c[0]};--c2:${c[1]}"><img src="${ART(id)}" alt=""><div class="mini" style="background-image:url(assets/pt_${id}.jpg)">${own?`<i>${m.l}</i>`:""}</div><button class="xb">✕</button></div><div class="rib"><b>${esc(t.name)}</b><small>${esc(t.role)}</small></div>
  <div class="body"><p class="ds">${t.desc||""}</p><div class="sts">${bars.map(b=>`<div>${b[0]}<p><i style="width:${Math.round(b[1]*100)}%;background:${b[2]}"></i></p></div>`).join("")}</div>
  ${ab(SV.a,"linear-gradient(180deg,#ffb23a,#d06a0a)","Attack",e[0],e[1])}${ab(SV.s,"linear-gradient(180deg,#5fa8ff,#2a62d8)","Special \xB7 "+(t.spName||""),t.spName||"",e[2])}${ab(SV.u,"linear-gradient(180deg,#e06bff,#8a1ec2)","Ultimate",t.ultName||"",e[3])}${ab(SV.p,"linear-gradient(180deg,#ffe27a,#f0a010)",tier>=1?"Power hit \xB7 unlocked":"Power hit \xB7 player level 2",(window.__skills?"":"")+"Power Hit",PW[id]||"",tier<1)}
  ${own?`<div class="wp">${hh(id,wi)}<span><small style="color:${L[1]}">${L[0]}</small><b>${esc(w.w[wi][0])}</b></span><em data-a="w">Change ›</em></div>`:""}</div>
