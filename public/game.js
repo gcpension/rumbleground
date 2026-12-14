@@ -7442,9 +7442,9 @@ const st=document.createElement("style");st.textContent=`
 #rgDet .hero{position:relative;height:min(46vh,330px);background:radial-gradient(70% 70% at 50% 55%,var(--c1) 0%,var(--c2) 45%,transparent 75%),linear-gradient(180deg,#1a3a8a,#1a2f86)}
 #rgDet .hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 55%,rgba(255,255,255,.09) 0 6deg,transparent 6deg 18deg);animation:rgspin 40s linear infinite}
 @keyframes rgspin{to{transform:rotate(360deg)}}
-#rgDet .hero img{position:absolute;left:50%;bottom:-4px;height:104%;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.55));animation:rgbob 3s ease-in-out infinite}
-@keyframes rgbob{50%{transform:translateX(-50%) translateY(-6px)}}
-#rgDet .ttl{position:absolute;right:12px;top:12px;text-align:right}
+#rgDet .hero img{position:absolute;left:40%;bottom:2px;height:88%;max-width:70%;object-fit:contain;object-position:50% 100%;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.55));animation:rgbob 3s ease-in-out infinite}
+@keyframes rgbob{50%{transform:translateX(-50%) translateY(-5px)}}
+#rgDet .ttl{position:absolute;right:12px;top:12px;text-align:right;max-width:52%;z-index:2}#rgDet .ttl b{-webkit-text-stroke:1.5px #0a0d28;paint-order:stroke fill}#rgDet .ttl small{-webkit-text-stroke:1px #0a0d28;paint-order:stroke fill}#rgDet .mini{z-index:2}#rgDet .xb{z-index:2}
 #rgDet .ttl b{display:block;font-size:30px;line-height:1;text-shadow:0 3px 0 #0a0d28}
 #rgDet .ttl small{display:block;margin-top:4px;font-size:14px;color:#ffe27a;text-shadow:0 2px 0 #0a0d28}
 #rgDet .mini{position:absolute;left:10px;top:10px;width:64px;height:84px;border-radius:10px;border:3px solid #ffd84f;background-size:cover;background-position:center 20%;box-shadow:0 0 14px rgba(255,216,79,.6)}
