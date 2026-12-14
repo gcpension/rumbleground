@@ -7536,7 +7536,7 @@ const det=i=>{const t=tt[i],id=t.id,c=HC[id]||HC.knight,e=e4[id]||["","","",""],
  ${ab(SV.a,"linear-gradient(180deg,#ffb23a,#d06a0a)","Attack",e[0],e[1])}${ab(SV.s,"linear-gradient(180deg,#5fa8ff,#2a62d8)","Special \xB7 "+(t.spName||""),t.spName||"",e[2])}${ab(SV.u,"linear-gradient(180deg,#e06bff,#8a1ec2)","Ultimate",t.ultName||"",e[3])}${ab(SV.p,"linear-gradient(180deg,#ffe27a,#f0a010)",tier>=1?"Power hit \xB7 unlocked":"Power hit \xB7 player level 2",(window.__skills?"":"")+"Power Hit",PW[id]||"",tier<1)}
  ${own?`<div class="wp">${hh(id,wi)}<span><small style="color:${L[1]}">${L[0]}</small><b>${esc(w.w[wi][0])}</b></span><em data-a="w">Change ›</em></div>`:""}</div>
  <div class="row">${own?`<button class="b2" data-a="tal">Talents</button><button class="b1" data-a="use">${i===x.hero?"In use":"Use"}</button>`:`<button class="b1" disabled>\u{1F512} ${hP(id)?hP(id)+" rating":"Open boxes"}</button>`}</div></div>`;
- dt.dataset.i=i;dt.classList.add("show")};
+ dt.dataset.i=i;dt.classList.add("show");try{window.__rgIco&&window.__rgIco()}catch(e){}};
 let galOn=!1;const showGal=()=>{gal();ov.classList.add("show");galOn=!0};const hideGal=()=>{ov.classList.remove("show");galOn=!1};
 ov.querySelector(".rgx").onclick=()=>{Nt();oe.ui();hideGal();$n(x.pgBack||"home")};
 ov.addEventListener("click",ev=>{const b=ev.target.closest(".rgcard");if(!b)return;Nt();oe.ui();det(+b.dataset.i)});
@@ -7634,3 +7634,61 @@ const Hoff=()=>{if(!Hon)return;Hon=!1;HG&&(HG.visible=!1);if(Hsv){ut.layers.mask
  HG.userData.update(performance.now()/1e3,Math.min(t,.05))}catch(er){Hfail++;Hoff()}};window.__step=Le}
 window.__home3d=()=>({built:!!HG,on:Hon,fail:Hfail});
 }catch(e){console.warn("home22",e)}}
+
+/* ui23: bright fantasy theme for every menu (?bluemenu=1 = old colors) */
+if(!/[?&]bluemenu=1/.test(location.search)){try{const st=document.createElement("style");st.id="rgLight";st.textContent=`
+html{--pa1:#fff8e6;--pa2:#f4e2b8;--pa3:#ead09a;--gd:#c9952f;--gd2:#f3cf73;--br:#4a2c12;--rim:#8a5a1e}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #shopS,html:not(#z1):not(#z2):not(#z3):root:root:root body #moreS,html:not(#z1):not(#z2):not(#z3):root:root:root body #esheet,html:not(#z1):not(#z2):not(#z3):root:root:root body #boxC,html:not(#z1):not(#z2):not(#z3):root:root:root body #pause>div,html:not(#z1):not(#z2):not(#z3):root:root:root body #questO>div,html:not(#z1):not(#z2):not(#z3):root:root:root body #passO>div,html:not(#z1):not(#z2):not(#z3):root:root:root body .pg.sheet,html:not(#z1):not(#z2):not(#z3):root:root:root body #rgPf,html:not(#z1):not(#z2):not(#z3):root:root:root body #rgGal{background:linear-gradient(180deg,var(--pa1),var(--pa2) 60%,var(--pa3))!important;color:var(--br)!important;border:3px solid var(--rim)!important;box-shadow:0 0 0 3px var(--gd2),0 0 0 6px var(--rim),0 16px 36px rgba(0,0,0,.45)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #rgPf,html:not(#z1):not(#z2):not(#z3):root:root:root body #rgGal{border:0!important;box-shadow:none!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #shopS h2,html:not(#z1):not(#z2):not(#z3):root:root:root body #moreH,html:not(#z1):not(#z2):not(#z3):root:root:root body #shopS>.top,html:not(#z1):not(#z2):not(#z3):root:root:root body .shh{color:#fff!important;-webkit-text-stroke:1.5px var(--rim);paint-order:stroke fill;text-shadow:0 2px 0 var(--rim)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .glass{background:linear-gradient(180deg,rgba(255,250,236,.96),rgba(246,230,192,.96))!important;border:2px solid var(--gd)!important;box-shadow:0 3px 0 var(--rim),inset 0 1px 0 #fff!important;color:var(--br)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .glass *:not(.btn):not(button):not(img){color:inherit!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .glass small,html:not(#z1):not(#z2):not(#z3):root:root:root body .glass .sub{color:#8a5a1e!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .pg2 .top .ttl,html:not(#z1):not(#z2):not(#z3):root:root:root body .pg2 .top b{color:#fff!important;-webkit-text-stroke:1.5px var(--rim);paint-order:stroke fill;text-shadow:0 3px 0 var(--rim),0 0 10px rgba(255,220,140,.6)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .coin2,html:not(#z1):not(#z2):not(#z3):root:root:root body #coinBox,html:not(#z1):not(#z2):not(#z3):root:root:root body #lgT,html:not(#z1):not(#z2):not(#z3):root:root:root body #prof,html:not(#z1):not(#z2):not(#z3):root:root:root body #langB,html:not(#z1):not(#z2):not(#z3):root:root:root body #keysB2{background:linear-gradient(180deg,var(--pa1),var(--pa3))!important;border:0!important;box-shadow:inset 0 0 0 2px var(--rim),inset 0 0 0 4px var(--gd2),0 3px 0 #5a3410,0 6px 12px rgba(0,0,0,.3)!important;color:var(--br)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #prof *,html:not(#z1):not(#z2):not(#z3):root:root:root body #coinBox *,html:not(#z1):not(#z2):not(#z3):root:root:root body #lgT *,html:not(#z1):not(#z2):not(#z3):root:root:root body .coin2 *{color:var(--br)!important;text-shadow:none!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .btn.blue,html:not(#z1):not(#z2):not(#z3):root:root:root body .btn.sm.blue{background:linear-gradient(180deg,#8ee06a,#3f9e2a)!important;border-color:#2a5a14!important;box-shadow:0 4px 0 #2a5a14,inset 0 2px 0 rgba(255,255,255,.45)!important;color:#fff!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .btn.dark{background:linear-gradient(180deg,#a8743c,#6a4420)!important;border-color:#3a220c!important;box-shadow:0 4px 0 #3a220c,inset 0 2px 0 rgba(255,255,255,.3)!important;color:#fff!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #bnav{background:linear-gradient(180deg,#fff4d6,#e8c98a)!important;border:0!important;box-shadow:inset 0 0 0 2px var(--rim),inset 0 0 0 4px var(--gd2),0 -2px 0 rgba(0,0,0,.08),0 8px 20px rgba(0,0,0,.35)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #bnav span{color:var(--br)!important;text-shadow:0 1px 0 #fff!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .hb,html:not(#z1):not(#z2):not(#z3):root:root:root body #hbQuest,html:not(#z1):not(#z2):not(#z3):root:root:root body #hbBox{background:linear-gradient(180deg,var(--pa1),var(--pa3))!important;box-shadow:inset 0 0 0 2px var(--rim),0 3px 0 #5a3410!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .hb span,html:not(#z1):not(#z2):not(#z3):root:root:root body #hbQuest span,html:not(#z1):not(#z2):not(#z3):root:root:root body #hbBox span{color:var(--br)!important;text-shadow:0 1px 0 #fff!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #hmMode,html:not(#z1):not(#z2):not(#z3):root:root:root body #hmPod,html:not(#z1):not(#z2):not(#z3):root:root:root body #hmRk{filter:saturate(1.05)}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #lpg .tier.glass{background:linear-gradient(180deg,#fffaf0,#f1dcae)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #shopTabs button{background:linear-gradient(180deg,var(--pa1),var(--pa3))!important;color:var(--br)!important;border:2px solid var(--rim)!important;box-shadow:0 3px 0 #5a3410!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #shopTabs button.on{background:linear-gradient(180deg,#ffdf7a,#e8a92a)!important;color:#fff!important;-webkit-text-stroke:1px var(--rim);paint-order:stroke fill}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #wshop .wcard b,html:not(#z1):not(#z2):not(#z3):root:root:root body #wshop .wcard span{color:#fff}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .up{background:linear-gradient(180deg,#fffaf0,#f6e6c0)!important;border:2px solid var(--gd)!important;color:var(--br)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .up small{color:#8a5a1e!important}html:not(#z1):not(#z2):not(#z3):root:root:root body .pips i{background:#e0c896!important}html:not(#z1):not(#z2):not(#z3):root:root:root body .pips i.on{background:linear-gradient(#ffd36b,#e8a92a)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #rgPf .pfhead{background:linear-gradient(180deg,#fff6dc,#f0d79e)!important;border:3px solid var(--rim)!important;box-shadow:0 0 0 2px var(--gd2),0 5px 0 #5a3410!important;color:var(--br)}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #rgPf .pfhead .nm{color:#fff;-webkit-text-stroke:1.5px var(--rim);paint-order:stroke fill;text-shadow:0 3px 0 var(--rim)}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #rgPf .pfhead .tt{color:#9a5a10}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #rgPf .pfstat div{background:linear-gradient(180deg,#fffaf0,#f6e6c0)!important;border:2px solid var(--gd)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #rgPf .pfstat b{color:var(--br)}html:not(#z1):not(#z2):not(#z3):root:root:root body #rgPf .pfstat small{color:#8a5a1e}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .rgov .rgtop h2{color:#fff;-webkit-text-stroke:1.5px var(--rim);paint-order:stroke fill;text-shadow:0 3px 0 var(--rim)}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .rgsec{color:#fff!important;-webkit-text-stroke:1px var(--rim);paint-order:stroke fill;text-shadow:0 2px 0 var(--rim)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #rgPf .rgcard .nm{color:var(--br);text-shadow:0 1px 0 #fff}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .rgcard .bar{background:#e8d3a2;border-color:var(--rim)}html:not(#z1):not(#z2):not(#z3):root:root:root body .rgcard .bar b{color:#fff;-webkit-text-stroke:1px #3a2a10;paint-order:stroke fill}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .rgcard .bar i{background:linear-gradient(180deg,#8ee06a,#3f9e2a)}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #rgHB .rgcard .nm{color:#fff;-webkit-text-stroke:1.2px #4a2c12;paint-order:stroke fill;text-shadow:0 2px 0 #4a2c12}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #shopS .rhero{filter:none}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #shopS h2{color:#fff!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #shopC{background:linear-gradient(180deg,var(--pa1),var(--pa3))!important;color:var(--br)!important;box-shadow:inset 0 0 0 2px var(--rim)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .wfeat{border:2px solid var(--rim)!important;box-shadow:0 3px 0 #5a3410!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .whs button{background:linear-gradient(180deg,var(--pa1),var(--pa3))!important;box-shadow:inset 0 0 0 2px var(--rim),0 2px 0 #5a3410!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .whs button b{color:var(--br)!important;text-shadow:none!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .whs button.on{background:linear-gradient(180deg,#ffdf7a,#e8a92a)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #wshop .wcard{background:linear-gradient(180deg,#fffaf0,#f1dcae)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #wshop .wcard b{color:#fff!important;-webkit-text-stroke:1.2px #3a200a;paint-order:stroke fill;text-shadow:0 2px 0 #3a200a!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #wshop .wcard span{color:#fff7e0!important;text-shadow:0 1px 2px #000!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .pfxp{background:#e8d3a2!important;border-color:var(--rim)!important}
+html:not(#z1):not(#z2):not(#z3):root:root:root body .pfxp b{color:#fff!important;-webkit-text-stroke:1px #6a3f10;paint-order:stroke fill}
+html:not(#z1):not(#z2):not(#z3):root:root:root body #hmName b,html:not(#z1):not(#z2):not(#z3):root:root:root body #hmHero{text-shadow:0 3px 0 var(--rim)!important}
+`;document.head.appendChild(st);
+/* ability badges: painted icons instead of plain colored circles */
+const ICS={sp:{charge:"charge",volley:"volley",spin:"spin",blink:"blink",shadow:"shadow",pierce:"pierce",barrel:"barrel",hook:"hook"},ult:{knight:"quake",rogue:"rain",barbarian:"rage",mage:"meteor",assassin:"blades",sniper:"rail",bomber:"carpet",chain:"hurl"},pw:{knight:"blink",assassin:"shadow",chain:"hook",rogue:"volley",sniper:"pierce",barbarian:"spin",mage:"meteor",bomber:"barrel"}};
+const ist=document.createElement("style");ist.textContent=`#rgDet .ab .ic{width:50px!important;height:50px!important;border:0!important;box-shadow:0 3px 6px rgba(0,0,0,.35),0 0 0 2px #8a5a1e!important;background-size:cover!important;background-position:center!important;border-radius:50%}#rgDet .ab .ic svg{display:none}#rgDet .ab .ic.wpn{border-radius:12px;background:radial-gradient(circle,#fff6d8,#e8c98a)!important;display:grid;place-items:center;overflow:hidden}#rgDet .ab .ic.wpn .wic{width:46px;height:46px}#rgDet .ab.lk .ic{filter:grayscale(1)}`;document.head.appendChild(ist);
+const odet=window.__rgUI&&window.__rgUI.det;if(odet){const fix=()=>{try{const d=document.getElementById("rgDet");const i=+d.dataset.i,t=tt[i];if(!t)return;const abs=d.querySelectorAll(".ab .ic");if(abs.length<4)return;const set=(el,f)=>{el.style.background=`url(assets/ui/${f}.webp) center/cover`};
+ abs[0].classList.add("wpn");abs[0].innerHTML=hh(t.id,kf(t.id));set(abs[1],ICS.sp[t.sp]||"dash");set(abs[2],ICS.ult[t.id]||"quake");set(abs[3],ICS.pw[t.id]||"attack");abs[0].style.background=""}catch(e){}};
+ window.__rgIco=fix}
+}catch(e){console.warn("ui23",e)}}
