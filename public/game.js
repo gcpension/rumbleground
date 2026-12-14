@@ -50,8 +50,9 @@ const rgLook=root=>{if(!RGP.look)return;let L=rgLK.get(root);if(L===void 0){L=[]
 /* test new hero models before they replace the old ones: ?new=mage,knight loads assets/k/m<id>2.glb and assets/xa_<id>2.json */
 const rgAlt=(()=>{try{const m=/[?&]new=([a-z,]+)/.exec(location.search);return m?m[1].split(","):[]}catch{return[]}})();
 /* bump when a new hero file changes, so phones don't keep a cached copy */
-const RG_NEWV="3";
-const rgAltM=c=>rgAlt.includes(String(c).slice(1))?c+"2":c,rgAltX=u=>rgAlt.includes(u)?u+"2":u;
+const RG_NEWV="4";
+const rgAltHas=id=>rgAlt.includes(id)||rgAlt.includes("all")&&/^(assassin|barbarian|bomber|chain|knight|mage|rogue|sniper)$/.test(id);
+const rgAltM=c=>rgAltHas(String(c).slice(1))?c+"2":c,rgAltX=u=>rgAltHas(u)?u+"2":u;
 
 const rgLV=new WeakMap;let rgT=null;
 const rgLevel0=h=>{if(!RGP.lvl||!h||!h.mixer)return;const root=h.mixer._root;if(!root||!root.isObject3D)return;let L=rgLV.get(root);
