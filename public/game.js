@@ -7346,3 +7346,20 @@ if(pt&&!/[?&](full|post)=1/.test(location.search)){try{
 };
  window.__step=Le;
 }catch(e){console.warn("mob18",e)}}}
+
+;{/* tactics (?tactics=1): turns on the built-in duel layer on phones and adds mind games.
+   - hold DASH = block (tap still rolls; a block started just before a hit is a PARRY), bots block and parry too (C2)
+   - FEINT: press DASH during your own glowing heavy wind-up to cancel it cleanly and bait a dodge/block
+   - FLANK: hits from behind deal +20% (heroes with their own back/front rules keep theirs) */
+if(/[?&]tactics=1/.test(location.search)){try{
+ C2=!0;const HOLD=150;let pend=null;
+ const oaE=aE;aE=function(t,e,n){const d0=ye.dodge,r=oaE.apply(this,arguments);
+  if(r&&ye.dodge&&!d0){const p=x.player;ye.dodge=!1;
+   if(p&&p.windT>0&&!p.net){p.windT=0;p.pend=0;p.fin=!1;p.combo=0;p.windCb=null;try{Pn(fe.set(p.pos.x,4.2,p.pos.z),"FEINT!","#9fe8ff")}catch(_){}return r}
+   const id=t.identifier;pend={id,blk:!1};setTimeout(()=>{if(pend&&pend.id===id&&!pend.blk){pend.blk=!0;if(xi.id===null){xi.id=id;xi.held=!0;Vi.classList.add("on")}}},HOLD)}
+  return r};
+ const oRP=RP;RP=function(t){if(pend&&t.identifier===pend.id){const b=pend.blk;pend=null;if(!b){ye.dodge=!0;return!0}}return oRP.apply(this,arguments)};
+ const oCt=Ct;Ct=function(t,e,n,a){try{if(n&&n!==t&&n.team!==t.team&&!a&&n.pos&&t.pos&&!/^(assassin|knight)$/.test(n.hero&&n.hero.id||"")&&!/^knight$/.test(t.hero&&t.hero.id||"")){const fx=Math.sin(t.yaw),fz=Math.cos(t.yaw),dx=n.pos.x-t.pos.x,dz=n.pos.z-t.pos.z,l=Math.hypot(dx,dz)||1;if((fx*dx+fz*dz)/l<-.45){e=e*1.2;if(n===x.player&&t.alive&&!t.inv)Pn(fe.set(t.pos.x,4.6,t.pos.z),"FLANK!","#ffd84f")}}}catch(_){}return oCt.call(this,t,e,n,a)};
+ {const ort=rt;rt=function(){const r=ort.apply(this,arguments);setTimeout(()=>{try{x.mode==="play"&&Kt("TACTICS","#ffd84f","Hold DASH: block · just before a hit: PARRY · DASH during your gold hit: FEINT · from behind: +20%")}catch(_){}},1800);return r};window.__start=rt}
+ window.__tactics=1;
+}catch(e){console.warn("tac19",e)}}}
