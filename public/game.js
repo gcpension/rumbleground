@@ -7308,3 +7308,19 @@ if(/[?&]newfx=1/.test(location.search)){try{
   for(let i=GS.length-1;i>=0;i--){const g=GS[i];g.t+=d;const u=g.t/g.life;if(u>=1){g.m.visible=!1;GF.push(g);GS.splice(i,1);continue}g.m.scale.setScalar(g.sz*(.6+.4*u));g.m.material.opacity=(1-u)*.9}};
  window.__step=Le;window.__fx={impact,boom,flip,burst};
 }catch(e){console.warn("fx14",e)}}}
+
+;{/* closer, lower over-the-shoulder style camera (?cam=close): keeps the game's own framing point, re-poses the camera nearer and at a shallower pitch */
+const cm=(location.search.match(/[?&]cam=(close2?|near)/)||[])[1];
+if(cm){try{const PITCH=cm==="close2"?40:46,DK=cm==="close2"?.55:.64,V=new ut.position.constructor(),P=new ut.position.constructor(),F=new ut.position.constructor();
+ const oLe=Le;Le=function(d){oLe(d);if(x.mode!=="play"||x.podium||x.intro)return;
+  ut.getWorldDirection(F);if(F.y>-.05)return;const k=(1.2-ut.position.y)/F.y;P.copy(ut.position).addScaledVector(F,k);const pl=x.player;if(pl&&pl.pos){P.x=P.x*.3+pl.pos.x*.7;P.z=P.z*.3+(pl.pos.z-1.2)*.7}
+  const dist=ut.position.distanceTo(P)*DK,hx=-F.x,hz=-F.z,hl=Math.hypot(hx,hz)||1,a=PITCH*Math.PI/180;
+  V.set(P.x+hx/hl*Math.cos(a)*dist,P.y+Math.sin(a)*dist,P.z+hz/hl*Math.cos(a)*dist);ut.position.copy(V);ut.lookAt(P);ut.updateMatrixWorld()};
+ window.__step=Le}catch(e){console.warn("cam15",e)}}}
+
+;{/* combat feel (?feel=1): melee attacks step into the blow, every hit shoves the target back a little */
+if(/[?&]feel=1/.test(location.search)){try{
+ const ML=/^(knight|assassin|chain)$/;
+ const oTa=Ta;Ta=function(t,e){const r=oTa.apply(this,arguments);try{if(t&&t.kb&&e&&(e.melee||ML.test(e.id))){const s=e.id==="chain"?5.5:4.5;t.kb.x+=Math.sin(t.yaw)*s;t.kb.z+=Math.cos(t.yaw)*s}}catch(_){}return r};
+ const oCt=Ct;Ct=function(t,e,n,a){const hp=t.hp,r=oCt.apply(this,arguments);try{if(t.hp<hp&&t.kb&&n&&n.pos&&n!==t){const dx=t.pos.x-n.pos.x,dz=t.pos.z-n.pos.z,l=Math.hypot(dx,dz)||1,f=Math.min(4,1.2+(hp-t.hp)/22);t.kb.x+=dx/l*f;t.kb.z+=dz/l*f}}catch(_){}return r};
+}catch(e){console.warn("feel16",e)}}}
