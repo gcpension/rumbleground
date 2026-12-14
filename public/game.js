@@ -7598,7 +7598,7 @@ function rgHomeBuild(T,P,opt){opt=opt||{};const G=new T.Group();G.name="rgHome";
  const pts=new T.Points(pg,new T.PointsMat({map:glowT,size:.35,transparent:!0,depthWrite:!1,blending:T.Add,color:C(0xffe2a0)}));G.add(pts);
  upd.push((t,dt)=>{const a=pg.attributes.position;for(let i=0;i<N;i++){let y=a.getY(i)+dt*ps[i];if(y>7)y=0;a.setY(i,y);a.setX(i,a.getX(i)+Math.sin(t+i)*dt*.12)}a.needsUpdate=!0});
  /* lights */
- const hemi=new T.Hemi(0xcfe6ff,0x6a7a4a,1.25);G.add(hemi);const sun=new T.Dir(0xffe2b8,2.1);sun.position.set(-30,40,25);G.add(sun);const back=new T.Dir(0xa8d0ff,.8);back.position.set(20,15,-40);G.add(back);
+ const hemi=new T.Hemi(0xcfe6ff,0x5a6a3a,.95);G.add(hemi);const sun=new T.Dir(0xffe2b8,1.7);sun.position.set(-30,40,25);G.add(sun);const back=new T.Dir(0xa8d0ff,.8);back.position.set(20,15,-40);G.add(back);
  G.userData.update=(t,dt)=>{for(const f of upd)f(t,dt)};G.userData.fog={c:0xd6e4f2,near:60,far:520};
  return G}
 const HL=7;let HG=null,Hon=!1,Hsv=null,Ht=0,Hfail=0;
@@ -7610,7 +7610,7 @@ const Hoff=()=>{if(!Hon)return;Hon=!1;HG&&(HG.visible=!1);if(Hsv){ut.layers.mask
 {const H0=Le;Le=function(t){H0.apply(this,arguments);try{const m=document.getElementById("menu");const home=x.mode==="menu"&&!x.podium&&m&&m.classList.contains("show")&&m.dataset.page==="home";
  if(!home){Hoff();return}Hbuild();if(!HG)return;
  if(!Hon){Hon=!0;Hsv={mask:ut.layers.mask,bg:Ie.background,fog:Ie.fog,far:ut.far};const f=HG.userData.fog;Ie.fog=new Tu(f.c,f.near,f.far);Ie.background=null;ut.far=Math.max(ut.far,900);ut.updateProjectionMatrix();HG.visible=!0;Ht=9}
- Ht+=t;if(Ht>1){Ht=0;for(const h of pi){h.g.traverse(o=>o.layers.enable(HL))}}
+ Ht+=t;if(Ht>1){Ht=0;for(const h of pi){h.g.children[0]&&h.g.children[0].traverse(o=>o.layers.enable(HL));h.sp&&h.sp.layers.enable(HL)}}
  ut.layers.set(HL);const h=pi.find(q=>q.g.visible&&q.g.scale.x>.5)||pi[x.hero]||pi[0];HG.position.set(h.g.position.x,0,h.g.position.z);HG.rotation.y=Math.atan2(ut.position.x-h.g.position.x,ut.position.z-h.g.position.z);
  HG.userData.update(performance.now()/1e3,Math.min(t,.05))}catch(er){Hfail++;Hoff()}};window.__step=Le}
 window.__home3d=()=>({built:!!HG,on:Hon,fail:Hfail});
