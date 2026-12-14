@@ -7424,7 +7424,7 @@ window.__rt&&(window.__rt=rt);window.__start&&(window.__start=rt);window.__skill
 /* ui21: hero gallery (big cards + detail), profile collection, weapon card frames (?oldui=1 off) */
 if(!/[?&]oldui=1/.test(location.search)){try{
 const HC={knight:["#ffd84f","#2b4fb8","#0f1c55"],rogue:["#7dffcf","#1f8a6a","#0b3a35"],barbarian:["#ff8a4a","#8a3a1c","#3a160c"],mage:["#ff9b3d","#6a2aa8","#2a0f4a"],assassin:["#d59bff","#5a2a9a","#1e0d3a"],sniper:["#9fe8ff","#2a5a78","#0c1f30"],bomber:["#ffb347","#9a4a12","#3a1a08"],chain:["#ff6a5a","#7a2020","#2c0a0a"]};
-const ART=id=>"assets/cards/"+id+".webp?v=1";
+const ART=id=>"assets/cards/"+id+".webp?v=2";
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
 const st=document.createElement("style");st.textContent=`
 .rgov{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;background:radial-gradient(120% 80% at 50% 0%,#2a3a8a 0%,#141a4a 55%,#0a0d28 100%);font-family:"Lilita One",var(--fd,sans-serif);color:#fff;overflow:hidden}
@@ -7709,5 +7709,5 @@ try{let skip=!1;const R=window.__R;if(R&&R.render){const oR=R.render;R.render=fu
 #rg5 .trk{will-change:transform}#rg5 .pn{contain:layout style paint}#rgHB{contain:content}.rgov{contain:layout style paint}
 #rgDet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(5,8,28,.78)!important}
 .rgcard img{will-change:auto}`;document.head.appendChild(st);
- setTimeout(()=>{for(const t of tt){const i=new Image();i.src="assets/cards/"+t.id+".webp?v=1";i.decode&&i.decode().catch(()=>{})}},1500);
+ setTimeout(()=>{for(const t of tt){const i=new Image();i.src="assets/cards/"+t.id+".webp?v=2";i.decode&&i.decode().catch(()=>{})}},1500);
 }catch(e){console.warn("smooth25",e)}
