@@ -7692,3 +7692,9 @@ const odet=window.__rgUI&&window.__rgUI.det;if(odet){const fix=()=>{try{const d=
  abs[0].classList.add("wpn");abs[0].innerHTML=hh(t.id,kf(t.id));set(abs[1],ICS.sp[t.sp]||"dash");set(abs[2],ICS.ult[t.id]||"quake");set(abs[3],ICS.pw[t.id]||"attack");abs[0].style.background=""}catch(e){}};
  window.__rgIco=fix}
 }catch(e){console.warn("ui23",e)}}
+
+/* pop24: on the menu never show the old placeholder hero; the real model pops in with sparkles when ready */
+try{const L0=Le;Le=function(t){L0.apply(this,arguments);try{if(x.mode!=="menu")return;const i=x.hero,h=pi[i];if(!h)return;const d=Di[tt[i].id],m=h.g.children[0];if(!m)return;
+ if(!d||!d.ready){m.visible=!1;h._wait=1;return}
+ if(h._lastM!==m){h._lastM=m;m.traverse(o=>o.layers.enable(7));if(h._wait){h._wait=0;m.visible=!0;h._pop={t:0,s:m.scale.clone()};try{Ma(fe.set(h.g.position.x,1.4,h.g.position.z),16766282,18,1,1,.7);hr(fe.set(h.g.position.x,1.2,h.g.position.z),16772744,14,6,.8,.3)}catch(e){}}}
+ const p=h._pop;if(p){p.t+=t;const k=Math.min(1,p.t/.45),e=k<1?1+Math.sin(k*Math.PI)*.12-(1-k)*(1-k)*.55:1;m.scale.copy(p.s).multiplyScalar(e);if(k>=1){m.scale.copy(p.s);h._pop=null}}}catch(e){}};window.__step=Le}catch(e){}
