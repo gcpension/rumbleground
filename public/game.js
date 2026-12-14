@@ -7517,13 +7517,18 @@ pf.querySelector(".rgx").onclick=()=>{Nt();oe.ui();pf.classList.remove("show")};
 pf.addEventListener("click",ev=>{const b=ev.target.closest(".rgcard");if(!b)return;Nt();oe.ui();det(+b.dataset.i)});
 dt.addEventListener("click",ev=>{const i=+dt.dataset.i;if(ev.target===dt||ev.target.closest(".xb")){dt.classList.remove("show");return}const a=ev.target.closest("[data-a]");if(!a)return;const k=a.dataset.a;Nt();oe.ui();
  if(k==="use"){Wl(i);dt.classList.remove("show");galOn&&gal();pf.classList.contains("show")&&prof()}
- else if(k==="tal"){Wl(i);dt.classList.remove("show");pf.classList.remove("show");hideGal();x.page!=="heroes"&&$n("heroes");setTimeout(()=>{hideGal();const b=H("#talB");b&&b.click()},80)}
+ else if(k==="tal"){Wl(i);dt.classList.remove("show");pf.classList.remove("show");if(!window.__rg5){hideGal();x.page!=="heroes"&&$n("heroes")}setTimeout(()=>{hideGal();const b=H("#talB");b&&b.click()},80)}
  else if(k==="w"){ws=tt[i].id;Eo="w";Sf();H("#shop").classList.add("show");dt.classList.remove("show")}});
 const prof=()=>{const n=l1(lf.xp),own=tt.filter((t,i)=>ch(i)).length,tot=tt.reduce((s,t,i)=>s+(ch(i)?ql(t.id).l:0),0);const nm=(H("#pname")||{}).textContent||"Player";
  pf.querySelector(".rgscroll").innerHTML=`<div class="pfhead"><div class="av" style="background-image:url(assets/pt_${tt[x.hero].id}.jpg)"></div><div style="flex:1;min-width:0"><div class="nm">${esc(nm)}</div><div class="tt">Level ${n.l} \xB7 ${JC(n.l)}</div><div class="pfxp"><i style="width:${Math.round(n.cur/n.need*100)}%"></i><b>${n.cur}/${n.need} XP</b></div></div></div>
  <div class="pfstat"><div><b>${jd.w}</b><small>Wins</small></div><div><b>${jd.l}</b><small>Losses</small></div><div><b>${sx()}</b><small>Rating</small></div><div><b>${Wt}</b><small>Coins</small></div></div>
  <div class="rgsec"><span>My Heroes</span><span>${own}/${tt.length} \xB7 ${tot} levels</span></div><div class="rggrid">${tt.map((t,i)=>card(t,i,i===x.hero)).join("")}</div>`;pf.classList.add("show")};
 {const p=H("#prof");p&&p.addEventListener("click",ev=>{ev.stopPropagation();Nt();oe.ui();prof()})}
-{const o$n=$n;$n=function(t){const r=o$n.apply(this,arguments);try{t==="heroes"&&!window.__noGal?showGal():galOn&&hideGal()}catch(e){}return r}}
+{const o$n=$n;$n=function(t){const r=o$n.apply(this,arguments);try{t==="heroes"&&!window.__rg5?showGal():galOn&&hideGal()}catch(e){}return r}}
+/* new swipe menu: render the gallery inside the Heroes pane */
+{const cs=document.createElement("style");cs.textContent="#hpg #hpB,#hpg .foot{display:none!important}#rgHB{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 12px 110px;box-sizing:border-box;font-family:'Lilita One',sans-serif;color:#fff;position:relative;z-index:1}#rgHB .rggrid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));max-width:760px;margin:0 auto}#rgHB .rgsec{max-width:760px;margin:6px auto 10px}";document.head.appendChild(cs);
+ let sig="";const hb=()=>{const hp=H("#hpg");if(!hp)return null;let b=hp.querySelector("#rgHB");if(!b){const o=hp.querySelector("#hpB");if(!o)return null;b=document.createElement("div");b.id="rgHB";o.after(b);b.addEventListener("click",ev=>{const c=ev.target.closest(".rgcard");if(!c)return;Nt();oe.ui();det(+c.dataset.i)})}return b};
+ const up=()=>{try{const b=hb();if(!b||b.offsetParent===null&&sig)return;const own=tt.filter((t,i)=>ch(i)).length;const g=x.hero+"|"+tt.map((t,i)=>(ch(i)?1:0)+":"+(Ul[t.id]|0)+":"+lm(t.id)).join(",");if(g===sig)return;sig=g;b.innerHTML=`<div class="rgsec"><span>Collection</span><span>${own}/${tt.length}</span></div><div class="rggrid">${tt.map((t,i)=>card(t,i,i===x.hero)).join("")}</div>`}catch(e){}};
+ setInterval(up,600);setTimeout(up,50)}
 window.__rgUI={gal:showGal,prof,det};
 }catch(e){console.warn("ui21",e)}}
