@@ -50,7 +50,7 @@ const rgLook=root=>{if(!RGP.look)return;let L=rgLK.get(root);if(L===void 0){L=[]
 /* test new hero models before they replace the old ones: ?new=mage,knight loads assets/k/m<id>2.glb and assets/xa_<id>2.json */
 const rgAlt=(()=>{try{const m=/[?&]new=([a-z,]+)/.exec(location.search);return m?m[1].split(","):[]}catch{return[]}})();
 /* bump when a new hero file changes, so phones don't keep a cached copy */
-const RG_NEWV="4";
+const RG_NEWV="5";
 const rgOldHeroes=/[?&]oldheroes=1/.test(location.search);
 const rgAltHas=id=>!rgOldHeroes&&/^(assassin|barbarian|bomber|chain|knight|mage|rogue|sniper)$/.test(id);
 const rgNewAtk=!/[?&]oldatk=1/.test(location.search),rgNewMap=!/[?&]oldmap=1/.test(location.search),rgMapSet=new Set(["pbarrel","pbridge","pcastle_blue","pcastle_red","pchurch","pcrates","pgate","phome_blue","phome_red","prock","ptower_blue","ptower_red","ptree","pwall","pwell","pwindmill"]);
