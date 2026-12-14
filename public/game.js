@@ -7340,6 +7340,7 @@ if(pt&&!/[?&](full|post)=1/.test(location.search)){try{
  Se.noPost=!0;Se.post=!1;let fr=0;
  const oLe=Le;Le=function(d){oLe(d);if(Se.post)Se.post=!1;
   try{const gm=ya.grass&&ya.grass.material;if(gm&&!gm.__cut){gm.__cut=1;Ie.traverse(o=>{if(o.isInstancedMesh&&o.material===gm&&!o.__cut){o.__cut=1;const n=o.count,A=o.instanceMatrix.array,C=o.instanceColor&&o.instanceColor.array;for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));for(let k=0;k<16;k++){const t=A[i*16+k];A[i*16+k]=A[j*16+k];A[j*16+k]=t}if(C)for(let k=0;k<3;k++){const t=C[i*3+k];C[i*3+k]=C[j*3+k];C[j*3+k]=t}}o.instanceMatrix.needsUpdate=!0;if(C)o.instanceColor.needsUpdate=!0;o.count=Math.max(1,Math.floor(n*.55))}})}}catch(_){}
+  try{for(const M of x.chars)if(M.u&&M.u.uRim&&M._rdR&&!M._mobR){M._mobR=1;M.u.uRim.value.multiplyScalar(.4);M.rim0&&M.rim0!==M.u.uRim.value&&M.rim0.multiplyScalar(.4)}}catch(_){}
   try{if(On&&On.shadow){On.shadow.autoUpdate=!1;if((fr++&1)===0)On.shadow.needsUpdate=!0}}catch(_){}};
  window.__step=Le;
 }catch(e){console.warn("mob18",e)}}}
