@@ -7363,3 +7363,41 @@ if(/[?&]tactics=1/.test(location.search)){try{
  {const ort=rt;rt=function(){const r=ort.apply(this,arguments);setTimeout(()=>{try{x.mode==="play"&&Kt("TACTICS","#ffd84f","Hold DASH: block · just before a hit: PARRY · DASH during your gold hit: FEINT · from behind: +20%")}catch(_){}},1800);return r};window.__start=rt}
  window.__tactics=1;
 }catch(e){console.warn("tac19",e)}}}
+
+/* skill20: level-unlocked power attacks (default on; ?noskills=1 off) */
+if(!/[?&]noskills=1/.test(location.search)){try{
+const SKQ=/[?&]sktier=(\d)/.exec(location.search);
+const skT=()=>{if(SKQ)return+SKQ[1];let L=1;try{L=l1(lf.xp).l}catch(e){}return L>=9?3:L>=5?2:L>=2?1:0};
+const sV=(d,f)=>Vn(d,()=>{try{f()}catch(e){}});
+const skOK=t=>t&&t.alive&&!z.on&&!x.over&&!t.ball&&!t.carrying;
+const skEn=(t,r)=>x.chars.filter(c=>c.alive&&c.team!==t.team&&c.pos.distanceTo(t.pos)<r).sort((a,b)=>a.pos.distanceTo(t.pos)-b.pos.distanceTo(t.pos));
+const skFw=(t,e,n,r)=>{let b=null,bd=r;for(let c of x.chars){if(!c.alive||c.team===t.team)continue;let u=c.pos.x-t.pos.x,h=c.pos.z-t.pos.z,d=Math.hypot(u,h);d<bd&&d>.3&&(u*e+h*n)/d>.2&&(bd=d,b=c)}return b};
+const skHit=(c,d,t,col)=>{Ct(c,d,t)&&wa(fe.set(c.pos.x,1.5,c.pos.z),col,!0)};
+const skBlast=(t,X,Z,r,d,col,stun)=>{ht.set(X,1,Z);Mn(ht,16777215,r*1.2,.14,1.3);Mn(ht,col,r*2,.26,1.2);yn(X,Z,col,.4,r*1.25,.4,2);tn(X,Z,col,.6,r,.35,1.4);ia(X,Z,col,r*2.4,.5);hr(ht,col,14,8,.8,.26);for(let c of x.chars){if(!c.alive||c.team===t.team)continue;let u=c.pos.x-X,h=c.pos.z-Z;Math.hypot(u,h)<r&&(skHit(c,d,t,col),da(c,u,h,7),stun&&Ps(c,stun))}t.isPlayer&&(x.shake=Math.max(x.shake,.22))};
+const skTxt=(t,s,col)=>{t.isPlayer&&!x.auto&&Pn(fe.set(t.pos.x,4.4,t.pos.z),s,col)};
+const skBolt=(t,e,n,d,yo,ice)=>{let s=Math.sin(yo),c=Math.cos(yo),E=e*c+n*s,N=-e*s+n*c;Jp(t,E,N,d);let p=sa[sa.length-1];p&&ice&&(p.slow=1.4,p.ice=!0)};
+const SK1={knight:"THUNDER STRIKE",assassin:"SHADOW STEP",chain:"CHAIN PULL",rogue:"FROST FAN",sniper:"TWIN SHOT",barbarian:"AXE STORM",mage:"FIRE NOVA",bomber:"CLUSTER BLAST"};
+const skFin=(t,e,n)=>{let a=t.hero,id=a.id,col=qe[t.team].fx;skTxt(t,SK1[id]||"POWER HIT!","#ffe27a");
+ if(id==="knight")sV(.14,()=>{if(!skOK(t))return;let L=skEn(t,8).slice(0,3),px=t.pos.x,pz=t.pos.z;for(let c of L){js(c.pos.x,9,c.pos.z,c.pos.x,.3,c.pos.z,16773498,.7,.28,2);js(px,1.5,pz,c.pos.x,1.4,c.pos.z,16773498,.4,.22,1.8);px=c.pos.x;pz=c.pos.z;Mn(fe.set(c.pos.x,1.4,c.pos.z),16773498,3.2,.22,1.4);yn(c.pos.x,c.pos.z,16773498,.3,2.6,.3,2);skHit(c,18,t,16773498);Ps(c,.35)}We(t)&&oe.bolt(1);t.isPlayer&&(x.shake=Math.max(x.shake,.2))});
+ else if(id==="assassin")sV(.05,()=>{if(!skOK(t))return;let c=skFw(t,e,n,7);if(!c)return;let u=t.pos.x,h=t.pos.z,yw=Math.atan2(c.pos.x-u,c.pos.z-h),bx=c.pos.x+Math.sin(yw)*1.3,bz=c.pos.z+Math.cos(yw)*1.3;if(Ya(bx,bz,ai+.05))return;for(let g=1;g<6;g++)Ma(fe.set(bt(u,bx,g/6),1.4,bt(h,bz,g/6)),11567359,1,.3,.5,.5);t.pos.set(bx,0,bz);t.vel.set(0,0,0);t.kb.set(0,0,0);t.path=null;t.aimYaw=t.yaw=yw+Math.PI;t.aimT=.3;Wi(c.pos.x,1.5,c.pos.z,T(0,Te),3,11563263,.2,1,2);skHit(c,22,t,13672703);We(t)&&oe.blink()});
+ else if(id==="chain")sV(.16,()=>{if(!skOK(t))return;let c=skFw(t,e,n,9);if(!c)return;js(t.pos.x,1.4,t.pos.z,c.pos.x,1.3,c.pos.z,16750640,.32,.3,1.6);da(c,t.pos.x-c.pos.x,t.pos.z-c.pos.z,15);skHit(c,12,t,16750640);Ps(c,.3)});
+ else if(id==="rogue"){for(let y of[-.2,.2])skBolt(t,e,n,a.dmg*.8,y,!0)}
+ else if(id==="sniper"){for(let y of[-.07,.07])skBolt(t,e,n,a.dmg*.6,y)}
+ else if(id==="barbarian"){for(let y of[-.26,.26])skBolt(t,e,n,a.dmg*.55,y)}
+ else if(id==="mage")sV(.12,()=>{skOK(t)&&skBlast(t,t.pos.x,t.pos.z,4.2,20,16738832)});
+ else if(id==="bomber"){let c=skFw(t,e,n,a.range+2),X=c?c.pos.x:t.pos.x+e*7,Z=c?c.pos.z:t.pos.z+n*7;for(let k=0;k<3;k++)sV(.55+k*.16,()=>{if(!skOK(t))return;let q=k*2.1;skBlast(t,X+Math.cos(q)*1.6,Z+Math.sin(q)*1.6,2.2,14,16747056)})}};
+const oJn=Jn;Jn=function(t,e,n){let c0=t.comboT>0?t.combo:0,f0=t.fireCd,r=oJn.apply(this,arguments);try{if(skT()>=1&&skOK(t)&&t.fireCd!==f0&&c0>=2&&t.combo===0){let i=Math.hypot(e,n)||1;skFin(t,e/i,n/i)}}catch(err){}return r};
+const oFn=fn;fn=function(t,e,n){let s0=t.spCd,ox=t.pos.x,oz=t.pos.z,r=oFn.apply(this,arguments);try{if(skT()>=2&&skOK(t)&&t.spCd!==s0&&t.spCd>0){let a=t.hero,i=Math.hypot(e,n)||1;e/=i;n/=i;let col=qe[t.team].fx;skTxt(t,(a.spName||"SPECIAL").toUpperCase()+"+","#9ff4ff");
+ if(a.sp==="charge")sV(.38,()=>{skOK(t)&&skBlast(t,t.pos.x,t.pos.z,3.6,20,16773498,.5)});
+ else if(a.sp==="volley")sV(.22,()=>{if(!skOK(t))return;for(let k=-2;k<=2;k++)skBolt(t,e,n,a.spDmg,k*.15+.075,!0)});
+ else if(a.sp==="spin")sV(.5,()=>{skOK(t)&&skBlast(t,t.pos.x,t.pos.z,4.6,a.spDmg*.4,16747056)});
+ else if(a.sp==="blink")sV(.3,()=>{skOK(t)&&skBlast(t,ox,oz,3.2,30,16738832)});
+ else if(a.sp==="shadow")skBlast(t,ox,oz,3,12,11567359,.4);
+ else if(a.sp==="pierce")sV(.1,()=>{if(!skOK(t))return;for(let y of[-.12,.12])skBolt(t,e,n,(a.spDmg||a.dmg)*.6,y)});
+ else if(a.sp==="hook")sV(.35,()=>{skOK(t)&&skBlast(t,t.pos.x,t.pos.z,3.2,10,16750640,.6)});
+ else skBlast(t,t.pos.x,t.pos.z,4,10,col,.3)}}catch(err){}return r};
+const oKa=Ka;Ka=function(t,e,n){let u0=t.ult,r=oKa.apply(this,arguments);try{if(skT()>=3&&skOK(t)&&u0>=100&&t.ult<u0){skTxt(t,"ULTIMATE+","#ff9bf2");sV(.7,()=>{if(!skOK(t))return;let c=skEn(t,14)[0],X=c?c.pos.x:t.pos.x,Z=c?c.pos.z:t.pos.z;js(X,14,Z,X,.3,Z,16777215,1.3,.35,2.2);skBlast(t,X,Z,4.5,40,16742143,.6);t.isPlayer&&(x.shake=Math.max(x.shake,.4))})}}catch(err){}return r};
+const SKN=["","POWER HIT","SPECIAL+","ULTIMATE+"],SKL=[0,2,5,9];
+const oRt=rt;rt=function(){let r=oRt.apply(this,arguments);try{let k=skT(),s=+(localStorage.getItem("rg_sk")||0);setTimeout(()=>{try{let p=x.player;if(!p)return;if(k>s){localStorage.setItem("rg_sk",k);Kt("NEW ATTACK UNLOCKED!","#ffe27a",k===1?(SK1[p.hero.id]||"POWER HIT")+" — every 3rd hit":SKN[k]+" — Level "+SKL[k])}else if(k<3){Kt("LEVEL "+SKL[k+1],"#9ff4ff","unlocks "+SKN[k+1])}}catch(e){}},3200)}catch(e){}return r};
+window.__rt&&(window.__rt=rt);window.__start&&(window.__start=rt);window.__skills=skT;
+}catch(e){console.warn("skill20",e)}}
