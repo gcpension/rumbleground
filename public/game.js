@@ -50,7 +50,7 @@ const rgLook=root=>{if(!RGP.look)return;let L=rgLK.get(root);if(L===void 0){L=[]
 /* test new hero models before they replace the old ones: ?new=mage,knight loads assets/k/m<id>2.glb and assets/xa_<id>2.json */
 const rgAlt=(()=>{try{const m=/[?&]new=([a-z,]+)/.exec(location.search);return m?m[1].split(","):[]}catch{return[]}})();
 /* bump when a new hero file changes, so phones don't keep a cached copy */
-const RG_NEWV="6";
+const RG_NEWV="7";
 const rgOldHeroes=/[?&]oldheroes=1/.test(location.search);
 const rgAltHas=id=>!rgOldHeroes&&/^(assassin|barbarian|bomber|chain|knight|mage|rogue|sniper|valkyrie|golem|plague|kitsune|phoenix|pirate|cactus|thunder|wolf|scorpion|panda|shroom|lizard|treant|celestial|reaper)$/.test(id);
 const rgNewAtk=!/[?&]oldatk=1/.test(location.search),rgNewMap=!/[?&]oldmap=1/.test(location.search),rgMapSet=new Set(["pbarrel","pbridge","pcastle_blue","pcastle_red","pchurch","pcrates","pgate","phome_blue","phome_red","prock","ptower_blue","ptower_red","ptree","pwall","pwell","pwindmill"]);
@@ -7302,7 +7302,7 @@ if(!/[?&]oldroom=1/.test(location.search))try{const st=document.createElement("s
 }catch(e){console.warn("roombtn13",e)}}
 
 ;{/* 13/12: steady 30. When a phone cannot hold 60 frames a second in a match (between 22 and 50), frames used to arrive unevenly (one after 17 ms, the next after 50) which reads as stutter. Now the match runs on an even 30, every frame the same length, at the same picture quality: the quality governor is held while the pace is on so it does not lower the picture to chase 60. Once per match it tries 60 again for 2 seconds and keeps it if the phone manages. Turns off by itself if the phone cannot hold even 30, and always off in menus. ?nopace=1 switches it off */
-if(RGP.on&&!/[?&]nopace=1/.test(location.search))try{
+if(RGP.on&&/[?&]pace=1/.test(location.search))try{
  const raw=window.requestAnimationFrame.bind(window);
  const P=RGP.pace={on:0,open:-1,prev:0,n:0,sum:0,long:0,wait:1,trial:0,tried:0,cool:0,since:0,set:0,last:0};
  window.requestAnimationFrame=cb=>{if(!P.on)return raw(cb);const w=ts=>{if(P.on&&ts!==P.open){if(ts-P.open<29.3){raw(w);return}P.open=ts}cb(ts)};return raw(w)};
@@ -7988,6 +7988,7 @@ const oJn3=Jn;Jn=function(t,e,n){const a=t&&t.hero,f=a&&ATK[a.id];if(!f||z.on||!
  t.aimT=.42;t.aimYaw=Math.atan2(e,n);try{Ta(t.an,a)}catch(err){}let mult=t.powT>0?1.5:1;if(t.stealthT>0){t.stealthT=0;mult*=1.8}
  try{f(t,e,n,a,mult)}catch(err){console.warn("atk",a.id,err)}
  if(s){try{window.__skills&&window.__skills()>=1&&window.__rgFin&&window.__rgFin(t,e,n)}catch(err){}}};
+{let warmed=0;const oRt=rt;rt=function(...A){const r=oRt.apply(this,A);if(!warmed){warmed=1;try{const g=new Je;for(const k in MESH){const m=MESH[k]();m.position.set(ut.position.x,ut.position.y-2,ut.position.z-6);g.add(m)}Ie.add(g);try{wt.compile(Ie,ut)}catch(e){}Ie.remove(g)}catch(e){}}return r}}
 window.__rgATK=ATK;window.__rgCP=CP;window.__rgJn=function(){return Jn.apply(null,arguments)};
 })()}catch(e){console.warn("atk29",e)}
 try{window.__rgScene=Ie}catch(e){}
