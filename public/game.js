@@ -7935,7 +7935,7 @@ window.__rgUL=UL;window.__rgTR=TR;
 
 /* vfx32: sprite VFX engine — one atlas, 2 instanced draw calls (additive + alpha) */
 try{(function(){
-const MAX=RG_DEV&&RG_DEV.tier==="low"?700:1400,Q=RG_DEV&&RG_DEV.tier==="low"?.55:1;
+const NOV=/[?&]novfx=1/.test(location.search);const MAX=RG_DEV&&RG_DEV.tier==="low"?700:1400,Q=RG_DEV&&RG_DEV.tier==="low"?.55:1;
 const tex=new po().load("assets/k/vfx1.webp?v="+RG_NEWV);tex.generateMipmaps=!1;tex.minFilter=1006;tex.magFilter=1006;
 const VS=`attribute vec3 aPos;attribute vec2 aSize;attribute float aRot;attribute vec4 aCol;attribute vec4 aMisc;attribute vec4 aDir;
 varying vec2 vUv;varying vec4 vCol;varying vec3 vMisc;
@@ -7950,12 +7950,12 @@ const FS=`uniform sampler2D map;uniform float uAdd;varying vec2 vUv;varying vec4
 void main(){float cell=vMisc.x;vec2 cc=vec2(mod(cell,4.),floor(cell/4.));vec2 uv=vec2((cc.x+clamp(vUv.x,.02,.98))/4.,1.-(cc.y+1.-clamp(vUv.y,.02,.98))/4.);
 vec4 t=texture2D(map,uv);float v=t.r,n=t.g;float d=vMisc.y;
 float a=v*smoothstep(d-.12,d+.02,n*.8+v*.35);
-if(uAdd>.5){vec3 col=mix(vCol.rgb*1.25,vec3(1.,1.,.95),clamp((v-.6)*2.5,0.,1.)*vMisc.z*.55);float A=a*vCol.a;gl_FragColor=vec4(col*A,A*.88);}
-else{float m=smoothstep(.04,.16,v)*smoothstep(d-.12,d+.02,n*.8+v*.35);vec3 col=vCol.rgb*(.5+.6*v);gl_FragColor=vec4(col,m*vCol.a);}
+if(uAdd>.5){vec3 col=mix(vCol.rgb*1.25,vec3(1.,1.,.95),clamp((v-.6)*2.5,0.,1.)*vMisc.z*.55);float A=clamp(a*vCol.a,0.,1.);gl_FragColor=vec4(clamp(col,0.,1.),A);}
+else{float m=smoothstep(.04,.16,v)*smoothstep(d-.12,d+.02,n*.8+v*.35);vec3 col=vCol.rgb*(.5+.6*v);gl_FragColor=vec4(clamp(col,0.,1.),clamp(m*vCol.a,0.,1.));}
 if(gl_FragColor.a<.003&&dot(gl_FragColor.rgb,vec3(1.))<.01)discard;}`;
 function mk(add){const g=new jt(1,1);const A={};const def=(k,n)=>{A[k]=new bl(new Float32Array(MAX*n),n);A[k].setUsage(35048);g.setAttribute(k,A[k])};
  def("aPos",3);def("aSize",2);def("aRot",1);def("aCol",4);def("aMisc",4);def("aDir",4);
- const m=new Qt({uniforms:{map:{value:tex},uAdd:{value:add?1:0}},vertexShader:VS,fragmentShader:FS,transparent:!0,depthWrite:!1,blending:add?5:1,toneMapped:!1,side:2});if(add){m.blendSrc=201;m.blendDst=205;m.blendSrcAlpha=201;m.blendDstAlpha=205}
+ const m=new Qt({uniforms:{map:{value:tex},uAdd:{value:add?1:0}},vertexShader:VS,fragmentShader:FS,transparent:!0,depthWrite:!1,blending:add?2:1,toneMapped:!1,side:2});
  const me=new Ia(g,m,MAX);me.count=0;me.frustumCulled=!1;me.renderOrder=add?9:8;me.matrixAutoUpdate=!1;return{me,A,P:[]}}
 const L=[mk(1),mk(0)];
 let added=!1;
@@ -7966,7 +7966,7 @@ function P(o){const l=L[o.add===0?1:0];if(l.P.length>=MAX)return null;const p=po
  p.x=o.x;p.y=o.y;p.z=o.z;p.vx=o.vx||0;p.vy=o.vy||0;p.vz=o.vz||0;p.life=o.life==null?.5:o.life;p.age=0;p.s0=o.s0==null?1:o.s0;p.s1=o.s1==null?p.s0:o.s1;p.sx=o.sx||1;p.rot=o.rot||0;p.vr=o.vr||0;
  p.cell=o.cell||0;p.mode=o.mode||0;p.c=C(o.col==null?16777215:o.col);p.a=o.a==null?1:o.a;p.dis=o.dis==null?.55:o.dis;p.hot=o.hot==null?.8:o.hot;p.grav=o.grav||0;p.drag=o.drag||0;p.up=o.up?1:0;
  p.fade=o.fade==null?1:o.fade;p.ease=o.ease||0;p.dx=o.dx||0;p.dz=o.dz||0;p.dy=o.dy||0;p.fol=o.fol||null;p.ox=o.ox||0;p.oy=o.oy||0;p.oz=o.oz||0;p.fin=o.fin||0;p.fy=o.fy||1;l.P.push(p);if(o.solid&&o.add!==0){const h=o.col==null?16777215:o.col,k=o.solid>1?o.solid:.62;const t=Object.assign({},o,{add:0,solid:0,col:((h>>16&255)*k<<16)|((h>>8&255)*k<<8)|((h&255)*k|0),s0:p.s0*1.12,s1:p.s1*1.12,a:(o.a==null?1:o.a)*.95});P(t)}return p}
-function step(dt){if(!added){Ie.add(L[0].me);Ie.add(L[1].me);added=!0}
+function step(dt){if(NOV)return;if(!added){Ie.add(L[0].me);Ie.add(L[1].me);added=!0}
  for(const l of L){const P=l.P,A=l.A;let n=0;const ap=A.aPos.array,as=A.aSize.array,ar=A.aRot.array,ac=A.aCol.array,am=A.aMisc.array,ad=A.aDir.array;
   for(let i=0;i<P.length;i++){const p=P[i];
    if(p.age>p.life||(p.fol&&p.fol.dead)){pool.push(p);continue}
@@ -8004,8 +8004,10 @@ const RV={P,step,Q,_L:L,setMap:k=>{try{Ii(k)}catch(e){}},
 window.RV=RV;
 const oLe=Le;Le=function(t){const r=oLe.apply(this,arguments);try{step(Math.min(t,.05))}catch(e){console.warn("rv",e&&e.message)}return r};window.__step=Le;
 /* warm shader once */
-{let w=0;const oRt=rt;rt=function(...A){const r=oRt.apply(this,A);if(!w){w=1;try{added||(Ie.add(L[0].me),Ie.add(L[1].me),added=!0);P({x:ut.position.x,y:ut.position.y-3,z:ut.position.z-6,life:.05});P({add:0,x:ut.position.x,y:ut.position.y-3,z:ut.position.z-6,life:.05,cell:4});step(0);wt.compile(Ie,ut)}catch(e){}}return r}}
+{let w=0;const oRt=rt;rt=function(...A){const r=oRt.apply(this,A);if(!w&&!NOV){w=1;try{added||(Ie.add(L[0].me),Ie.add(L[1].me),added=!0);P({x:ut.position.x,y:ut.position.y-3,z:ut.position.z-6,life:.05});P({add:0,x:ut.position.x,y:ut.position.y-3,z:ut.position.z-6,life:.05,cell:4});step(0);wt.compile(Ie,ut)}catch(e){}}return r}}
 })()}catch(e){console.warn("vfx32",e)}
+/* on-screen error log: ?dbgerr=1 */
+try{if(/[?&]dbgerr=1/.test(location.search)){try{wt.debug.checkShaderErrors=!0}catch(e){}const d=document.createElement("div");d.style.cssText="position:fixed;left:0;top:0;right:0;max-height:60%;overflow:auto;z-index:99999;background:rgba(0,0,0,.8);color:#ff8;font:11px monospace;white-space:pre-wrap;pointer-events:none;padding:4px";document.body.appendChild(d);const add=(k,a)=>{d.textContent+=k+": "+Array.from(a).map(x=>x&&x.stack?x.stack:String(x)).join(" ").slice(0,600)+"\n"};const oe=console.error,ow=console.warn;console.error=function(){add("E",arguments);oe.apply(console,arguments)};console.warn=function(){add("W",arguments);ow.apply(console,arguments)};window.addEventListener("error",e=>add("X",[e.message+" @"+e.lineno]));add("I",["dbgerr on "+navigator.userAgent])}}catch(e){}
 /* atk29: fully custom basic attacks for every new hero (own projectiles, shapes and hit logic) — v2 visuals on RV sprite engine */
 try{(function(){
 const RV=window.RV,r=RV.rnd;
