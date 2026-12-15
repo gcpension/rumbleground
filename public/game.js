@@ -8019,7 +8019,7 @@ const oLe=Le;Le=function(t){const r=oLe.apply(this,arguments);try{step(Math.min(
 try{if(/[?&]dbgerr=1/.test(location.search)){try{wt.debug.checkShaderErrors=!0}catch(e){}const d=document.createElement("div");d.style.cssText="position:fixed;left:0;top:0;right:0;max-height:60%;overflow:auto;z-index:99999;background:rgba(0,0,0,.8);color:#ff8;font:11px monospace;white-space:pre-wrap;pointer-events:none;padding:4px";document.body.appendChild(d);const add=(k,a)=>{d.textContent+=k+": "+Array.from(a).map(x=>x&&x.stack?x.stack:String(x)).join(" ").slice(0,600)+"\n"};const oe=console.error,ow=console.warn,ol=console.log;console.log=function(){const t=String(arguments[0]);/THREE|Context|WebGL|GL/i.test(t)&&add("L",arguments);ol.apply(console,arguments)};try{wt.domElement.addEventListener("webglcontextlost",()=>add("CTX",["context LOST"]));wt.domElement.addEventListener("webglcontextrestored",()=>add("CTX",["restored"]))}catch(e){}setInterval(()=>{try{const g=wt.getContext();d.dataset.n=(+d.dataset.n||0)+1;if(+d.dataset.n%5==1)add("S",["lost="+g.isContextLost()+" err="+g.getError()+" calls="+JSON.stringify(window.__rgFrame||{})+" dpr="+wt.getPixelRatio()+" cv="+wt.domElement.width+"x"+wt.domElement.height+" vis="+wt.domElement.style.display+"/"+getComputedStyle(wt.domElement).opacity+" rcalls="+wt.info.render.calls+" tris="+wt.info.render.triangles+" tex="+wt.info.memory.textures+" geo="+wt.info.memory.geometries+" mode="+x.mode+" cam="+[ut.position.x,ut.position.y,ut.position.z].map(v=>(+v).toFixed(1))])}catch(e){add("S",[e.message])}},1000);console.error=function(){add("E",arguments);oe.apply(console,arguments)};console.warn=function(){add("W",arguments);ow.apply(console,arguments)};window.addEventListener("error",e=>add("X",[e.message+" @"+e.lineno]));add("I",["dbgerr on "+navigator.userAgent])}}catch(e){}
 /* atk29: fully custom basic attacks for every new hero (own projectiles, shapes and hit logic) — v3 painted VFX (vfx2 atlas) */
 try{(function(){
-const RV=window.RV,r=RV.rnd,S=RV.C,K=RV.K,Q=RV.Q;const V3=new Proxy({},{get:(o,k)=>(...a)=>{try{return window.V3&&window.V3[k](...a)}catch(e){}}});
+const RV=window.RV,r=RV.rnd,S=RV.C,K=RV.K,Q=RV.Q;const V3=new Proxy({},{get:(o,k)=>(...a)=>{try{return window.V3&&window.V3[k](...a)}catch(e){}}});const FB=new Proxy({},{get:(o,k)=>(...a)=>{try{return window.FB&&window.FB[k](...a)}catch(e){}}});
 const D=(d,f)=>Vn(d,()=>{try{f()}catch(e){console.warn("a29",e&&e.message)}});
 const EN=(t,X,Z,rr)=>x.chars.filter(c=>c.alive&&c.team!==t.team&&Math.hypot(c.pos.x-X,c.pos.z-Z)<rr);
 const AL=(t,X,Z,rr)=>x.chars.filter(c=>c.alive&&c.team===t.team&&Math.hypot(c.pos.x-X,c.pos.z-Z)<rr);
@@ -8082,10 +8082,10 @@ cactus:(t,e,n,a,m)=>{for(const y of[-.13,0,.13]){const[E,N]=rot(e,n,y);shoot(t,"
  const[X,Z]=mz(t,e,n);FX.star(X,1.5,Z,1.6,11206570);FX.smoke(X,.4,Z,3,1,.6,{hot:.5,col:14204278});RV.sparks(X,1.5,Z,7392851,5,8,.4,.2);snd(t,"bolt")},
 phoenix:(t,e,n,a,m)=>{for(const y of[-.11,0,.11]){const[E,N]=rot(e,n,y);shoot(t,"feather",E,N,{spd:46,range:a.range,pierce:1,onHit:(p,c)=>{hit(c,a.dmg*.5*m,t,16752688,.7);FX.flames(c.pos.x,.7,c.pos.z,4,.7,1.1,.45)}})}
  const[X,Z]=mz(t,e,n);FX.star(X,1.5,Z,2,16740896);FX.flames(X,1,Z,4,.4,1,.35);FX.ember(X,1.4,Z,5);snd(t,"fire")},
-pirate:(t,e,n,a,m)=>{const boom=(p)=>{const X=p.x,Z=p.z;V3.fireball(X,1.1,Z,1.9);V3.smoke(X,.8,Z,3,1.2,{life:1.4});V3.ring(X,Z,.5,4.6,16752688,.4);V3.debris('rock',X,.8,Z,10,{col:7037776,s0:.25,s1:.55});V3.flash(X,2,Z,16744448,45);RV.sparks(X,1,Z,16764006,12,13,.55,.5,{grav:14,up:3});FX.ember(X,1,Z,6,0,4);shake(t,.24);
+pirate:(t,e,n,a,m)=>{const boom=(p)=>{const X=p.x,Z=p.z;FB.boom(X,.5,Z,4.6);FB.smoke(X,.6,Z,3,2.2,{a:.75});V3.ring(X,Z,.5,4.6,16752688,.4);V3.debris('rock',X,.8,Z,10,{col:7037776,s0:.25,s1:.55});V3.flash(X,2,Z,16744448,45);RV.sparks(X,1,Z,16764006,12,13,.55,.5,{grav:14,up:3});FX.ember(X,1,Z,6,0,4);shake(t,.24);
   for(const c of EN(t,X,Z,2.5))p.hits.has(c)||hit(c,a.dmg*.6*m,t,5963728)};
  shoot(t,"cannon",e,n,{spd:26,range:a.range,onHit:(p,c)=>{hit(c,a.dmg*m,t,5963728)},onEnd:(p)=>boom(p)});
- const[X,Z]=mz(t,e,n,1.3);FX.boom(X,1.6,Z,1.8);FX.smoke(X,1.3,Z,5,1.3,.9,{vx:e*3,vz:n*3});snd(t,"axe",1.3);lunge(t,-e,-n,3);shake(t,.09)},
+ const[X,Z]=mz(t,e,n,1.4);FB.boom(X,1.2,Z,1.7,{solo:1,life:.6});FB.smoke(X,1.2,Z,2,1.2,{a:.6,life:1.1});V3.flash(X,2,Z,16752688,20);snd(t,"axe",1.3);lunge(t,-e,-n,3);shake(t,.09)},
 thunder:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range,.86);let X=c?c.pos.x:t.pos.x+e*a.range,Z=c?c.pos.z:t.pos.z+n*a.range;const sx=t.pos.x+e,sz=t.pos.z+n;
  FX.bolt(sx,1.7,sz,X,1.3,Z,2.2,.2);RV.bolt(sx,1.6,sz,X,1.3,Z,8382463,.8,.16,5);RV.bolt(sx,1.6,sz,X,1.3,Z,16777215,.35,.12,5);
  FX.star(sx,1.7,sz,1.6,8382463);FX.star(X,1.3,Z,3,8382463);FX.bolt(X,7,Z,X,.3,Z,2.6,.16);FX.ring(X,Z,.6,4,.3,8382463);RV.sparks(X,1.3,Z,11197951,10,11,.5,.3);
@@ -8335,3 +8335,47 @@ const oLe=Le;Le=function(t){const rr=oLe.apply(this,arguments);try{step(Math.min
 /* precompile all v3d programs at first match start */
 {let w=0;const oRt=rt;rt=function(...A){const r0=oRt.apply(this,A);if(!w){w=1;try{ensure();const vis=[];ROOT.traverse(o=>{if(o.isMesh){vis.push([o,o.visible]);o.visible=!0}});for(const d of DB)d.m.count=1;try{wt.compile(Ie,ut)}catch(e){}for(const[o,v]of vis)o.visible=v;for(const d of DB)d.m.count=0}catch(e){console.warn("v3dw",e)}}return r0}}
 })()}catch(e){console.warn("v3d37",e)}
+/* fb38: real simulated flipbooks (Unity Labs CC0, Houdini) — explosions, fireballs, flames, smoke; one instanced draw per atlas */
+try{(function(){
+const LOW=RG_DEV&&RG_DEV.tier==="low",MAX=LOW?60:140;
+const DEF={boom:{f:"fbx_boom.webp",c:5,r:5,n:25,add:0},boomd:{f:"fbx_boomd.webp",c:5,r:5,n:25,add:0},fball:{f:"fbx_fball.webp",c:8,r:8,n:64,add:1},flame:{f:"fbx_flame.webp",c:16,r:4,n:64,add:0},smoke:{f:"fbx_smoke.webp",c:8,r:8,n:64,add:0}};
+const VS=`attribute vec3 aPos;attribute vec3 aSRF;attribute vec4 aCol;attribute float aRe;varying vec2 vUv;varying vec4 vCol;varying float vFr,vRe;
+void main(){vUv=uv;vCol=aCol;vFr=aSRF.z;vRe=aRe;vec2 c=position.xy;float s=sin(aSRF.y),co=cos(aSRF.y);vec2 q=vec2(c.x*co-c.y*s,c.x*s+c.y*co)*aSRF.x;
+vec3 R=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),U=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);gl_Position=projectionMatrix*viewMatrix*vec4(aPos+R*q.x+U*q.y,1.);}`;
+const FS=`uniform sampler2D map;uniform vec3 uG;uniform float uAdd;varying vec2 vUv;varying vec4 vCol;varying float vFr,vRe;
+vec4 fr(float i){float c=mod(i,uG.x),r=floor(i/uG.x);vec2 uv=vec2((c+clamp(vUv.x,.004,.996))/uG.x,1.-(r+1.-clamp(vUv.y,.004,.996))/uG.y);return texture2D(map,uv);}
+void main(){float f0=floor(vFr),t=vFr-f0;vec4 a=fr(min(f0,uG.z-1.)),b=fr(min(f0+1.,uG.z-1.));vec4 s=mix(a,b,t);
+vec3 c=s.rgb;float L=max(c.r,max(c.g,c.b));c=mix(c,vCol.rgb*L*1.25,vRe);if(vRe<.01)c*=vCol.rgb;
+if(uAdd>.5){gl_FragColor=vec4(c*vCol.a,1.);}else{gl_FragColor=vec4(c,s.a*vCol.a);}
+if(uAdd<.5&&gl_FragColor.a<.01)discard;
+#include <colorspace_fragment>
+}`;
+const L={};let added=!1;const ROOT=new Je();ROOT.name="fb";
+for(const k in DEF){const d=DEF[k];const tex=new po().load("assets/k/"+d.f+"?v="+RG_NEWV);tex.generateMipmaps=!1;tex.minFilter=1006;tex.magFilter=1006;try{tex.colorSpace="srgb"}catch(e){}
+ const g=new jt(1,1);const A={};const def=(n,s)=>{A[n]=new bl(new Float32Array(MAX*s),s);A[n].setUsage(35048);g.setAttribute(n,A[n])};def("aPos",3);def("aSRF",3);def("aCol",4);def("aRe",1);
+ const m=new Qt({uniforms:{map:{value:tex},uG:{value:new V(d.c,d.r,d.n)},uAdd:{value:d.add}},vertexShader:VS,fragmentShader:FS,transparent:!0,depthWrite:!1,blending:d.add?2:1,toneMapped:!1});
+ if(d.add){m.blending=5;m.blendSrc=201;m.blendDst=201;m.blendSrcAlpha=200;m.blendDstAlpha=201}
+ const me=new Ia(g,m,MAX);me.count=0;me.frustumCulled=!1;me.renderOrder=d.add?11:10;ROOT.add(me);L[k]={d,me,A,P:[]}}
+const C=new Map(),col=h=>{let c=C.get(h);if(!c){c=[(h>>16&255)/255,(h>>8&255)/255,(h&255)/255];C.set(h,c)}return c};
+function emit(k,o){const l=L[k];if(!l)return;if(!added){Ie.add(ROOT);added=!0}if(l.P.length>=MAX)l.P.shift();
+ l.P.push({x:o.x,y:o.y,z:o.z,vx:o.vx||0,vy:o.vy||0,vz:o.vz||0,s0:o.s0||o.s||1,s1:o.s1||o.s0||o.s||1,rot:o.rot==null?Math.random()*6.28:o.rot,vr:o.vr||0,life:o.life==null?1:o.life,age:0,f0:o.f0||0,f1:o.f1==null?l.d.n-1:o.f1,loop:o.loop||0,c:col(o.col==null?16777215:o.col),a:o.a==null?1:o.a,re:o.re||0,drag:o.drag||0,grav:o.grav||0,fin:o.fin||0,fade:o.fade==null?0:o.fade,fol:o.fol||null})}
+function step(dt){if(!added)return;for(const k in L){const l=L[k],P=l.P,A=l.A;let n=0;const ap=A.aPos.array,as=A.aSRF.array,ac=A.aCol.array,ar=A.aRe.array;
+ for(let i=0;i<P.length;i++){const p=P[i];if(p.age>p.life||(p.fol&&p.fol.dead))continue;const f=p.life>0?p.age/p.life:0;
+  if(p.fol){p.x=p.fol.x;p.y=p.fol.y;p.z=p.fol.z}else{if(p.drag){const q=Math.max(0,1-p.drag*dt);p.vx*=q;p.vy*=q;p.vz*=q}p.vy-=p.grav*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt}
+  p.rot+=p.vr*dt;const e=1-(1-f)*(1-f),s=p.s0+(p.s1-p.s0)*e;const fr=p.loop?(p.f0+((p.age*p.loop)%(p.f1-p.f0+1))):p.f0+(p.f1-p.f0)*Math.min(1,f);
+  const al=p.a*(p.fin?Math.min(1,p.age/p.fin):1)*(p.fade?(f<1-p.fade?1:(1-f)/p.fade):1);
+  const j=n++;P[j]=p;ap[j*3]=p.x;ap[j*3+1]=p.y;ap[j*3+2]=p.z;as[j*3]=s;as[j*3+1]=p.rot;as[j*3+2]=fr;ac[j*4]=p.c[0];ac[j*4+1]=p.c[1];ac[j*4+2]=p.c[2];ac[j*4+3]=al;ar[j]=p.re;
+  p.age+=dt;if(p.life===0)p.age=1}
+ P.length=n;l.me.count=n;if(n)for(const q in A){A[q].needsUpdate=!0}}}
+const r=(a,b)=>a+Math.random()*(b-a);
+const FB={emit,
+ /* big fiery explosion with rolling smoke */
+ boom:(X,Y,Z,s,o)=>{o=o||{};emit(o.dark?"boomd":"boom",{x:X,y:Y+s*.25,z:Z,s0:s*.85,s1:s*1.15,life:o.life||1.05,vy:.5,col:o.col,re:o.re||0,rot:r(-.4,.4)});if(!o.solo){emit("boom",{x:X+r(-.3,.3)*s,y:Y+s*.3,z:Z+r(-.3,.3)*s,s0:s*.5,s1:s*.75,life:.8,vy:1,col:o.col,re:o.re||0,f0:2})}},
+ smoke:(X,Y,Z,n,s,o)=>{o=o||{};for(let i=0;i<n;i++){const g=r(0,6.28),v=r(.3,1.2);emit("smoke",{x:X+r(-.3,.3),y:Y+r(0,.4),z:Z+r(-.3,.3),vx:Math.cos(g)*v,vy:r(.4,1.2),vz:Math.sin(g)*v,drag:1,s0:s*r(.6,.9),s1:s*r(1.3,1.8),life:o.life||r(1.4,2),col:o.col,re:o.re||0,a:o.a||.9,fade:.5,fin:.1})}},
+ flame:(X,Y,Z,s,life,o)=>emit("flame",Object.assign({x:X,y:Y+s*.4,z:Z,s0:s,s1:s,life:life||.8,loop:30,f0:0,f1:63,rot:0,fade:.3,fin:.1},o||{})),
+ fireball:(p,s,o)=>emit("fball",Object.assign({fol:p,x:p.x,y:p.y,z:p.z,s0:s,s1:s,life:1e9,loop:40,rot:Math.random()*6},o||{}))
+};
+window.FB=FB;
+const oLe=Le;Le=function(t){const rr=oLe.apply(this,arguments);try{step(Math.min(t,.05))}catch(e){console.warn("fb",e&&e.message)}return rr};window.__step=Le;
+{let w=0;const oRt=rt;rt=function(...A){const r0=oRt.apply(this,A);if(!w){w=1;try{if(!added){Ie.add(ROOT);added=!0}for(const k in L)L[k].me.count=1;try{wt.compile(Ie,ut)}catch(e){}for(const k in L)L[k].me.count=0}catch(e){}}return r0}}
+})()}catch(e){console.warn("fb38",e)}
