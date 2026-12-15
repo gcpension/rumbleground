@@ -8049,22 +8049,15 @@ const mz=(t,e,n,k)=>[t.pos.x+e*(k||1.1),t.pos.z+n*(k||1.1)];
 /* ---- projectiles: sprite visuals emitted each frame ---- */
 const CP=[];
 const VIS={
-needle:(p)=>{S(K.comet,{x:p.x,y:p.y,z:p.z,dx:p.vx,dz:p.vz,mode:2,s0:.55,sx:3.6,life:0,hot:.85,col:10027008+52224});RV.P({x:p.x,y:p.y,z:p.z,cell:0,col:7392851,s0:1.1,life:0,a:.6});
- Math.random()<.5&&S(K.spark,{x:p.x,y:p.y,z:p.z,vy:r(-.3,.5),s0:.4,s1:0,life:.25,rot:r(0,6),hot:1,col:11206570,dis:1})},
-feather:(p)=>{S(K.feather,{add:0,x:p.x,y:p.y,z:p.z,dx:p.vx,dz:p.vz,mode:2,up:1,s0:1.15,sx:1.5,life:0,dis:1});RV.P({x:p.x,y:p.y,z:p.z,cell:0,col:16729600,s0:2.1,life:0,a:.55});
- S(K.flame,{add:0,x:p.x+r(-.15,.15),y:p.y-.1,z:p.z+r(-.15,.15),vy:r(.6,1.6),s0:r(.6,.85),s1:.15,life:r(.2,.32),rot:r(-.3,.3),fade:0,dis:.1});
- Math.random()<.45&&FX.ember(p.x,p.y,p.z,1,16766784,1)},
+needle:(p)=>{S(K.comet,{x:p.x,y:p.y,z:p.z,dx:p.vx,dz:p.vz,mode:2,s0:.55,sx:3.6,life:0,hot:.85,col:10079232});RV.P({x:p.x,y:p.y,z:p.z,cell:0,col:7392851,s0:1.1,life:0,a:.6})},
+feather:(p)=>{S(K.feather,{add:0,x:p.x,y:p.y,z:p.z,dx:p.vx,dz:p.vz,mode:2,up:1,s0:.9,sx:1.5,life:0,dis:1});Math.random()<.5&&FX.ember(p.x,p.y,p.z,1,16766784,1)},
 cannon:(p)=>{RV.P({add:0,x:p.x,y:p.y,z:p.z,cell:0,col:1315860,s0:1.05,life:0,a:1});RV.P({add:0,x:p.x,y:p.y,z:p.z,cell:4,col:2631720,s0:1,life:0,rot:p.age*8,a:1,dis:1});
- S(K.spark,{x:p.x-p.vx*.02,y:p.y+.4,z:p.z-p.vz*.02,s0:.7,life:0,rot:Math.random()*6});
- Math.random()<.7&&S(K.smoke,{add:0,x:p.x,y:p.y,z:p.z,vy:r(.2,.8),s0:.45,s1:1.2,life:r(.45,.75),rot:r(0,6),vr:r(-1,1),ease:1,dis:.15,a:.8})},
-star:(p)=>{S(K.spark,{x:p.x,y:p.y,z:p.z,s0:2.1,life:0,rot:p.age*6});S(K.star,{x:p.x,y:p.y,z:p.z,s0:1.4,life:0,rot:-p.age*9,a:.8});RV.P({x:p.x,y:p.y,z:p.z,cell:0,col:16763904,s0:2.3,life:0,a:.55});
- Math.random()<.85&&S(K.spark,{x:p.x+r(-.3,.3),y:p.y+r(-.3,.3),z:p.z+r(-.3,.3),vy:r(-.3,.6),s0:.55,s1:0,life:r(.35,.6),rot:r(0,6),dis:1,hot:Math.random()<.5?1:0,col:10079487})},
-spore:(p)=>{S(K.orb,{add:0,x:p.x,y:p.y,z:p.z,s0:1.35,life:0,rot:p.age*4,dis:1});RV.P({x:p.x,y:p.y,z:p.z,cell:0,col:12733951,s0:2,life:0,a:.5});
- Math.random()<.6&&S(K.poison,{add:0,x:p.x,y:p.y,z:p.z,vy:r(-.2,.4),s0:.4,s1:.8,life:.45,rot:r(0,6),ease:1,dis:.2,hot:.6,col:13404415,a:.8})},
-flask:(p)=>{S(K.orb,{add:0,x:p.x,y:p.y,z:p.z,s0:1.05,life:0,rot:p.age*14,hot:1,col:10354522,dis:1});RV.P({x:p.x,y:p.y,z:p.z,cell:0,col:7393824,s0:1.6,life:0,a:.65});
- Math.random()<.7&&S(K.poison,{add:0,x:p.x,y:p.y-.1,z:p.z,vy:r(-.6,0),s0:.35,s1:.7,life:.4,rot:r(0,6),ease:1,dis:.2,a:.85})}};
+ S(K.spark,{x:p.x-p.vx*.02,y:p.y+.4,z:p.z-p.vz*.02,s0:.7,life:0,rot:Math.random()*6});Math.random()<.35&&FB.emit("smoke",{x:p.x,y:p.y,z:p.z,vy:.5,s0:.5,s1:1.3,life:.7,a:.55,fade:.6})},
+star:(p)=>{S(K.spark,{x:p.x,y:p.y,z:p.z,s0:1.8,life:0,rot:p.age*6});Math.random()<.85&&S(K.spark,{x:p.x+r(-.3,.3),y:p.y+r(-.3,.3),z:p.z+r(-.3,.3),vy:r(-.3,.6),s0:.5,s1:0,life:r(.35,.6),rot:r(0,6),dis:1,hot:Math.random()<.5?1:0,col:10079487})},
+spore:(p)=>{Math.random()<.5&&FB.emit("smoke",{x:p.x,y:p.y,z:p.z,vy:.2,s0:.4,s1:1,life:.6,re:1,col:10354522,a:.6,fade:.6})},
+flask:(p)=>{Math.random()<.6&&S(K.spark,{x:p.x,y:p.y,z:p.z,vy:r(-.6,0),s0:.4,s1:.05,life:.4,dis:1,hot:1,col:10354522})}};
 function shoot(t,kind,e,n,o){let X=t.pos.x+e*1.1,Z=t.pos.z+n*1.1;jn(X,Z)===2&&(X=t.pos.x,Z=t.pos.z);
- const p=Object.assign({t,k:kind,x:X,z:Z,y:o.y||1.5,age:0,vx:e*(o.spd||30),vz:n*(o.spd||30),vy:o.vy||0,grav:o.grav||0,life:o.life||(o.range||12)/(o.spd||30),r:o.r||.6,hits:new Set,pierce:o.pierce||0,team:t.team},o);CP.push(p);return p}
+ const p=Object.assign({t,k:kind,x:X,z:Z,y:o.y||1.5,age:0,vx:e*(o.spd||30),vz:n*(o.spd||30),vy:o.vy||0,grav:o.grav||0,life:o.life||(o.range||12)/(o.spd||30),r:o.r||.6,hits:new Set,pierce:o.pierce||0,team:t.team},o);CP.push(p);try{o.spawn&&o.spawn(p)}catch(e){}return p}
 function endP(i,landed){const p=CP[i];CP.splice(i,1);p.dead=1;try{p.onEnd&&p.onEnd(p,landed)}catch(e){console.warn("a29e",e&&e.message)}}
 function stepP(dt){if(x.mode!=="play"){while(CP.length)endP(CP.length-1,!1);return}
  for(let i=CP.length-1;i>=0;i--){const p=CP[i];p.life-=dt;p.age+=dt;
@@ -8076,68 +8069,67 @@ function stepP(dt){if(x.mode!=="play"){while(CP.length)endP(CP.length-1,!1);retu
   let gone=!1;for(const c of x.chars){if(!c.alive||c.team===p.team||p.hits.has(c))continue;if(Math.hypot(c.pos.x-p.x,c.pos.z-p.z)<p.r+.75){p.hits.add(c);try{p.onHit&&p.onHit(p,c)}catch(e){}if(p.pierce>0)p.pierce--;else{gone=!0;break}}}
   if(gone){endP(i,!0);continue}if(p.life<=0)endP(i,!1)}}
 const oLe=Le;Le=function(t){let rr=oLe.apply(this,arguments);try{stepP(Math.min(t,.05))}catch(e){}return rr};window.__step=Le;
+/* elemental impact kits (flipbooks + 3D) */
+const KIT={
+ fire:(X,Z,s)=>{FB.boom(X,.4,Z,s*2.4);FB.smoke(X,.5,Z,2,s*1.2,{a:.6});V3.ring(X,Z,.4,s*2.4,16752688,.35);V3.flash(X,2,Z,16744448,30*s);RV.sparks(X,1.1,Z,16764006,8*s,10,.5,.4,{grav:12,up:2})},
+ poison:(X,Z,s)=>{FB.emit("fball",{x:X,y:1.1,z:Z,s0:s*1.2,s1:s*2.6,life:.3,re:1,col:9764728,loop:60});FB.boom(X,.4,Z,s*2.2,{re:1,col:9230402,solo:1,life:.8});FB.smoke(X,.5,Z,3,s*1.5,{re:1,col:7399986,a:.8,life:1.8});V3.ring(X,Z,.4,s*2.3,10354522,.35);V3.flash(X,2,Z,9764728,20*s)},
+ void:(X,Z,s)=>{FB.emit("fball",{x:X,y:1.1,z:Z,s0:s*1.2,s1:s*2.4,life:.3,re:1,col:11032063,loop:60});FB.boom(X,.4,Z,s*2.2,{dark:1,re:1,col:9452799,solo:1,life:.8});FB.smoke(X,.6,Z,3,s*1.4,{re:1,col:4855448,a:.85});V3.ring(X,Z,.4,s*2.2,12611839,.35);V3.flash(X,2,Z,9452799,22*s)},
+ storm:(X,Z,s)=>{V3.bolt(X,9,Z,X,.3,Z,8382463,.9,.2,2);FB.emit("fball",{x:X,y:1.2,z:Z,s0:s*1.2,s1:s*2.6,life:.3,re:1,col:8382463,loop:60});V3.ring(X,Z,.4,s*2.6,8382463,.3);V3.flash(X,3,Z,8382463,40*s);RV.sparks(X,1.2,Z,11197951,10*s,11,.45,.3)},
+ holy:(X,Z,s)=>{FB.emit("fball",{x:X,y:1.2,z:Z,s0:s*1.4,s1:s*2.8,life:.35,re:1,col:16766800,loop:60});FB.boom(X,.4,Z,s*1.8,{re:.7,col:16771200,solo:1,life:.7});V3.dome(X,Z,.4,s*2.4,16773800,.4);V3.flash(X,2,Z,16773800,30*s);for(let k=0;k<6;k++){const g=k/6*6.283;S(K.spark,{x:X,y:1.3,z:Z,vx:Math.cos(g)*7,vz:Math.sin(g)*7,drag:3,s0:1,s1:.1,life:.45,rot:g,vr:8,dis:1})}},
+ ice:(X,Z,s)=>{FB.boom(X,.4,Z,s*1.8,{re:1,col:9496063,solo:1,life:.6});V3.debris("shard",X,.9,Z,Math.round(6*s),{col:12446975,s0:.35,s1:.7,v0:2,v1:6});V3.ring(X,Z,.4,s*2,11197951,.35);V3.flash(X,2,Z,11197951,20*s)},
+ nature:(X,Z,s)=>{V3.spikes(X,Z,Math.round(5+3*s),s*1.6,7031350,.9);V3.debris("leaf",X,.8,Z,Math.round(10*s),{col:7987269,s0:.5,s1:.9,v0:2,v1:6,grav:8,drag:1.2});FB.smoke(X,.4,Z,2,s*1.3,{re:1,col:9132587,a:.7});V3.ring(X,Z,.4,s*2.6,6966336,.4)},
+ sand:(X,Z,s)=>{FB.smoke(X,.4,Z,3,s*1.4,{re:1,col:13414242,a:.8});FB.boom(X,.4,Z,s*1.6,{re:.8,col:16762986,solo:1,life:.6});V3.ring(X,Z,.4,s*2.2,16762986,.3)}};
+window.__rgKIT=KIT;const hitK=(c,d,t,col,kit,s)=>{if(Ct(c,d,t)){const X=c.pos.x,Z=c.pos.z;FX.hitSpark(col,X,1.4,Z,.8);try{kit&&KIT[kit](X,Z,s||.6)}catch(e){}}};
 /* ---- attacks ---- */
 const ATK={
-cactus:(t,e,n,a,m)=>{for(const y of[-.13,0,.13]){const[E,N]=rot(e,n,y);shoot(t,"needle",E,N,{spd:44,range:a.range,onHit:(p,c)=>{hit(c,a.dmg*(y?.55:.65)*m,t,9240426,.6);RV.shards(p.x,1.4,p.z,11206570,3,4,.35,.4,11)}})}
- const[X,Z]=mz(t,e,n);FX.star(X,1.5,Z,1.6,11206570);FX.smoke(X,.4,Z,3,1,.6,{hot:.5,col:14204278});RV.sparks(X,1.5,Z,7392851,5,8,.4,.2);snd(t,"bolt")},
-phoenix:(t,e,n,a,m)=>{for(const y of[-.11,0,.11]){const[E,N]=rot(e,n,y);shoot(t,"feather",E,N,{spd:46,range:a.range,pierce:1,onHit:(p,c)=>{hit(c,a.dmg*.5*m,t,16752688,.7);FX.flames(c.pos.x,.7,c.pos.z,4,.7,1.1,.45)}})}
- const[X,Z]=mz(t,e,n);FX.star(X,1.5,Z,2,16740896);FX.flames(X,1,Z,4,.4,1,.35);FX.ember(X,1.4,Z,5);snd(t,"fire")},
-pirate:(t,e,n,a,m)=>{const boom=(p)=>{const X=p.x,Z=p.z;FB.boom(X,.5,Z,4.6);FB.smoke(X,.6,Z,3,2.2,{a:.75});V3.ring(X,Z,.5,4.6,16752688,.4);V3.debris('rock',X,.8,Z,10,{col:7037776,s0:.25,s1:.55});V3.flash(X,2,Z,16744448,45);RV.sparks(X,1,Z,16764006,12,13,.55,.5,{grav:14,up:3});FX.ember(X,1,Z,6,0,4);shake(t,.24);
+cactus:(t,e,n,a,m)=>{for(const y of[-.13,0,.13]){const[E,N]=rot(e,n,y);shoot(t,"needle",E,N,{spd:44,range:a.range,onHit:(p,c)=>{hitK(c,a.dmg*(y?.55:.65)*m,t,9240426);FB.emit("fball",{x:p.x,y:1.3,z:p.z,s0:.6,s1:1.4,life:.2,re:1,col:9764728,loop:60});FB.smoke(p.x,1,p.z,1,.9,{re:1,col:13414242,a:.6,life:.8})}})}
+ const[X,Z]=mz(t,e,n);FX.star(X,1.5,Z,1.4,11206570);FB.smoke(X,.6,Z,2,1.1,{re:1,col:13414242,a:.6,life:.9});snd(t,"bolt")},
+phoenix:(t,e,n,a,m)=>{for(const y of[-.11,0,.11]){const[E,N]=rot(e,n,y);shoot(t,"feather",E,N,{spd:46,range:a.range,pierce:1,spawn:(p)=>{FB.fireball(p,1.1);V3.trail(p,16740896,.55,{edge:16729088,len:8})},onHit:(p,c)=>{hitK(c,a.dmg*.5*m,t,16752688);FB.emit("boom",{x:c.pos.x,y:1,z:c.pos.z,s0:1.4,s1:2,life:.6,f0:1})}})}
+ const[X,Z]=mz(t,e,n);FB.emit("fball",{x:X,y:1.5,z:Z,s0:1,s1:2,life:.2,loop:60});FB.flame(X,.3,Z,1.4,.5);snd(t,"fire")},
+pirate:(t,e,n,a,m)=>{const boom=(p)=>{const X=p.x,Z=p.z;FB.boom(X,.5,Z,4.8);FB.smoke(X,.6,Z,3,2.2,{a:.75});V3.ring(X,Z,.5,4.8,16752688,.4);V3.dome(X,Z,.4,3.4,16752688,.3,.6);V3.debris('rock',X,.8,Z,12,{col:7037776,s0:.25,s1:.6});V3.flash(X,2,Z,16744448,50);RV.sparks(X,1,Z,16764006,14,13,.55,.5,{grav:14,up:3});shake(t,.24);
   for(const c of EN(t,X,Z,2.5))p.hits.has(c)||hit(c,a.dmg*.6*m,t,5963728)};
  shoot(t,"cannon",e,n,{spd:26,range:a.range,onHit:(p,c)=>{hit(c,a.dmg*m,t,5963728)},onEnd:(p)=>boom(p)});
- const[X,Z]=mz(t,e,n,1.4);FB.boom(X,1.2,Z,1.7,{solo:1,life:.6});FB.smoke(X,1.2,Z,2,1.2,{a:.6,life:1.1});V3.flash(X,2,Z,16752688,20);snd(t,"axe",1.3);lunge(t,-e,-n,3);shake(t,.09)},
+ const[X,Z]=mz(t,e,n,1.4);FB.boom(X,1.2,Z,1.8,{solo:1,life:.6});FB.smoke(X,1.2,Z,2,1.2,{a:.6,life:1.1});V3.flash(X,2,Z,16752688,20);snd(t,"axe",1.3);lunge(t,-e,-n,3);shake(t,.09)},
 thunder:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range,.86);let X=c?c.pos.x:t.pos.x+e*a.range,Z=c?c.pos.z:t.pos.z+n*a.range;const sx=t.pos.x+e,sz=t.pos.z+n;
- FX.bolt(sx,1.7,sz,X,1.3,Z,2.2,.2);RV.bolt(sx,1.6,sz,X,1.3,Z,8382463,.8,.16,5);RV.bolt(sx,1.6,sz,X,1.3,Z,16777215,.35,.12,5);
- FX.star(sx,1.7,sz,1.6,8382463);FX.star(X,1.3,Z,3,8382463);FX.bolt(X,7,Z,X,.3,Z,2.6,.16);FX.ring(X,Z,.6,4,.3,8382463);RV.sparks(X,1.3,Z,11197951,10,11,.5,.3);
- c&&hit(c,a.dmg*m,t,8382463);snd(t,"bolt",1.2)},
-celestial:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range+2,.6);shoot(t,"star",e,n,{spd:26,range:a.range+3,home:c,turn:5,onHit:(p,q)=>{hit(q,a.dmg*m,t,16773800,1.1);FX.rune(p.x,p.z,4,.7,0,3);FX.ring(p.x,p.z,.6,4.5,.35);
-  for(let k=0;k<6;k++){const g=k/6*6.283;S(K.spark,{x:p.x,y:1.4,z:p.z,vx:Math.cos(g)*7,vz:Math.sin(g)*7,drag:3,s0:1.2,s1:.1,life:.45,rot:g,vr:8,dis:1})}}});
- const[X,Z]=mz(t,e,n);FX.star(X,1.6,Z,2.2,16773800);FX.rune(t.pos.x,t.pos.z,3,.5,0,-4);snd(t,"fire",.8)},
+ V3.bolt(sx,1.6,sz,X,1.3,Z,8382463,.9,.2,2);V3.bolt(sx,1.6,sz,X,1.3,Z,11197951,.45,.14,0);FB.emit("fball",{x:sx,y:1.6,z:sz,s0:.8,s1:1.6,life:.2,re:1,col:8382463,loop:60});
+ KIT.storm(X,Z,.9);c&&hit(c,a.dmg*m,t,8382463);snd(t,"bolt",1.2)},
+celestial:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range+2,.6);shoot(t,"star",e,n,{spd:26,range:a.range+3,home:c,turn:5,spawn:(p)=>{FB.fireball(p,1.4,{re:1,col:16766800});V3.trail(p,16773800,.7,{edge:16756768,len:12})},onHit:(p,q)=>{hit(q,a.dmg*m,t,16773800,1.1);KIT.holy(p.x,p.z,1)}});
+ const[X,Z]=mz(t,e,n);FB.emit("fball",{x:X,y:1.6,z:Z,s0:1,s1:2,life:.22,re:1,col:16766800,loop:60});V3.ring(t.pos.x,t.pos.z,.4,2.4,16773800,.3);snd(t,"fire",.8)},
 shroom:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range,.7);let X=c?c.pos.x:t.pos.x+e*a.range*.8,Z=c?c.pos.z:t.pos.z+n*a.range*.8;const d=Math.hypot(X-t.pos.x,Z-t.pos.z)||1,T0=.62;
- shoot(t,"spore",(X-t.pos.x)/d,(Z-t.pos.z)/d,{spd:d/T0,y:1.8,vy:6.5,grav:2*(1.45+6.5*T0)/(T0*T0),life:T0,onEnd:(p)=>{const PX=p.x,PZ=p.z;
-  FX.star(PX,.9,PZ,3,13404415);FX.rune(PX,PZ,5.2,2.8,10354522,1.1);
-  for(let i=0;i<Math.round(5*Q);i++){const g=r(0,6.28),rr=r(0,1.6);S(K.poison,{add:0,x:PX+Math.cos(g)*rr,y:.5,z:PZ+Math.sin(g)*rr,vy:r(.1,.4),s0:r(1.2,1.6),s1:r(2,2.6),life:r(2.2,2.8),rot:r(0,6),vr:r(-.4,.4),ease:1,fade:1,dis:.55,fin:.25,a:.85,hot:i%2?.6:0,col:13404415})}
+ shoot(t,"spore",(X-t.pos.x)/d,(Z-t.pos.z)/d,{spd:d/T0,y:1.8,vy:6.5,grav:2*(1.45+6.5*T0)/(T0*T0),life:T0,spawn:(p)=>{FB.fireball(p,1.1,{re:1,col:12733951});V3.orb(p,15138815,12733951,6995928,.35,{d:.4})},onEnd:(p)=>{const PX=p.x,PZ=p.z;
+  KIT.poison(PX,PZ,1.1);for(let i=0;i<4;i++){const g=i/4*6.283;FB.emit("smoke",{x:PX+Math.cos(g)*1.2,y:.5,z:PZ+Math.sin(g)*1.2,vy:.15,s0:2,s1:3,life:2.8,re:1,col:i%2?12733951:7399986,a:.65,fin:.3,fade:.4})}
   for(const q of EN(t,PX,PZ,2.4))hit(q,a.dmg*.6*m,t,6995928,.6);
-  for(let k=1;k<=5;k++)D(k*.5,()=>{if(x.over)return;for(let i=0;i<Math.round(4*Q);i++)S(K.orb,{x:PX+r(-2,2),y:.3,z:PZ+r(-2,2),vy:r(1,2.2),s0:.55,s1:.1,life:r(.6,1),fade:2,dis:1});FX.ring(PX,PZ,3.6,4.8,.4,9764728);
-   for(const q of EN(t,PX,PZ,2.4))hit(q,a.dmg*.12*m,t,6995928,.35);for(const q of AL(t,PX,PZ,2.4))q.hp=Math.min(q.hero.hp,q.hp+q.hero.hp*.015)})}});
- const[MX,MZ]=mz(t,e,n,.8);S(K.poison,{add:0,x:MX,y:1.6,z:MZ,s0:.6,s1:1.4,life:.45,rot:r(0,6),ease:1,dis:.2,hot:.6,col:13404415});snd(t,"axe",.8)},
+  for(let k=1;k<=5;k++)D(k*.5,()=>{if(x.over)return;V3.ring(PX,PZ,1.8,2.6,9764728,.4);for(let i=0;i<Math.round(3*Q);i++)S(K.spark,{x:PX+r(-2,2),y:.3,z:PZ+r(-2,2),vy:r(1,2.2),s0:.5,s1:.1,life:r(.6,1),fade:2,dis:1,hot:1,col:12733951});
+   for(const q of EN(t,PX,PZ,2.4))hit(q,a.dmg*.12*m,t,6995928,.35);for(const q of AL(t,PX,PZ,2.4))q.hp=Math.min(q.hero.hp,q.hp+q.hero.hp*.015)})}});snd(t,"axe",.8)},
 plague:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range,.7);let X=c?c.pos.x:t.pos.x+e*a.range*.8,Z=c?c.pos.z:t.pos.z+n*a.range*.8;const d=Math.hypot(X-t.pos.x,Z-t.pos.z)||1,T0=.45;
- shoot(t,"flask",(X-t.pos.x)/d,(Z-t.pos.z)/d,{spd:d/T0,y:1.8,vy:4.5,grav:2*(1.45+4.5*T0)/(T0*T0),life:T0,onEnd:(p)=>{const PX=p.x,PZ=p.z;
-  FX.star(PX,.9,PZ,3.2,10354522);RV.shards(PX,.9,PZ,13434828,7,7,.55,.6,26,{grav:18,hot:.8,col:13434828});
-  for(let i=0;i<Math.round(6*Q);i++){const g=r(0,6.28),v=r(1,3);S(K.poison,{add:0,x:PX,y:.5,z:PZ,vx:Math.cos(g)*v,vy:r(.3,1),vz:Math.sin(g)*v,drag:2.5,s0:r(.9,1.2),s1:r(1.8,2.4),life:r(1,1.4),rot:r(0,6),ease:1,fade:1,dis:.4,a:.9})}
-  RV.P({x:PX,y:.13,z:PZ,mode:1,cell:13,col:7393824,s0:2,s1:6,life:.9,vr:5,ease:1,fade:1,dis:.4,hot:.5});FX.ring(PX,PZ,1,6,.35,10354522);
+ shoot(t,"flask",(X-t.pos.x)/d,(Z-t.pos.z)/d,{spd:d/T0,y:1.8,vy:4.5,grav:2*(1.45+4.5*T0)/(T0*T0),life:T0,spawn:(p)=>{V3.orb(p,14745560,10354522,3843104,.38,{d:.25,spin:6})},onEnd:(p)=>{const PX=p.x,PZ=p.z;
+  KIT.poison(PX,PZ,1.3);V3.debris("shard",PX,.9,PZ,8,{col:12446890,s0:.3,s1:.6,v0:3,v1:7});
   for(const q of EN(t,p.x,p.z,3))hit(q,a.dmg*.85*m,t,10354522)}});snd(t,"axe",.8)},
 wolf:(t,e,n,a,m)=>{lunge(t,e,n,5);D(.07,()=>{if(!t.alive)return;const R=a.range+.9,X=t.pos.x+e*R*.6,Z=t.pos.z+n*R*.6;
- S(K.claw,{x:X,y:1.5,z:Z,s0:2.4,s1:3.4,rot:r(-.4,.4),life:.32,ease:1,fade:1,dis:.35});S(K.claw,{add:0,x:X,y:1.45,z:Z,s0:2.5,s1:3.5,rot:r(-.4,.4),life:.26,ease:1,fade:2,dis:.5,a:.6});
- V3.slash(t.pos.x,1.3,t.pos.z,e,n,R*.9,13410047,7350271,.28,.5);FX.smoke(X,.6,Z,3,1.2,.5,{hot:1,col:3416120});S(K.wisp,{add:0,x:X,y:1,z:Z,vy:2.5,s0:1.2,s1:.4,life:.5,fade:0,dis:.2});
- for(const c of cone(t,e,n,R,.45))hit(c,a.dmg*m,t,12611839,.9,(hx,hz)=>S(K.claw,{x:hx,y:1.5,z:hz,s0:1.4,s1:2,rot:r(-1,1),life:.2,ease:1,fade:2,dis:.5}))});snd(t,"sword")},
+ V3.slash(t.pos.x,1.3,t.pos.z,e,n,R*.9,13410047,7350271,.28,.5);V3.slash(t.pos.x,1.5,t.pos.z,e,n,R*.75,16777215,9452799,.22,-.6,1);
+ FB.smoke(X,.6,Z,2,1.3,{re:1,col:3416120,a:.7,life:1});
+ for(const c of cone(t,e,n,R,.45))hitK(c,a.dmg*m,t,12611839,"void",.45)});snd(t,"sword")},
 lizard:(t,e,n,a,m)=>{D(.05,()=>{if(!t.alive)return;const L=a.range+2.6,sx=t.pos.x+e*.6,sz=t.pos.z+n*.6,X=t.pos.x+e*L,Z=t.pos.z+n*L;
- RV.streak(sx,1.4,sz,X,1.4,Z,16726586,1.6,.32);S(K.comet,{x:(sx+X)/2,y:1.45,z:(sz+Z)/2,dx:X-sx,dz:Z-sz,mode:2,s0:1.3,s1:.4,sx:L/1.3,life:.22,fade:2,dis:.5,hot:1,col:16758725});
- V3.slash(X-e*1.6,1.4,Z-n*1.6,e,n,2.2,16758725,16726586,.3,.4);FX.star(X,1.4,Z,2.4,16734794);
- for(let k=0;k<Math.round(9*Q);k++){const f=Math.random();S(K.petal,{add:0,x:sx+(X-sx)*f,y:1.4+r(-.3,.5),z:sz+(Z-sz)*f,vx:r(-1.2,1.2),vy:r(-.3,1),vz:r(-1.2,1.2),s0:.55,s1:.4,rot:r(0,6),vr:r(-6,6),life:r(.7,1.2),fade:1,dis:.7,grav:1.2})}
- for(const c of x.chars){if(!c.alive||c.team===t.team)continue;let u=c.pos.x-t.pos.x,h=c.pos.z-t.pos.z,k=u*e+h*n;if(k>-.3&&k<L+.6&&Math.abs(u*n-h*e)<1.1)hit(c,a.dmg*m,t,16734794)}});snd(t,"sword",1.1)},
-panda:(t,e,n,a,m)=>{lunge(t,e,n,3);for(let k=1;k<=3;k++)D(k*.05,()=>{if(!t.alive)return;let X=t.pos.x+e*k*1.3,Z=t.pos.z+n*k*1.3;FX.ring(X,Z,.6,1.8+k*1,.3,0);FX.star(X,1.3,Z,1.4+k*.5,16765024)});
- D(.1,()=>{if(!t.alive)return;const X=t.pos.x+e*3.2,Z=t.pos.z+n*3.2;FX.rune(X,Z,3.6,.6,16765024,3);FX.smoke(X,.3,Z,4,1.1,.6);for(const c of cone(t,e,n,a.range+1.8,.5))hit(c,a.dmg*1.2*m,t,16765024,1)});snd(t,"axe")},
+ V3.bolt(sx,1.4,sz,X,1.4,Z,16726586,1.2,.25,0);S(K.comet,{x:(sx+X)/2,y:1.45,z:(sz+Z)/2,dx:X-sx,dz:Z-sz,mode:2,s0:1.1,s1:.3,sx:L/1.1,life:.22,fade:2,dis:.5,hot:1,col:16758725});
+ V3.slash(X-e*1.6,1.4,Z-n*1.6,e,n,2.2,16758725,16726586,.3,.4);V3.flash(X,2,Z,16726586,20);
+ for(let k=0;k<Math.round(9*Q);k++){const f=Math.random();S(K.petal,{add:0,x:sx+(X-sx)*f,y:1.4+r(-.3,.5),z:sz+(Z-sz)*f,vx:r(-1.2,1.2),vy:r(-.3,1),vz:r(-1.2,1.2),s0:.5,s1:.35,rot:r(0,6),vr:r(-6,6),life:r(.7,1.2),fade:1,dis:.7,grav:1.2})}
+ for(const c of x.chars){if(!c.alive||c.team===t.team)continue;let u=c.pos.x-t.pos.x,h=c.pos.z-t.pos.z,k=u*e+h*n;if(k>-.3&&k<L+.6&&Math.abs(u*n-h*e)<1.1)hitK(c,a.dmg*m,t,16734794)}});snd(t,"sword",1.1)},
+panda:(t,e,n,a,m)=>{lunge(t,e,n,3);for(let k=1;k<=3;k++)D(k*.05,()=>{if(!t.alive)return;let X=t.pos.x+e*k*1.3,Z=t.pos.z+n*k*1.3;V3.dome(X,Z,.3,.8+k*.5,16765024,.28,.8);V3.ring(X,Z,.3,1.2+k*.6,16765024,.28);FX.star(X,1.3,Z,1.2+k*.4,16765024)});
+ D(.1,()=>{if(!t.alive)return;const X=t.pos.x+e*3.2,Z=t.pos.z+n*3.2;FB.smoke(X,.3,Z,2,1.4,{re:1,col:15654328,a:.6});V3.flash(X,2,Z,16765024,25);for(const c of cone(t,e,n,a.range+1.8,.5))hitK(c,a.dmg*1.2*m,t,16765024,"holy",.5)});snd(t,"axe")},
 scorpion:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range+1.8,.5);let X=c?c.pos.x:t.pos.x+e*(a.range+1),Z=c?c.pos.z:t.pos.z+n*(a.range+1);D(.08,()=>{if(!t.alive)return;const x0=t.pos.x,z0=t.pos.z;let px=x0,py=1.4,pz=z0;
- for(let k=1;k<=6;k++){const f=k/6,qx=x0+(X-x0)*f,qz=z0+(Z-z0)*f,qy=1.4+Math.sin(f*Math.PI)*2.6-(f>.5?(f-.5)*.4:0);RV.streak(px,py,pz,qx,qy,qz,16762986,.7,.22,{dis:.2});px=qx;py=qy;pz=qz}
- FX.star(X,1.2,Z,2.6,10354522);S(K.poison,{add:0,x:X,y:.7,z:Z,s0:1,s1:2.4,life:.7,rot:r(0,6),ease:1,fade:1,dis:.4,a:.9});FX.smoke(X,.3,Z,3,1,.5,{hot:.6,col:14204278});
- c&&c.alive&&hit(c,a.dmg*m,t,16762986)});snd(t,"sword",.9)},
-treant:(t,e,n,a,m)=>{D(.1,()=>{if(!t.alive)return;const X=t.pos.x+e*1.9,Z=t.pos.z+n*1.9;FX.rune(X,Z,5.6,.9,8048736,.8);FX.ring(X,Z,.8,5.6,.4,6966336);FX.smoke(X,.3,Z,5,1.4,.8,{hot:.7,col:9132587});
- for(let k=0;k<Math.round(12*Q);k++){const g=r(0,6.28),v=r(3,7);S(K.leaf,{add:0,x:X,y:.8,z:Z,vx:Math.cos(g)*v,vy:r(3,6),vz:Math.sin(g)*v,grav:9,drag:1.5,s0:.75,s1:.55,rot:r(0,6),vr:r(-9,9),life:r(.6,1),fade:1,dis:.6})}
- for(let k=0;k<5;k++){const g=k/5*6.283,px=X+Math.cos(g)*1.4,pz=Z+Math.sin(g)*1.4;RV.streak(px,0,pz,px,2.2,pz,8048736,.6,.35,{dis:.2,s1:.4})}
- shake(t,.12);for(const c of EN(t,X,Z,2.6))hit(c,a.dmg*1.2*m,t,8048736,1)});snd(t,"axe",1.1)},
-golem:(t,e,n,a,m)=>{lunge(t,e,n,3);D(.09,()=>{if(!t.alive)return;const X=t.pos.x+e*1.8,Z=t.pos.z+n*1.8;V3.fireball(X,1,Z,1.3);V3.debris('rock',X,.8,Z,8,{col:9131600,s0:.3,s1:.6});V3.flash(X,2,Z,16739360,30);
- RV.shards(X,1,Z,9131600,6,7,.6,.7,26,{grav:20,hot:1,col:9131600});FX.smoke(X,.3,Z,5,1.4,.8,{hot:.6,col:10061943});FX.ring(X,Z,.8,4.4,.3,16739360);shake(t,.11);
+ const pts=[];for(let k=0;k<=8;k++){const f=k/8;pts.push([x0+(X-x0)*f,1.4+Math.sin(f*Math.PI)*2.6,z0+(Z-z0)*f])}for(let k=1;k<pts.length;k++)V3.bolt(pts[k-1][0],pts[k-1][1],pts[k-1][2],pts[k][0],pts[k][1],pts[k][2],16762986,.5,.22,0);
+ KIT.poison(X,Z,.8);KIT.sand(X,Z,.6);c&&c.alive&&hit(c,a.dmg*m,t,16762986)});snd(t,"sword",.9)},
+treant:(t,e,n,a,m)=>{D(.1,()=>{if(!t.alive)return;const X=t.pos.x+e*1.9,Z=t.pos.z+n*1.9;KIT.nature(X,Z,1.1);shake(t,.12);for(const c of EN(t,X,Z,2.6))hit(c,a.dmg*1.2*m,t,8048736,1)});snd(t,"axe",1.1)},
+golem:(t,e,n,a,m)=>{lunge(t,e,n,3);D(.09,()=>{if(!t.alive)return;const X=t.pos.x+e*1.8,Z=t.pos.z+n*1.8;FB.boom(X,.3,Z,3.2);V3.debris('rock',X,.8,Z,10,{col:9131600,s0:.3,s1:.65});V3.ring(X,Z,.5,3.6,16739360,.3);V3.flash(X,2,Z,16739360,35);shake(t,.11);
  for(const c of cone(t,e,n,a.range+.7,.4))hit(c,a.dmg*m,t,16739360,1)});snd(t,"axe",1.2)},
 kitsune:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range+2.6,.55);if(c){let d=c.pos.distanceTo(t.pos);if(d>a.range){let u=(c.pos.x-t.pos.x)/d,h=(c.pos.z-t.pos.z)/d,ox=t.pos.x,oz=t.pos.z;if(tp(t,c.pos.x-u*1.2,c.pos.z-h*1.2)){
-  for(let g=0;g<6;g++){const f=g/6;S(K.wisp,{add:0,x:ox+(t.pos.x-ox)*f,y:1,z:oz+(t.pos.z-oz)*f,vy:r(1,2.5),s0:1.2,s1:.3,life:r(.35,.6),fade:0,dis:.15,hot:1,col:5622015})}FX.star(ox,1.3,oz,2,8378111)}e=u;n=h}}
+  for(let g=0;g<5;g++){const f=g/5;FB.flame(ox+(t.pos.x-ox)*f,0,oz+(t.pos.z-oz)*f,1.3,.5,{re:1,col:5622015})}V3.bolt(ox,1.2,oz,t.pos.x,1.2,t.pos.z,8378111,.6,.2,0)}e=u;n=h}}
  D(.04,()=>{if(!t.alive)return;const R=a.range+.8;V3.slash(t.pos.x,1.35,t.pos.z,e,n,R,10479871,3825407,.32,.3);V3.slash(t.pos.x,1.5,t.pos.z,e,n,R*.8,16777215,8378111,.26,-.35,1);
-  for(let i=0;i<3;i++)S(K.wisp,{add:0,x:t.pos.x+e*R*.8+r(-.6,.6),y:1,z:t.pos.z+n*R*.8+r(-.6,.6),vy:r(1.5,2.5),s0:1,s1:.3,life:r(.35,.5),fade:0,dis:.15,hot:1,col:5622015});
-  for(const q of cone(t,e,n,a.range+.6,.4))hit(q,a.dmg*m,t,8378111)});snd(t,"sword")},
+  for(let i=0;i<3;i++)FB.flame(t.pos.x+e*R*.8+r(-.7,.7),0,t.pos.z+n*R*.8+r(-.7,.7),1.2,.6,{re:1,col:5622015});
+  for(const q of cone(t,e,n,a.range+.6,.4))hitK(q,a.dmg*m,t,8378111)});snd(t,"sword")},
 reaper:(t,e,n,a,m)=>{D(.1,()=>{if(!t.alive)return;const R=a.range+1.3;V3.slash(t.pos.x,1.35,t.pos.z,e,n,R*1.05,13410047,6299840,.4,.2);V3.slash(t.pos.x,1.5,t.pos.z,e,n,R*.75,16777215,9452799,.3,-.3,1);
- FX.smoke(t.pos.x+e*R*.6,.6,t.pos.z+n*R*.6,5,R*.6,.8,{hot:1,col:3807352});
- for(let g=0;g<Math.round(7*Q);g++){const yw=Math.atan2(e,n)+(g-3)*.4,px=t.pos.x+Math.sin(yw)*R*.8,pz=t.pos.z+Math.cos(yw)*R*.8;S(K.wisp,{add:0,x:px,y:1,z:pz,vy:r(2,3.5),s0:1.1,s1:.3,life:r(.45,.75),fade:0,dis:.15})}
- for(const c of cone(t,e,n,a.range+1,-.35))hit(c,a.dmg*.9*m,t,9452799)});snd(t,"sword",1.2)}};
+ FB.smoke(t.pos.x+e*R*.6,.6,t.pos.z+n*R*.6,3,R*.6,{re:1,col:4855448,a:.8});for(let g=0;g<3;g++){const yw=Math.atan2(e,n)+(g-1)*.6;FB.flame(t.pos.x+Math.sin(yw)*R*.8,0,t.pos.z+Math.cos(yw)*R*.8,1.3,.6,{re:1,col:9452799})}
+ for(const c of cone(t,e,n,a.range+1,-.35))hitK(c,a.dmg*.9*m,t,9452799,"void",.4)});snd(t,"sword",1.2)}};
 const oJn3=Jn;Jn=function(t,e,n){const a=t&&t.hero,f=a&&ATK[a.id];if(!f||z.on||!t||t.net||t.ball||ze.drib===t)return oJn3.apply(this,arguments);
  if(t.stunT>0||t.busyT>0)return;let i=Math.hypot(e,n)||1;e/=i;n/=i;t.revT=.9;
  if(t.ammo<1){t.isPlayer&&!x.auto&&t.fireCd<=0&&(t.fireCd=.25,Pn(fe.set(t.pos.x,3.9,t.pos.z),"Reloading","#ffd27a"));return}t.ammo-=1;
@@ -8147,14 +8139,14 @@ const oJn3=Jn;Jn=function(t,e,n){const a=t&&t.hero,f=a&&ATK[a.id];if(!f||z.on||!
  if(s){try{window.__skills&&window.__skills()>=1&&window.__rgFin&&window.__rgFin(t,e,n)}catch(err){}}};
 /* ---- original heroes: themed muzzle + impact layers on top of their base attacks ---- */
 const OLD={
- knight:{m:(X,Z,e,n)=>{V3.slash(X-e*1.1,1.3,Z-n*1.1,e,n,3.3,16766720,15354880,.34,.3)},h:(X,Z)=>{FX.bolt(X,3.5,Z,X,.5,Z,1.6,.14);FX.star(X,1.4,Z,2,16772778)}},
- rogue:{m:(X,Z)=>{FX.star(X,1.5,Z,1.2,10930943)},h:(X,Z)=>{RV.shards(X,1.3,Z,11197951,4,5,.55,.5,26);FX.ring(X,Z,.4,2.6,.3,11197951)}},
- barbarian:{m:(X,Z)=>{FX.smoke(X,.4,Z,2,1,.5)},h:(X,Z)=>{FX.star(X,1.3,Z,2.6,16757808);FX.smoke(X,.4,Z,3,1.2,.6)}},
- mage:{m:(X,Z)=>{FX.star(X,1.5,Z,1.4,16740896)},h:(X,Z)=>{V3.fireball(X,1.1,Z,1.2);V3.smoke(X,.8,Z,2,.9,{life:1.1});V3.flash(X,2,Z,16744448,30)}},
- assassin:{m:(X,Z)=>{S(K.wisp,{add:0,x:X,y:1.1,z:Z,vy:2,s0:1,s1:.3,life:.4,fade:0,dis:.15})},h:(X,Z)=>{S(K.claw,{x:X,y:1.5,z:Z,s0:1.6,s1:2.4,rot:r(-.6,.6),life:.24,ease:1,fade:1,dis:.4})}},
- bomber:{m:(X,Z)=>{FX.smoke(X,1.2,Z,3,1,.6)},h:(X,Z)=>{V3.fireball(X,1,Z,1.6);V3.smoke(X,.8,Z,3,1.1,{life:1.3});V3.debris('rock',X,.8,Z,8,{col:7037776,s0:.25,s1:.5});V3.flash(X,2,Z,16744448,40)}},
- sniper:{m:(X,Z,e,n)=>{S(K.comet,{x:X+e*4,y:1.5,z:Z+n*4,dx:e,dz:n,mode:2,s0:.9,s1:.3,sx:9,life:.16,fade:2,dis:.5});FX.star(X,1.5,Z,1.8,16777215)},h:(X,Z)=>{FX.star(X,1.4,Z,3,16772778);RV.sparks(X,1.4,Z,16772778,8,10,.5,.3)}},
- chain:{m:(X,Z)=>{FX.star(X,1.5,Z,1.2,8382463)},h:(X,Z)=>{FX.bolt(X,1.4,Z,X+r(-2,2),1.3,Z+r(-2,2),1.6,.16);FX.star(X,1.4,Z,1.8,8382463)}}};
+ knight:{m:(X,Z,e,n)=>{V3.slash(X-e*1.1,1.3,Z-n*1.1,e,n,3.3,16766720,15354880,.34,.3)},h:(X,Z)=>{V3.bolt(X,4,Z,X,.4,Z,16772778,.6,.15,0);FX.star(X,1.4,Z,1.8,16772778)}},
+ rogue:{m:(X,Z)=>{FX.star(X,1.5,Z,1.2,10930943)},h:(X,Z)=>{KIT.ice(X,Z,.6)}},
+ barbarian:{m:(X,Z)=>{FB.smoke(X,.4,Z,1,1.2,{a:.5,life:.8})},h:(X,Z)=>{FX.star(X,1.3,Z,2.2,16757808);FB.smoke(X,.4,Z,2,1.3,{re:1,col:11184810,a:.6,life:1});V3.debris('rock',X,.6,Z,4,{col:8421504,s0:.2,s1:.4})}},
+ mage:{m:(X,Z)=>{FB.emit("fball",{x:X,y:1.5,z:Z,s0:.8,s1:1.6,life:.2,loop:60})},h:(X,Z)=>{FB.boom(X,.4,Z,2.4);FB.smoke(X,.5,Z,2,1.2,{a:.6});V3.flash(X,2,Z,16744448,30)}},
+ assassin:{m:(X,Z,e,n)=>{V3.slash(X-e*1.1,1.3,Z-n*1.1,e,n,2.4,13410047,7350271,.24,.6)},h:(X,Z)=>{FB.smoke(X,.6,Z,1,1.1,{re:1,col:4855448,a:.7,life:.9})}},
+ bomber:{m:(X,Z)=>{FB.smoke(X,1.2,Z,1,1,{a:.5,life:.8})},h:(X,Z)=>{FB.boom(X,.4,Z,3.4);FB.smoke(X,.5,Z,3,1.8,{a:.75});V3.debris('rock',X,.8,Z,8,{col:7037776,s0:.25,s1:.5});V3.ring(X,Z,.5,3.6,16752688,.35);V3.flash(X,2,Z,16744448,40)}},
+ sniper:{m:(X,Z,e,n)=>{V3.bolt(X,1.5,Z,X+e*14,1.5,Z+n*14,16777215,.35,.12,0);FX.star(X,1.5,Z,1.8,16777215)},h:(X,Z)=>{FX.star(X,1.4,Z,2.6,16772778);RV.sparks(X,1.4,Z,16772778,8,10,.5,.3)}},
+ chain:{m:(X,Z)=>{FX.star(X,1.5,Z,1.2,8382463)},h:(X,Z)=>{V3.bolt(X,1.4,Z,X+r(-2.5,2.5),1.3,Z+r(-2.5,2.5),8382463,.6,.18,1);FX.star(X,1.4,Z,1.6,8382463)}}};
 const oJn4=Jn;Jn=function(t,e,n){const a0=t&&t.ammo,c0=t&&t.fireCd;const rr=oJn4.apply(this,arguments);try{const h=t&&t.hero,o=h&&OLD[(typeof RG_BASE!=="undefined"&&RG_BASE[h.id])||h.id];if(o&&!ATK[h.id]&&(t.ammo!==a0||t.fireCd!==c0)){let i=Math.hypot(e,n)||1;e/=i;n/=i;o.m(t.pos.x+e*1.1,t.pos.z+n*1.1,e,n)}}catch(err){}return rr};
 const oCt=Ct;Ct=function(c,d,t){const rr=oCt.apply(this,arguments);try{if(rr&&t&&t.hero&&!ATK[t.hero.id]&&c&&c.pos&&d>=5){const now=performance.now();if(c.__vfxT&&now-c.__vfxT<140)return rr;c.__vfxT=now;const o=OLD[(typeof RG_BASE!=="undefined"&&RG_BASE[t.hero.id])||t.hero.id];o&&o.h(c.pos.x,c.pos.z)}}catch(err){}return rr};
 window.__rgATK=ATK;window.__rgCP=CP;window.__rgJn=function(){return Jn.apply(null,arguments)};
@@ -8182,28 +8174,18 @@ try{(function(){
 const RV=window.RV,FX=window.RVFX;if(!RV||!FX)return;const S=RV.C,K=RV.K,r=RV.rnd,Q=RV.Q;
 const EL={16739360:"fire",16752688:"fire",16740896:"fire",16729600:"fire",10354522:"poison",6995928:"poison",9764728:"poison",8382463:"storm",8378111:"fox",9452799:"void",12611839:"void",3807352:"void",16773800:"star",16765024:"gold",16762986:"sand",8048736:"nature",6966336:"nature",5963728:"sea",8454016:"heal"};
 const el=c=>EL[c]||"star";
-function paint(X,Z,R,c){R=Math.max(1,R||2);const E=el(c);
- S(K.star,{x:X,y:1.2,z:Z,s0:R*.5,s1:R*1.3,life:.22,rot:r(0,6.28),ease:1,fade:2,dis:.5,hot:E==="star"?0:.7,col:c});
- S(K.ring,{x:X,y:.15,z:Z,mode:1,s0:R*.4,s1:R*2.3,life:.38,rot:r(0,6.28),ease:1,fade:2,dis:.5,hot:1,col:c});
- S(K.rune,{add:0,x:X,y:.12,z:Z,mode:1,s0:R*1.6,s1:R*2.1,life:.85,rot:r(0,6.28),vr:1.4,ease:1,fade:3,dis:.75,hot:1,col:c,a:.9});
- if(E==="fire"){FX.boom(X,1,Z,R*1.3);FX.flames(X,.4,Z,3+R,R*.6,1.2,.5);FX.ember(X,1,Z,4,0,3)}
- else if(E==="poison"){for(let i=0;i<Math.round((2+R*.6)*Q);i++){const g=r(0,6.28),v=r(.5,R*.6);S(K.poison,{add:0,x:X,y:.5,z:Z,vx:Math.cos(g)*v,vy:r(.2,.8),vz:Math.sin(g)*v,drag:2.5,s0:R*.45,s1:R*.85,life:r(.9,1.3),rot:r(0,6),ease:1,fade:1,dis:.45,a:.9})}}
- else if(E==="storm"){FX.bolt(X,8,Z,X,.3,Z,R*.9,.18);RV.sparks(X,1.2,Z,11197951,8,10,.5,.3)}
- else if(E==="fox"){for(let i=0;i<Math.round(5*Q);i++)S(K.wisp,{add:0,x:X+r(-R*.5,R*.5),y:.8,z:Z+r(-R*.5,R*.5),vy:r(1.5,3),s0:1.1,s1:.3,life:r(.4,.7),fade:0,dis:.15,hot:1,col:5622015})}
- else if(E==="void"){FX.smoke(X,.5,Z,4,R*.6,.8,{hot:1,col:3807352});for(let i=0;i<Math.round(5*Q);i++)S(K.wisp,{add:0,x:X+r(-R*.5,R*.5),y:.8,z:Z+r(-R*.5,R*.5),vy:r(2,3.5),s0:1.1,s1:.3,life:r(.45,.75),fade:0,dis:.15})}
- else if(E==="nature"){for(let k=0;k<Math.round((6+R)*Q);k++){const g=r(0,6.28),v=r(2,6);S(K.leaf,{add:0,x:X,y:.8,z:Z,vx:Math.cos(g)*v,vy:r(3,6),vz:Math.sin(g)*v,grav:9,drag:1.5,s0:.7,s1:.5,rot:r(0,6),vr:r(-9,9),life:r(.6,1),fade:1,dis:.6})}}
- else if(E==="sea"){FX.boom(X,1,Z,R*1.1);FX.smoke(X,.5,Z,4,R*.7,1)}
- else if(E==="sand"){FX.smoke(X,.4,Z,4,R*.7,.9,{hot:.7,col:14204278});RV.sparks(X,1.2,Z,16762986,6,8,.45,.3)}
- else{for(let i=0;i<Math.round(6*Q);i++){const g=r(0,6.28),v=r(3,7);S(K.spark,{x:X,y:1.3,z:Z,vx:Math.cos(g)*v,vy:r(0,2),vz:Math.sin(g)*v,drag:3,s0:.8,s1:.1,life:.45,rot:g,vr:6,dis:1,hot:E==="gold"?1:0,col:c})}}}
-function cast(t,c,big){if(!t||!t.pos)return;const X=t.pos.x,Z=t.pos.z,s=big?7:3.4;
- S(K.rune,{add:0,x:X,y:.12,z:Z,mode:1,s0:s*.6,s1:s,life:big?1.2:.7,rot:r(0,6.28),vr:big?2.5:-2,ease:1,fade:3,dis:.7,hot:1,col:c,a:.95});
- S(K.ring,{x:X,y:.15,z:Z,mode:1,s0:1,s1:s*1.3,life:.4,rot:r(0,6.28),ease:1,fade:2,dis:.5,hot:1,col:c});
- RV.glow(X,1.5,Z,c,big?6:3.5,.35,.85);
- for(let i=0;i<Math.round((big?14:7)*Q);i++){const g=r(0,6.28),rr=r(.3,s*.4);S(K.spark,{x:X+Math.cos(g)*rr,y:.3,z:Z+Math.sin(g)*rr,vy:r(3,7),drag:1,s0:r(.4,.8),s1:0,life:r(.4,.8),rot:r(0,6),dis:1,hot:1,col:c})}
- if(big){RV.P({x:X,y:4,z:Z,dx:0,dy:1,dz:0,mode:2,cell:11,col:c,s0:2.2,s1:.4,sx:4,life:.5,fade:2,dis:.3,hot:1});FX.star(X,2,Z,6,c);t.isPlayer&&(x.shake=Math.max(x.shake,.25))}}
+const KITF=()=>window.__rgKIT||{};
+function paint(X,Z,R,c){R=Math.max(1,R||2);const E=el(c),k=KITF(),FB=window.FB,V3=window.V3;const s=Math.min(1.8,.45+R*.28);
+ try{if(E==="fire"||E==="sea")k.fire(X,Z,s);else if(E==="poison")k.poison(X,Z,s);else if(E==="storm")k.storm(X,Z,s);else if(E==="void")k.void(X,Z,s);else if(E==="nature")k.nature(X,Z,s);else if(E==="sand")k.sand(X,Z,s);
+  else if(E==="fox"){for(let i=0;i<4;i++)FB.flame(X+r(-R*.5,R*.5),0,Z+r(-R*.5,R*.5),1.4,.7,{re:1,col:5622015});V3.ring(X,Z,.4,R*1.8,8378111,.35);V3.flash(X,2,Z,8378111,25)}
+  else k.holy(X,Z,s)}catch(e){}}
+function cast(t,c,big){if(!t||!t.pos)return;const X=t.pos.x,Z=t.pos.z,s=big?6:3,V3=window.V3,FB=window.FB;
+ try{V3.dome(X,Z,.5,s,c,big?.55:.35,big?1.4:1);V3.ring(X,Z,.5,s*1.2,c,.4);V3.flash(X,2.2,Z,c,big?60:25);
+  for(let i=0;i<Math.round((big?14:7)*Q);i++){const g=r(0,6.28),rr=r(.3,s*.4);S(K.spark,{x:X+Math.cos(g)*rr,y:.3,z:Z+Math.sin(g)*rr,vy:r(3,7),drag:1,s0:r(.4,.8),s1:0,life:r(.4,.8),rot:r(0,6),dis:1,hot:1,col:c})}
+  if(big){FB.emit("fball",{x:X,y:1.6,z:Z,s0:2,s1:5,life:.45,re:1,col:c,loop:60});V3.bolt(X,12,Z,X,.3,Z,c,1.4,.3,2);t.isPlayer&&(x.shake=Math.max(x.shake,.25))}}catch(e){}}
 function heal(c){if(!c||!c.pos)return;for(let i=0;i<Math.round(6*Q);i++)S(i%2?K.spark:K.orb,{x:c.pos.x+r(-.7,.7),y:r(.5,1.5),z:c.pos.z+r(-.7,.7),vy:r(1.5,3),s0:r(.4,.6),s1:.1,life:r(.5,.8),rot:r(0,6),dis:1,hot:1,col:8454016})}
-function bolt(X,Z,c){FX.bolt(X,9,Z,X,.3,Z,2.2,.2);FX.star(X,1.3,Z,2.6,c||8382463);RV.sparks(X,1.2,Z,11197951,6,9,.45,.28)}
-function dash(u,h,X,Z,c){const dx=X-u,dz=Z-h,L=Math.hypot(dx,dz)||1;S(K.comet,{x:(u+X)/2,y:1.4,z:(h+Z)/2,dx,dz,mode:2,s0:1.6,s1:.5,sx:L/1.6,life:.3,fade:2,dis:.4,hot:1,col:c});FX.star(X,1.4,Z,2.4,c);paint(X,Z,1.6,c)}
+function bolt(X,Z,c){try{window.V3.bolt(X,10,Z,X,.3,Z,c||8382463,.9,.2,2);window.V3.flash(X,3,Z,c||8382463,30)}catch(e){}FX.star(X,1.3,Z,2.6,c||8382463);RV.sparks(X,1.2,Z,11197951,6,9,.45,.28)}
+function dash(u,h,X,Z,c){try{window.V3.bolt(u,1.4,h,X,1.4,Z,c,1.1,.25,0)}catch(e){}FX.star(X,1.4,Z,2.4,c);paint(X,Z,1.6,c)}
 const oF=fn;fn=function(t){const c0=t&&t.spCd,r=oF.apply(this,arguments);try{if(t&&t.hero&&!(window.__rgSP||{})[t.hero.id]&&t.spCd>(c0||0)+.05){const id=(typeof RG_BASE!=="undefined"&&RG_BASE[t.hero.id])||t.hero.id;cast(t,RG_ELC[id]||qe[t.team].fx,0);paint(t.pos.x,t.pos.z,2.2,RG_ELC[id]||qe[t.team].fx)}}catch(e){}return r};
 const oK=Ka;Ka=function(t){const u0=t&&t.ult,r=oK.apply(this,arguments);try{if(t&&t.hero&&!(window.__rgUL||{})[t.hero.id]&&u0>=100&&t.ult<u0){const id=(typeof RG_BASE!=="undefined"&&RG_BASE[t.hero.id])||t.hero.id,c=RG_ELC[id]||qe[t.team].fx;cast(t,c,1);paint(t.pos.x,t.pos.z,4,c)}}catch(e){}return r};
 window.__rgFn=function(){return fn.apply(null,arguments)};window.__rgKa=function(){return Ka.apply(null,arguments)};window.__rgPaint=paint;window.__rgCast=cast;window.__rgHealFx=heal;window.__rgBoltFx=bolt;window.__rgDashFx=dash;
