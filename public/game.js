@@ -8127,9 +8127,10 @@ kitsune:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range+2.6,.55);if(c){let d=c.pos.dist
  D(.04,()=>{if(!t.alive)return;const R=a.range+.8;V3.slash(t.pos.x,1.35,t.pos.z,e,n,R,10479871,3825407,.32,.3);V3.slash(t.pos.x,1.5,t.pos.z,e,n,R*.8,16777215,8378111,.26,-.35,1);
   for(let i=0;i<3;i++)FB.flame(t.pos.x+e*R*.8+r(-.7,.7),0,t.pos.z+n*R*.8+r(-.7,.7),1.2,.6,{re:1,col:5622015});
   for(const q of cone(t,e,n,a.range+.6,.4))hitK(q,a.dmg*m,t,8378111)});snd(t,"sword")},
-reaper:(t,e,n,a,m)=>{D(.1,()=>{if(!t.alive)return;const R=a.range+1.3;V3.slash(t.pos.x,1.35,t.pos.z,e,n,R*1.05,13410047,6299840,.4,.2);V3.slash(t.pos.x,1.5,t.pos.z,e,n,R*.75,16777215,9452799,.3,-.3,1);
- FB.smoke(t.pos.x+e*R*.6,.6,t.pos.z+n*R*.6,3,R*.6,{re:1,col:4855448,a:.8});for(let g=0;g<3;g++){const yw=Math.atan2(e,n)+(g-1)*.6;FB.flame(t.pos.x+Math.sin(yw)*R*.8,0,t.pos.z+Math.cos(yw)*R*.8,1.3,.6,{re:1,col:9452799})}
- for(const c of cone(t,e,n,a.range+1,-.35))hitK(c,a.dmg*.9*m,t,9452799,"void",.4)});snd(t,"sword",1.2)}};
+reaper:(t,e,n,a,m)=>{const E=window.ETFX,cb=t.combo||1;if(!E||!E.ready)return;D(.16,()=>{if(!t.alive)return;const R=a.range+1.3,yw=Math.atan2(e,n);
+ if(cb>=3||cb===0){E.play("SwordWhirlwindWhite",t.pos.x,.9,t.pos.z,{s:1.25,col:9452799});E.play("SwordSpinWhite",t.pos.x,1.1,t.pos.z,{s:1.1,col:12619775})}
+ else{E.play(cb===2?"SwordSlashThinWhite":"SwordSlashThickWhite",t.pos.x+e*1.3,1.35,t.pos.z+n*1.3,{s:1.45,yaw:yw,col:cb===2?14203135:9452799})}
+ for(const c of cone(t,e,n,a.range+1,-.35)){hitK(c,a.dmg*.9*m,t,9452799,"void",.4);E.play("SwordHitMagicBlue",c.pos.x,1.3,c.pos.z,{s:1.1,col:11497727})}});snd(t,"sword",1.2)}};
 const oJn3=Jn;Jn=function(t,e,n){const a=t&&t.hero,f=a&&ATK[a.id];if(!f||z.on||!t||t.net||t.ball||ze.drib===t)return oJn3.apply(this,arguments);
  if(t.stunT>0||t.busyT>0)return;let i=Math.hypot(e,n)||1;e/=i;n/=i;t.revT=.9;
  if(t.ammo<1){t.isPlayer&&!x.auto&&t.fireCd<=0&&(t.fireCd=.25,Pn(fe.set(t.pos.x,3.9,t.pos.z),"Reloading","#ffd27a"));return}t.ammo-=1;
@@ -8393,3 +8394,200 @@ const oLe=Le;Le=function(d){oLe.apply(this,arguments);try{const P=x.player,C=x.c
   if(!Ya(a.pos.x-px,a.pos.z-pz,.5)){a.pos.x-=px;a.pos.z-=pz}if(!Ya(b.pos.x+px,b.pos.z+pz,.5)){b.pos.x+=px;b.pos.z+=pz}}}
 }catch(e){}};
 })()}catch(e){console.warn("clar40",e)}
+
+/* etfx40: Epic Toon FX (Shuriken) runtime for three.js — plays converted Unity particle prefabs.
+   API: window.ETFX.play(name, x, y, z, {s:scale, yaw:radians, pitch, col:hex(optional recolor)})  */
+try{(function(){
+if(/[?&]noetfx=1/.test(location.search))return;
+const NS=12;
+const D={}; let READY=0; const TEX={}; const MESH={};
+const base=window.ETFX_BASE||"assets/etfx/";
+Promise.all([fetch(base+"fx.json?v="+(window.RG_NEWV||1)).then(r=>r.json()),fetch(base+"meshes.json?v="+(window.RG_NEWV||1)).then(r=>r.json())]).then(([j,m])=>{Object.assign(D,j);Object.assign(MESH,m);MESH["#quad"]={p:[-.5,-.5,0,.5,-.5,0,.5,.5,0,-.5,.5,0],u:[0,0,1,0,1,1,0,1],i:[0,1,2,0,2,3]};MESH["#plane"]={p:[-5,0,-5,5,0,-5,5,0,5,-5,0,5],u:[0,0,1,0,1,1,0,1],i:[0,1,2,0,2,3]};READY=1}).catch(e=>console.warn("etfx json",e));
+const loader=new po();
+function tex(path){if(TEX[path])return TEX[path];const t=loader.load(base+"t/"+path+".webp");t.colorSpace="";TEX[path]=t;return t}
+// ---------- curve helpers ----------
+const R=Math.random;
+function sampArr(a,t){t=t<0?0:t>1?1:t;const x=t*(NS-1),i=Math.floor(x),f=x-i;return i>=NS-1?a[NS-1]:a[i]+(a[i+1]-a[i])*f}
+function C(c,t,r){ // MinMaxCurve eval: t in 0..1 (normalized time), r random 0..1
+ if(!c)return 0;switch(c[0]){case 0:return c[1];case 3:return c[2]+(c[1]-c[2])*r;case 1:return c[1]*sampArr(c[3],t);case 2:{const a=sampArr(c[3],t),b=sampArr(c[4],t);return c[1]*(b+(a-b)*r)}}return c[1]||0}
+function G(g,t){t=t<0?0:t>1?1:t;const x=t*(NS-1),i=Math.floor(x),f=x-i,a=g[Math.min(i,NS-1)],b=g[Math.min(i+1,NS-1)];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f]}
+function MG(g,t,r){ // MinMaxGradient
+ if(!g)return[1,1,1,1];switch(g[0]){case 0:return g[1];case 1:return G(g[1],t);case 2:{const a=g[1],b=g[2];return[a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r,a[2]+(b[2]-a[2])*r,a[3]+(b[3]-a[3])*r]}case 3:{const a=G(g[1],t),b=G(g[2],t);return[a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r,a[2]+(b[2]-a[2])*r,a[3]+(b[3]-a[3])*r]}}return[1,1,1,1]}
+function MGstart(g,r){if(g&&g[0]===1)return G(g[1],R());return MG(g,0,r)} // random from gradient for start color
+// ---------- render layers: one InstancedMesh per (texture, blend, mode) ----------
+const MAXI=1500;const LAY={};
+const VS=`attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec4 iD;attribute vec4 iE;
+varying vec2 vUv;varying vec4 vCol;uniform vec4 uTile;
+void main(){ // iA: pos.xyz, size ; iB: rot, sizeY, frame, mode ; iC: rgba ; iD: dir.xyz (stretched/mesh axis), len ; iE: up.xyz(for oriented), unused
+ vCol=iC;float fr=iB.z;float tx=uTile.x,ty=uTile.y;float col=mod(fr,tx),row=floor(fr/tx);
+ vUv=vec2((uv.x+col)/tx,1.0-((1.0-uv.y)+row)/ty);
+ vec3 p=position;vec4 mv;float md=iB.w;
+ if(md<0.5){ // billboard
+  float c=cos(iB.x),s=sin(iB.x);vec2 q=vec2(p.x*c-p.y*s,p.x*s+p.y*c)*vec2(iA.w,iA.w*iB.y);
+  mv=modelViewMatrix*vec4(iA.xyz,1.0);mv.xy+=q;
+ }else if(md<1.5){ // stretched along velocity
+  vec4 c0=modelViewMatrix*vec4(iA.xyz,1.0);vec4 c1=modelViewMatrix*vec4(iA.xyz+iD.xyz,1.0);
+  vec2 d=c1.xy-c0.xy;float L=length(d);vec2 dir=L>1e-5?d/L:vec2(1.0,0.0);vec2 nrm=vec2(-dir.y,dir.x);
+  float len=iA.w*iD.w;mv=c0;mv.xy+=dir*(-p.y+0.5)*len*-1.0+nrm*p.x*iA.w; // UVs run along direction
+ }else{ // oriented quad in world (horizontal / local / mesh-plane): basis = iD (right) , iE (up)
+  float c=cos(iB.x),s=sin(iB.x);vec2 q=vec2(p.x*c-p.y*s,p.x*s+p.y*c)*vec2(iA.w,iA.w*iB.y);
+  vec3 w=iA.xyz+iD.xyz*q.x+iE.xyz*q.y;mv=modelViewMatrix*vec4(w,1.0);
+ }
+ gl_Position=projectionMatrix*mv;}`;
+const FS=`uniform sampler2D map;varying vec2 vUv;varying vec4 vCol;uniform float uAdd;
+void main(){vec4 t=texture2D(map,vUv);vec4 c=t*vCol;if(uAdd>0.5){gl_FragColor=vec4(c.rgb*c.a,0.0);}else{if(c.a<0.004)discard;gl_FragColor=c;}
+}`;
+function layer(path,add,tile){const k=path+"|"+add+"|"+tile;if(LAY[k])return LAY[k];
+ const g=new jt(1,1);const N=MAXI;const mk=()=>new bl(new Float32Array(N*4),4);
+ const A=mk(),B=mk(),Cc=mk(),Dd=mk(),Ee=mk();g.setAttribute("iA",A);g.setAttribute("iB",B);g.setAttribute("iC",Cc);g.setAttribute("iD",Dd);g.setAttribute("iE",Ee);
+ const [tx,ty]=tile.split("x").map(Number);
+ const m=new Qt({uniforms:{map:{value:tex(path)},uAdd:{value:add},uTile:{value:new(window.THREE_V4||Object)(tx,ty,0,0)}},vertexShader:VS,fragmentShader:FS,transparent:!0,depthWrite:!1,side:2});
+ m.uniforms.uTile.value={x:tx,y:ty,z:0,w:0};
+ if(add){m.blending=5;m.blendSrc=201;m.blendDst=201;m.blendEquation=100;m.blendSrc=201;m.blendDst=201;m.blendSrcAlpha=201;m.blendDstAlpha=201}
+ const im=new Ia(g,m,N);im.frustumCulled=!1;im.count=0;im.renderOrder=add?12:11;Ie.add(im);
+ const L={im,A,B,C:Cc,D:Dd,E:Ee,n:0,add};LAY[k]=L;return L}
+
+const MVS=`attribute vec4 iC;attribute float iF;varying vec2 vUv;varying vec4 vCol;uniform vec4 uTile;
+void main(){vCol=iC;float tx=uTile.x,ty=uTile.y;float col=mod(iF,tx),row=floor(iF/tx);vUv=vec2((uv.x+col)/tx,1.0-((1.0-uv.y)+row)/ty);
+ gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.0);}`;
+const MLAY={};const MAXM=300;
+function mlayer(mesh,path,add,tile){const k=mesh+"|"+path+"|"+add+"|"+tile;if(MLAY[k])return MLAY[k];const M=MESH[mesh];if(!M)return null;
+ const g=new zt();g.setAttribute("position",new et(M.p,3));if(M.u)g.setAttribute("uv",new et(M.u,2));if(M.i)g.setIndex(M.i);
+ const Cc=new bl(new Float32Array(MAXM*4),4),F=new bl(new Float32Array(MAXM),1);g.setAttribute("iC",Cc);g.setAttribute("iF",F);
+ const [tx,ty]=tile.split("x").map(Number);
+ const m=new Qt({uniforms:{map:{value:tex(path)},uAdd:{value:add},uTile:{value:{x:tx,y:ty,z:0,w:0}}},vertexShader:MVS,fragmentShader:FS,transparent:!0,depthWrite:!1,side:2});
+ if(add){m.blending=5;m.blendEquation=100;m.blendSrc=201;m.blendDst=201;m.blendSrcAlpha=201;m.blendDstAlpha=201}
+ const im=new Ia(g,m,MAXM);im.frustumCulled=!1;im.count=0;im.renderOrder=add?12:11;Ie.add(im);
+ const L={im,C:Cc,F,n:0};MLAY[k]=L;return L}
+const _m=new nt(),_q=new Sn(),_p=new V(),_s=new V();
+// ---------- simulation ----------
+const SYS=[];const P=[];// live emitters & particles
+function shapeEmit(sh,sc,out,dir){ // returns local pos (out) & dir
+ let x=0,y=0,z=0,dx=0,dy=0,dz=1;
+ if(!sh){out[0]=0;out[1]=0;out[2]=0;dir[0]=0;dir[1]=0;dir[2]=1;return}
+ const r=sh.r*(1-sh.rth*R()*0)*(sh.rth>0?(1-sh.rth+sh.rth*R()):1);
+ switch(sh.t){
+  case 0:case 1:{let u=R()*2-1,a=R()*6.2832,s=Math.sqrt(1-u*u);dx=s*Math.cos(a);dy=s*Math.sin(a);dz=u;const rr=sh.rth>0?r:sh.r*Math.cbrt(R());x=dx*rr;y=dy*rr;z=dz*rr;break}
+  case 2:{let u=R(),a=R()*6.2832,s=Math.sqrt(1-u*u);dx=s*Math.cos(a);dy=s*Math.sin(a);dz=u;x=dx*r;y=dy*r;z=dz*r;break}
+  case 4:case 8:{const a=(sh.arc/360)*6.2832*R(),rr=sh.r*Math.sqrt(sh.rth>0?(1-sh.rth+sh.rth*R()):R());x=Math.cos(a)*rr;y=Math.sin(a)*rr;const ang=sh.ang*Math.PI/180;const k=sh.r>0?rr/sh.r:0;const t=Math.sin(ang)*k;dx=Math.cos(a)*t;dy=Math.sin(a)*t;dz=Math.cos(ang*k);const l=Math.hypot(dx,dy,dz)||1;dx/=l;dy/=l;dz/=l;break}
+  case 5:case 15:case 16:{x=(R()-.5)*sh.box[0];y=(R()-.5)*sh.box[1];z=(R()-.5)*sh.box[2];dx=0;dy=0;dz=1;break}
+  case 10:{const a=(sh.arc/360)*6.2832*R(),rr=sh.rth>0?sh.r*(1-sh.rth+sh.rth*R()):sh.r*Math.sqrt(R());dx=Math.cos(a);dy=Math.sin(a);dz=0;x=dx*rr;y=dy*rr;z=0;break}
+  case 12:{x=(R()-.5)*2*sh.r;dx=0;dy=1;dz=0;break}
+  case 17:{const a=(sh.arc/360)*6.2832*R(),b=R()*6.2832;const rr=sh.donut*Math.sqrt(R());const cx=Math.cos(a)*sh.r,cy=Math.sin(a)*sh.r;x=cx+Math.cos(a)*Math.cos(b)*rr;y=cy+Math.sin(a)*Math.cos(b)*rr;z=Math.sin(b)*rr;dx=x-cx;dy=y-cy;dz=z;const l=Math.hypot(dx,dy,dz)||1;dx/=l;dy/=l;dz/=l;break}
+  case 18:{x=(R()-.5)*sh.box[0];y=(R()-.5)*sh.box[1];dz=1;break}
+  default:{let u=R()*2-1,a=R()*6.2832,s=Math.sqrt(1-u*u);dx=s*Math.cos(a);dy=s*Math.sin(a);dz=u;x=dx*sh.r;y=dy*sh.r;z=dz*sh.r}
+ }
+ // shape transform (euler degrees, Unity ZXY) + offset
+ if(sh.rot[0]||sh.rot[1]||sh.rot[2]){const q=eulerQ(sh.rot);let v=qrot(q,[x,y,z]);x=v[0];y=v[1];z=v[2];v=qrot(q,[dx,dy,dz]);dx=v[0];dy=v[1];dz=v[2]}
+ x+=sh.pos[0];y+=sh.pos[1];z+=sh.pos[2];
+ if(sh.sph>0){const l=Math.hypot(x,y,z)||1;dx+=(x/l-dx)*sh.sph;dy+=(y/l-dy)*sh.sph;dz+=(z/l-dz)*sh.sph}
+ if(sh.rnd>0){let u=R()*2-1,a=R()*6.2832,s=Math.sqrt(1-u*u);dx+=(s*Math.cos(a)-dx)*sh.rnd;dy+=(s*Math.sin(a)-dy)*sh.rnd;dz+=(u-dz)*sh.rnd}
+ out[0]=x*sc[0];out[1]=y*sc[1];out[2]=z*sc[2];const l=Math.hypot(dx,dy,dz)||1;dir[0]=dx/l;dir[1]=dy/l;dir[2]=dz/l}
+function eulerQ(e){const d=Math.PI/180;const qx=[Math.sin(e[0]*d/2),0,0,Math.cos(e[0]*d/2)],qy=[0,Math.sin(e[1]*d/2),0,Math.cos(e[1]*d/2)],qz=[0,0,Math.sin(e[2]*d/2),Math.cos(e[2]*d/2)];return qmul(qy,qmul(qx,qz))}
+function qmul(a,b){return[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]]}
+function qrot(q,v){const[x,y,z]=v,[qx,qy,qz,qw]=q;const ix=qw*x+qy*z-qz*y,iy=qw*y+qz*x-qx*z,iz=qw*z+qx*y-qy*x,iw=-qx*x-qy*y-qz*z;return[ix*qw+iw*-qx+iy*-qz-iz*-qy,iy*qw+iw*-qy+iz*-qx-ix*-qz,iz*qw+iw*-qz+ix*-qy-iy*-qx]}
+// Unity (left-handed, z fwd) -> three: we flip z for positions/directions
+function spawn(sys,em,n){
+ const s=em.s,tmp=[0,0,0],dir=[0,0,0];
+ for(let i=0;i<n;i++){if(em.alive>=sys.max)return;
+  const t=em.t/sys.dur,r1=R(),r2=R(),r3=R();
+  shapeEmit(sys.shape,sys.scl,tmp,dir);
+  let lp=[tmp[0],tmp[1],-tmp[2]],ld=[dir[0],dir[1],-dir[2]];
+  // system local rotation then effect orientation
+  lp=qrot(sys.rot,lp);ld=qrot(sys.rot,ld);
+  lp=[lp[0]+sys.pos[0],lp[1]+sys.pos[1],lp[2]+sys.pos[2]];
+  const wp=qrot(em.q,[lp[0]*s,lp[1]*s,lp[2]*s]),wd=qrot(em.q,ld);
+  const sp=C(sys.sp,t,r1)*s,lt=Math.max(.02,C(sys.lt,t,r2));
+  const sz=C(sys.sz,t,r3)*s;const szy=sys.sz3?C(sys.szy,t,r3)*s/Math.max(sz,1e-4):1;
+  let rot=C(sys.rt,t,R());if(sys.flip&&R()<sys.flip)rot=-rot;
+  const c=MGstart(sys.col,R());
+  let fr0=0;if(sys.uv){fr0=C(sys.uv[4],0,R())}
+  const p={sys,em,x:em.x+wp[0],y:em.y+wp[1],z:em.z+wp[2],vx:wd[0]*sp,vy:wd[1]*sp,vz:wd[2]*sp,age:0,lt,sz,szy,rot,c,rr:R(),fr0,
+   ox:em.x,oy:em.y,oz:em.z, lq:em.q};
+  if(sys.rmode===4){p.r3=sys.rt3?[C(sys.rtx,t,R()),C(sys.rty,t,R())]:[0,0];p.szz=sys.sz3?C(sys.szz,t,r3)*s/Math.max(sz,1e-4):1}
+  P.push(p);em.alive++}
+}
+function play(name,X,Y,Z,o){o=o||{};const L=D[name];if(!L){if(READY)console.warn("etfx missing",name);return}
+ const s=o.s||1;let q=[0,0,0,1];
+ if(o.pitch)q=qmul([Math.sin(o.pitch/2),0,0,Math.cos(o.pitch/2)],q);
+ if(o.roll)q=qmul([0,0,Math.sin(o.roll/2),Math.cos(o.roll/2)],q);
+ if(o.yaw)q=qmul([0,Math.sin(o.yaw/2),0,Math.cos(o.yaw/2)],q);
+ if(o.q)q=o.q;
+ const tint=o.col!=null?[((o.col>>16)&255)/255,((o.col>>8)&255)/255,(o.col&255)/255]:null;
+ for(const sys of L){const em={sys,x:X,y:Y,z:Z,q,s,t:-C(sys.delay,0,R()),acc:0,bi:sys.bursts.map(()=>0),alive:0,tint,a:o.a==null?1:o.a,life:o.life||0};SYS.push(em)}}
+const tmpv=[0,0,0];
+let last=0;
+function step(dt){
+ for(let i=SYS.length-1;i>=0;i--){const em=SYS[i],sys=em.sys;em.t+=dt;if(em.t<0)continue;
+  const tt=sys.loop?(em.t%sys.dur):em.t;
+  if(tt<=sys.dur||sys.loop){
+   // rate
+   const rate=C(sys.rate,tt/sys.dur,R());em.acc+=rate*dt;const n=Math.floor(em.acc);em.acc-=n;if(n>0)spawn(sys,em,n);
+   sys.bursts.forEach((b,bi)=>{while(em.bi[bi]<b[2]&&tt>=b[0]+em.bi[bi]*b[3]){spawn(sys,em,Math.round(C(b[1],0,R())));em.bi[bi]++}});
+  }
+  const end=sys.loop?(em.life||sys.dur):sys.dur;
+  if(em.t>end&&em.alive<=0)SYS.splice(i,1)}
+ for(let i=P.length-1;i>=0;i--){const p=P[i],sys=p.sys;p.age+=dt;const u=p.age/p.lt;
+  if(u>=1){P[i]=P[P.length-1];P.pop();p.em.alive--;continue}
+  // forces
+  const g=C(sys.grav,u,p.rr)*9.81*p.em.s;p.vy-=g*dt;
+  if(sys.force){const f=sys.force;const fv=qrot(p.lq,[C(f[0],u,p.rr),C(f[1],u,p.rr),-C(f[2],u,p.rr)]);p.vx+=fv[0]*dt*p.em.s;p.vy+=fv[1]*dt*p.em.s;p.vz+=fv[2]*dt*p.em.s}
+  if(sys.drag){const lim=C(sys.drag[0],u,p.rr)*p.em.s,damp=sys.drag[1];const sp=Math.hypot(p.vx,p.vy,p.vz);
+   if(sp>lim&&sp>0){const ns=sp-(sp-lim)*Math.min(1,damp*dt*30);const k=ns/sp;p.vx*=k;p.vy*=k;p.vz*=k}
+   const dr=C(sys.drag[2],u,p.rr);if(dr>0){const k=Math.max(0,1-dr*dt);p.vx*=k;p.vy*=k;p.vz*=k}}
+  let ex=0,ey=0,ez=0;
+  if(sys.vel){const v=sys.vel;const lv=[C(v[0],u,p.rr),C(v[1],u,p.rr),-C(v[2],u,p.rr)];const wv=v[3]?lv:qrot(p.lq,lv);ex=wv[0]*p.em.s;ey=wv[1]*p.em.s;ez=wv[2]*p.em.s;
+   const sm=C(v[4],u,p.rr);if(sm!==1&&sm!==0){p.vx*=1+(sm-1)*dt;p.vy*=1+(sm-1)*dt;p.vz*=1+(sm-1)*dt}}
+  if(sys.noise){const st=C(sys.noise[0],u,p.rr)*p.em.s;const fq=sys.noise[1]*6;const ph=p.rr*40;ex+=Math.sin(p.age*fq+ph)*st;ey+=Math.cos(p.age*fq*1.3+ph)*st;ez+=Math.sin(p.age*fq*0.7+ph*2)*st}
+  p.x+=(p.vx+ex)*dt;p.y+=(p.vy+ey)*dt;p.z+=(p.vz+ez)*dt;p.evx=p.vx+ex;p.evy=p.vy+ey;p.evz=p.vz+ez;
+  if(sys.rol)p.rot+=C(sys.rol,u,p.rr)*dt}
+}
+
+function pcol(p,sys,m,u){let c=p.c;const tn=m.tint;let r=c[0]*tn[0],g=c[1]*tn[1],b=c[2]*tn[2],a=c[3]*tn[3];
+ if(sys.col_l){const cl=MG(sys.col_l,u,p.rr);r*=cl[0];g*=cl[1];b*=cl[2];a*=cl[3]}
+ if(p.em.tint){const t=p.em.tint;const lum=Math.max(r,g,b);r=t[0]*lum;g=t[1]*lum;b=t[2]*lum}return[r,g,b,a*p.em.a]}
+function pframe(p,sys,u){const uv=sys.uv;if(!uv)return 0;const tot=uv[2]===1?uv[0]:uv[0]*uv[1];const fo=C(uv[3],u,p.rr);let fr=Math.floor(((fo*uv[5]+p.fr0)%1)*tot+1e-4);if(uv[2]===1)fr+=uv[6]*uv[0];return Math.min(fr,uv[0]*uv[1]-1)}
+function drawMesh(p,sys,m,tile,u){const L=mlayer(sys.mesh,m.tex,m.add,tile);if(!L||L.n>=MAXM)return;const j=L.n++;
+ let sz=p.sz,szy=p.szy,szz=p.szz||1;if(sys.sol){const so=sys.sol;const k=C(so[0],u,p.rr);sz*=k;if(so[1]){szy=szy*C(so[2],u,p.rr)/Math.max(1e-4,k);szz=szz*C(so[3],u,p.rr)/Math.max(1e-4,k)}}
+ // orientation: alignment local(2)/world(1)/view(0)
+ let q=[0,0,0,1];if(sys.ralign===2||sys.ralign===3)q=qmul(p.lq,sys.rot);else if(sys.ralign===0){const cq=ut.quaternion;q=[cq.x,cq.y,cq.z,cq.w]}
+ // unity euler (x,y,z) in radians, left-handed -> convert
+ const eu=eulerQ([p.r3[0]*57.2958,p.r3[1]*57.2958,p.rot*57.2958]);q=qmul(q,[-eu[0],-eu[1],eu[2],eu[3]]);
+ _p.set(p.x,p.y,p.z);_q.set(q[0],q[1],q[2],q[3]);_s.set(sz,sz*szy,sz*szz);_m.compose(_p,_q,_s);_m.toArray(L.im.instanceMatrix.array,j*16);
+ const c=pcol(p,sys,m,u);L.C.array[j*4]=c[0];L.C.array[j*4+1]=c[1];L.C.array[j*4+2]=c[2];L.C.array[j*4+3]=c[3];L.F.array[j]=pframe(p,sys,u)}
+const RIGHT=new V(),UP=new V(),FWD=new V();
+function draw(){
+ for(const k in LAY)LAY[k].n=0;for(const k in MLAY)MLAY[k].n=0;
+ ut.updateMatrixWorld();const e=ut.matrixWorld.elements;
+ for(const p of P){const sys=p.sys,u=p.age/p.lt;const m=sys.mat;
+  const uv=sys.uv;const tile=uv?uv[0]+"x"+uv[1]:"1x1";
+  if(sys.rmode===4&&sys.mesh&&MESH[sys.mesh]){drawMesh(p,sys,m,tile,u);continue}
+  const L=layer(m.tex,m.add,tile);if(L.n>=MAXI)continue;const j=L.n++*4;
+  let sz=p.sz,szy=p.szy;
+  if(sys.sol){const so=sys.sol;sz*=C(so[0],u,p.rr);if(so[1])szy=szy*C(so[2],u,p.rr)/Math.max(1e-4,C(so[0],u,p.rr))}
+  let c=p.c;const tn=m.tint;
+  let r=c[0]*tn[0],g=c[1]*tn[1],b=c[2]*tn[2],a=c[3]*tn[3];
+  if(sys.col_l){const cl=MG(sys.col_l,u,p.rr);r*=cl[0];g*=cl[1];b*=cl[2];a*=cl[3]}
+  if(p.em.tint){const t=p.em.tint;const lum=Math.max(r,g,b);r=t[0]*lum;g=t[1]*lum;b=t[2]*lum}
+  a*=p.em.a;
+  let fr=0;if(uv){const tot=uv[2]===1?uv[0]:uv[0]*uv[1];const fo=C(uv[3],u,p.rr);fr=Math.floor(((fo*uv[5]+p.fr0)%1)*tot+1e-4);if(uv[2]===1)fr+=uv[6]*uv[0];fr=Math.min(fr,uv[0]*uv[1]-1)}
+  L.A.array[j]=p.x;L.A.array[j+1]=p.y;L.A.array[j+2]=p.z;L.A.array[j+3]=sz;
+  let mode=0;
+  if(sys.rmode===1){mode=1;const sp=Math.hypot(p.evx,p.evy,p.evz)||1e-4;const len=sys.lscale+sys.vscale*sp/Math.max(sz,1e-3);
+   L.D.array[j]=p.evx/sp*0.1;L.D.array[j+1]=p.evy/sp*0.1;L.D.array[j+2]=p.evz/sp*0.1;L.D.array[j+3]=len}
+  else if(sys.rmode===2||sys.rmode===4||sys.ralign===2||sys.rmode===3){mode=2;
+   // oriented: horizontal => XZ plane; local/mesh => emitter orientation (unity quad faces -z ; plane XY)
+   let rx,uy;if(sys.rmode===2){rx=[1,0,0];uy=[0,0,-1]}else if(sys.rmode===3){rx=[1,0,0];uy=[0,1,0]}else{rx=[1,0,0];uy=[0,1,0]}
+   let q=p.lq;if(sys.rmode!==2&&sys.rmode!==3)q=qmul(p.lq,sys.rot);
+   if(p.r3){q=qmul(q,eulerQ([p.r3[0]*57.3,p.r3[1]*57.3,0]))}
+   if(sys.rmode===4&&sys.mesh&&/Plane/i.test(sys.mesh)){rx=[1,0,0];uy=[0,0,1]}
+   rx=qrot(q,rx);uy=qrot(q,uy);
+   L.D.array[j]=rx[0];L.D.array[j+1]=rx[1];L.D.array[j+2]=rx[2];L.D.array[j+3]=1;L.E.array[j]=uy[0];L.E.array[j+1]=uy[1];L.E.array[j+2]=uy[2]}
+  L.B.array[j]=-p.rot;L.B.array[j+1]=szy;L.B.array[j+2]=fr;L.B.array[j+3]=mode;
+  L.C.array[j]=r;L.C.array[j+1]=g;L.C.array[j+2]=b;L.C.array[j+3]=a}
+ for(const k in MLAY){const L=MLAY[k];L.im.count=L.n;if(L.n){L.im.instanceMatrix.needsUpdate=L.C.needsUpdate=L.F.needsUpdate=!0}}
+ for(const k in LAY){const L=LAY[k];L.im.count=L.n;if(L.n){L.A.needsUpdate=L.B.needsUpdate=L.C.needsUpdate=L.D.needsUpdate=L.E.needsUpdate=!0}}
+}
+const oLe=Le;Le=function(d){oLe.apply(this,arguments);try{const dt=Math.min(.05,d||1/60);step(dt);draw()}catch(e){if(!window.__etfxErr){window.__etfxErr=1;console.warn("etfx",e)}}};
+window.ETFX={play,get ready(){return READY},D,P,SYS,names:()=>Object.keys(D)};
+})()}catch(e){console.warn("etfx40",e)}
