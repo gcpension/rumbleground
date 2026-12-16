@@ -8517,8 +8517,10 @@ function play(name,X,Y,Z,o){o=o||{};const L=D[name];if(!L){if(READY)console.warn
  if(o.q)q=o.q;
  const tint=o.col!=null?[((o.col>>16)&255)/255,((o.col>>8)&255)/255,(o.col&255)/255]:null;
  const K=o.k!=null?o.k:(window.__rgFxK||1);const mine=K>=.85;
- if(P.length>(mine?1400:650)||SYS.length>(mine?160:90))return null;
- const ems=[];for(const sys of L){const em={sys,x:X,y:Y,z:Z,q,s:s*(mine?1:Math.max(.55,K)),k:K,t:-C(sys.delay,0,R()),acc:0,bi:sys.bursts.map(()=>0),alive:0,tint,a:(o.a==null?1:o.a)*(mine?1:.72),life:o.life||0,f:o.follow||null,stop:0};SYS.push(em);ems.push(em)}return ems}
+ const bg=K<.55; // a fight the player is not part of: quiet, small, first to be dropped
+ if(!mine&&/Slash|SwordWave/.test(name))return null; // AI sword swings: the hit tells the story
+ if(P.length>(mine?1400:bg?300:650)||SYS.length>(mine?160:bg?40:90))return null;
+ const ems=[];for(const sys of L){const em={sys,x:X,y:Y,z:Z,q,s:s*(mine?1:bg?.5:Math.max(.55,K)),k:K,t:-C(sys.delay,0,R()),acc:0,bi:sys.bursts.map(()=>0),alive:0,tint,a:(o.a==null?1:o.a)*(mine?1:bg?.5:.72),life:o.life||0,f:o.follow||null,stop:0};SYS.push(em);ems.push(em)}return ems}
 const tmpv=[0,0,0];
 let last=0;
 function step(dt){
@@ -8620,29 +8622,29 @@ const H={
  mage:     {h:"ExplosionFireballFire",sp:"NovaFireRed",ul:"NovaFireRed",s:1.1,pj:"FireballSharpMissileFire",el:"SoulFireDeath",ch:"MagicChargeYellow"},
  assassin: {a:"SwordSlashMiniWhite",ac:12619775,h:"SwordHitMiniRed",hc:12619775,sp:"SoulMysticDeath",ul:"SwordSpinWhite",uc:9452799,s:1.1,pj:"MysticMissilePurple",el:"SoulMysticDeath",ch:"MagicChargeBlue"},
  bomber:   {h:"ExplosionFireballFire",sp:"ExplosionFireballSharpFire",ul:"NukeExplosionFire",s:1.25,pj:"GrenadeMissileFire",el:"SoulFireDeath",ch:"MagicChargeYellow"},
- sniper:   {h:"SwordHitYellowCritical",sp:"FlashExplosionRadial",ul:"LightningStrikeSharpTallBlue",s:1.1,pj:"LaserMissileBlue",el:"SoulElectricDeathBlue",ch:"MagicChargeBlue"},
+ sniper:   {h:"SwordHitYellowCritical",sp:"FlashExplosionRadial",ul:"MagicNovaExplosionBlue",s:1.1,pj:"LaserMissileBlue",el:"SoulElectricDeathBlue",ch:"MagicChargeBlue"},
  chain:    {h:"LightningBlastBlue",sp:"NovaLightningBlue",ul:"LightningStrikeSharpTallBlue",s:1.2,pj:"LightningMissileBlue",el:"SoulElectricDeathBlue",ch:"MagicChargeBlue"},
  golem:    {h:"HitDustExplosion",sp:"ToonRadialPunchHeavy",spc:16757808,ul:"ToonBodySlam",ulc:16757808,s:1.4,el:"SoulFireDeath",ch:"MagicChargeYellow"},
  plague:   {h:"PoisonExplosionSoft",sp:"PoisonSkullExplosion",ul:"PoisonExplosion2",s:1.1,pj:"GasMissileGreen",el:"SoulPoisonDeath",ch:"MagicChargeGreen"},
- kitsune:  {h:"EnergyExplosionBlue",sp:"NovaFireBlue",ul:"MagicPillarBlastBlue",s:1.1,el:"SoulFrostDeath",ch:"MagicChargeBlue"},
- phoenix:  {h:"ExplosionFireballFire",pj:"FireballMissileFire",sp:"NovaFireRed",ul:"ExplosionFireballFire",s:1,el:"SoulFireDeath",ch:"MagicChargeYellow"},
+ kitsune:  {h:"ExplosionFireballSoftBlue",sp:"NovaFireBlue",ul:"MagicPillarBlastBlue",s:1.1,el:"SoulFrostDeath",ch:"MagicChargeBlue"},
+ phoenix:  {h:"ExplosionNovaSmallFire",pj:"FireballMissileFire",sp:"ExplosionNovaFire",ul:"ExplosionNovaFire",s:1,el:"SoulFireDeath",ch:"MagicChargeYellow"},
  reaper:   {h:"SwordHitMagicBlue",hc:11497727,sp:"NovaLightningPurple",spc:11497727,ul:"ShadowExplosion3",ul2:"SoulExplosionPurple",s:1.2,el:"SoulExplosionPurple",ch:"MagicChargeBlue"},
- cactus:   {h:"SpikyExplosionGreen",sp:"MagicNovaExplosionGreen",ul:"MagicPillarBlastGreen",s:1.1,pj:"SharpMissileGreen",el:"SoulPoisonDeath",ch:"MagicChargeGreen"},
+ cactus:   {h:"SpikyExplosionGreen",sp:"MagicNovaExplosionGreen",ul:"SpikyExplosionGreen",s:1.1,pj:"SharpMissileGreen",el:"SoulPoisonDeath",ch:"MagicChargeGreen"},
  wolf:     {a:"SwordSlashThinWhite",ac:7364863,h:"SwordHitMiniBlue",sp:"SwordSpinBlue",ul:"SwordWhirlwindBlue",s:1.2,el:"SoulEvilDeath",ch:"MagicChargeBlue"},
- thunder:  {h:"LightningExplosionYellow",sp:"NovaLightningYellow",ul:"LightningStrikeSharpTallBlue",s:1.2,el:"SoulElectricDeathYellow",ch:"MagicChargeYellow"},
+ thunder:  {ulc:16769354,h:"LightningExplosionYellow",sp:"NovaLightningYellow",ul:"LightningStrikeSharpTallBlue",s:1.2,el:"SoulElectricDeathYellow",ch:"MagicChargeYellow"},
  panda:    {h:"ToonPunchHeavy",sp:"ToonRadialPunchHeavy",ul:"ToonRadialPunchExtreme",s:1.2,el:"SoulGenericDeath",ch:"MagicChargeYellow"},
  scorpion: {h:"HitDustExplosion",hc:16762986,sp:"ToonBodySlam",spc:16762986,ul:"ToonRadialPunchExtreme",ulc:16762986,s:1.3,el:"SoulGenericDeath",ch:"MagicChargeYellow"},
- shroom:   {h:"PoisonExplosionSoft",sp:"PoisonExplosion2",ul:"PoisonSkullExplosion",s:1.1,pj:"GasMissileGreen",el:"SoulPoisonDeath",ch:"MagicChargeGreen"},
+ shroom:   {h:"EnergyExplosionPink",sp:"ExplosionNovaPink",ul:"MagicNovaExplosionPink",s:1.1,pj:"GasMissilePink",el:"SoulCuteDeath",ch:"MagicChargeGreen"},
  lizard:   {a:"SwordSlashThinRed",h:"SwordHitRed",sp:"SwordWaveRed",ul:"SwordWhirlwindRed",s:1.25,el:"SoulFireDeath",ch:"MagicChargeYellow"},
  treant:   {h:"HitDustExplosion",hc:8048736,sp:"MagicNovaExplosionGreen",ul:"MagicPillarBlastGreen",s:1.3,el:"SoulPoisonDeath",ch:"MagicChargeGreen"},
- celestial:{h:"EnergyExplosionYellow",pj:"SparkleMissileYellow",sp:"MagicNovaYellow",ul:"MagicPillarBlastYellow",s:1.1,el:"SoulElectricDeathYellow",ch:"MagicChargeYellow"},
- pirate:   {h:"ExplosionFireballFire",sp:"ExplosionFireballSharpFire",ul:"ExplosionFireballSharpFire",s:1.3,pj:"NovaMissileSmallFire",el:"SoulFireDeath",ch:"MagicChargeYellow"}
+ celestial:{h:"SparkleExplosionYellow",pj:"SparkleMissileYellow",sp:"MagicNovaYellow",ul:"MagicNovaExplosionYellow",s:1.1,el:"SoulElectricDeathYellow",ch:"MagicChargeYellow"},
+ pirate:   {h:"ExplosionFireballFire",sp:"ExplosionRoundFire",ul:"ExplosionFireballSharpFire",s:1.3,pj:"NovaMissileSmallFire",el:"SoulFireDeath",ch:"MagicChargeYellow"}
 };
 window.RG_HFX=H;
 const idOf=t=>{const h=t&&t.hero;if(!h)return null;const id=h.id;return H[id]?id:((typeof RG_BASE!=="undefined"&&RG_BASE[id]&&H[RG_BASE[id]])?RG_BASE[id]:null)};
 // ---- mute the old overlay layers while a mapped hero acts (projectile bodies, trails and beams stay) ----
 let SUP=0;
-function ctx(t,f){const prev=SUP,pk=window.__rgFxK;SUP=idOf(t)?1:0;if(t&&x.player)window.__rgFxK=t===x.player?.9:.62;try{return f()}finally{SUP=prev;window.__rgFxK=pk}}
+function ctx(t,f,c){const prev=SUP,pk=window.__rgFxK;SUP=idOf(t)?1:0;if(t&&x.player)window.__rgFxK=t===x.player?.9:(c===x.player||c===void 0?.62:.5);try{return f()}finally{SUP=prev;window.__rgFxK=pk}}
 window.__fxCtx=ctx;
 function mute(obj,names){if(!obj)return;for(const n of names){const o=obj[n];if(typeof o!=="function"||o.__m)continue;const w=function(){if(SUP&&E())return;return o.apply(this,arguments)};w.__m=1;obj[n]=w}}
 function muteAll(){mute(window.V3,["flash","ring","dome","debris","slash","spikes","smoke","boom"]);mute(window.FB,["boom","smoke","flame"]);
@@ -8650,13 +8652,14 @@ function muteAll(){mute(window.V3,["flash","ring","dome","debris","slash","spike
 muteAll();setTimeout(muteAll,3000);
 // tame the core's big flat flashes/rings while an ETFX hero acts (they covered half the phone screen)
 {const oMn=Mn;Mn=function(t,e,n,a,i){if(SUP&&E()){n=Math.min(n,1.8)*.8;i=(i??1.4)*.55}return oMn.call(this,t,e,n,a,i)};
- const oIa=ia;ia=function(t,e,n,a,i,s){if(SUP&&E()){a=Math.min(a,4.2);s=(s??.8)*.6}return oIa.call(this,t,e,n,a,i,s)};
- const oTn=tn;tn=function(t,e,n,a,i,s,r,o){if(SUP&&E()){i=Math.min(i,4.2);r=(r??1.4)*.6}return oTn.call(this,t,e,n,a,i,s,r,o)};
+ const oIa=ia;ia=function(t,e,n,a,i,s){if(SUP&&E()){a=Math.min(a,3);s=(s??.8)*.5}return oIa.call(this,t,e,n,a,i,s)};
+ const oTn=tn;tn=function(t,e,n,a,i,s,r,o){if(SUP&&E()){i=Math.min(i,3);r=(r??1.4)*.5}return oTn.call(this,t,e,n,a,i,s,r,o)};
  const oGn=gn;gn=function(t,e,n,a,i,s,r,o){if(SUP&&E()){i=Math.min(i,3.4);s=Math.min(s,3.4);o=(o??1.6)*.5}return oGn.call(this,t,e,n,a,i,s,r,o)};
- const oZn=zn;zn=function(t,e,n,a,i,s,r,o){if(SUP&&E()){a=Math.ceil(a*.4);s=(s??2)*.7}return oZn.call(this,t,e,n,a,i,s,r,o)};
+ const oZn=zn;zn=function(t,e,n,a,i,s,r,o){if(SUP&&E()){a=window.__rgFxK>=.85?Math.ceil(a*.4):0;if(!a)return;s=(s??2)*.7}return oZn.call(this,t,e,n,a,i,s,r,o)};
  const oWi=Wi;Wi=function(t,e,n,a,i,s,r,o,l){if(SUP&&E()){l=(l??2)*.45}return oWi.call(this,t,e,n,a,i,s,r,o,l)}}
 // ground scorch marks: shorter, smaller, fewer (they piled up into dark smudges on the phone screen)
-{let live=[];Ks=function(t,e,n,a){try{const now=x.t||0;live=live.filter(v=>v>now);if(live.length>=6)return;const d=Math.min(a||7,4.5);live.push(now+d);const i=Uk();i.position.set(t,.045,e);n=Math.min(n,2.6);i.scale.set(n,1,n);si(i,d,(q,r)=>{q.material.opacity=.42*Math.min(1,(1-r)*2.5)})}catch(er){}}}
+{let live=[];Ks=function(t,e,n,a){return; // scorch marks off: dark smudges read as dirt on a phone
+try{const now=x.t||0;live=live.filter(v=>v>now);if(live.length>=6)return;const d=Math.min(a||7,4.5);live.push(now+d);const i=Uk();i.position.set(t,.045,e);n=Math.min(n,2.6);i.scale.set(n,1,n);si(i,d,(q,r)=>{q.material.opacity=.42*Math.min(1,(1-r)*2.5)})}catch(er){}}}
 // stun readability: little stars above a stunned fighter's head (throttled per character)
 {const lastSt=new WeakMap();const oPs=Ps;Ps=function(t,e){const was=t&&t.stunT||0;const r=oPs.apply(this,arguments);try{const X=E();if(X&&t&&t.alive&&t.stunT>was+.05&&e>=.25){const now=performance.now();if(now-(lastSt.get(t)||0)>700){lastSt.set(t,now);X.play("StunStarExplosion",t.pos.x,2.3,t.pos.z,{s:t===x.player?1:.85})}}}catch(er){}return r}}
 // hero model streaming: during a match, models the fighters actually need jump to the front of the queue (before, the
@@ -8674,7 +8677,7 @@ const oVn=Vn;Vn=function(t,e){const s=SUP;return oVn.call(this,t,typeof e==="fun
 
 const oJ=Jn;Jn=function(t,e,n){const id=idOf(t);if(!id)return oJ.apply(this,arguments);
  const a0=t.ammo,c0=t.fireCd;const r=ctx(t,()=>oJ.apply(this,arguments));if(t.combo===0&&(t.ammo!==a0||t.fireCd!==c0))t.__finT=performance.now()+450;
- try{const f=H[id],X=E();if(f.a&&X&&(t.ammo!==a0||t.fireCd!==c0)){let l=Math.hypot(e,n)||1;const u=e/l,v=n/l,yw=Math.atan2(u,v),cb=t.combo;if(cb===0)t.__finT=performance.now()+450;
+ try{const f=H[id],X=E();if(f.a&&X&&t===x.player&&(t.ammo!==a0||t.fireCd!==c0)){let l=Math.hypot(e,n)||1;const u=e/l,v=n/l,yw=Math.atan2(u,v),cb=t.combo;if(cb===0)t.__finT=performance.now()+450;
   Vn(.12,()=>{if(!t.alive)return;ctx(t,()=>X.play(cb===2&&f.a.indexOf("Thick")>0?f.a.replace("Thick","Thin"):f.a,t.pos.x+u*1.3,1.35,t.pos.z+v*1.3,{s:f.s*1.1*PS(t)*(cb===0?1.25:1),yaw:yw,col:f.ac}))})}}catch(err){}
  return r};
 const oF=fn;fn=function(t){return idOf(t)?ctx(t,()=>oF.apply(this,arguments)):oF.apply(this,arguments)};
@@ -8683,19 +8686,19 @@ const oK=Ka;Ka=function(t){return idOf(t)?ctx(t,()=>oK.apply(this,arguments)):oK
 window.__fxOld=id=>!!H[id];
 const lastHit=new WeakMap();
 const PS=t=>t&&t===x.player?1.2:1;
-window.__fxHit=function(c,t,col){const id=idOf(t),X=E();if(!id||!X||!c||!c.pos)return!1;const now=performance.now(),l=lastHit.get(c)||0;if(now-l<130)return!0;lastHit.set(c,now);
+window.__fxHit=function(c,t,col){const id=idOf(t),X=E();if(!id||!X||!c||!c.pos)return!1;const now=performance.now(),l=lastHit.get(c)||0,bg=t!==x.player&&c!==x.player;if(now-l<(bg?450:130))return!0;lastHit.set(c,now);
  const f=H[id],fin=t.__finT&&now<t.__finT;let nm=f.h;if(fin){const cr=nm.replace(/(Hit)(Blue|Red|Yellow|Green)(Mini)?$/,"Hit$2Critical");if(X.D[cr])nm=cr}
- ctx(t,()=>{X.play(nm,c.pos.x,1.25,c.pos.z,{s:f.s*PS(t)*(fin?1.3:1),col:f.hc});if(fin)X.play("HitDustExplosion",c.pos.x,.4,c.pos.z,{s:1.2*PS(t)})});
+ ctx(t,()=>{X.play(nm,c.pos.x,1.25,c.pos.z,{s:f.s*PS(t)*(fin&&!bg?1.3:1),col:f.hc});if(fin&&t===x.player)X.play("HitDustExplosion",c.pos.x,.4,c.pos.z,{s:1.2*PS(t)})},c);
  if(fin&&t===x.player)x.hs=Math.max(x.hs||0,.05);return!0};
 window.__fxCast=function(t,c,big){const id=idOf(t),X=E();if(!id||!X)return!1;const f=H[id],k=PS(t);
- ctx(t,()=>{X.play(f.ch,t.pos.x,.15,t.pos.z,{s:f.s*k*(big?1.2:.8),life:.5});
-  const go=()=>{if(!t.pos)return;ctx(t,()=>{X.play(big?f.ul:f.sp,t.pos.x,big?.3:.9,t.pos.z,{s:f.s*k*(big?1.3:1.05),col:big?f.ulc:f.spc});if(big&&f.ul2)X.play(f.ul2,t.pos.x,1,t.pos.z,{s:f.s*k*1.2});if(big){X.play("HitDustExplosion",t.pos.x,.3,t.pos.z,{s:2.2*k});if(t===x.player){x.shake=Math.max(x.shake||0,.2);x.hs=Math.max(x.hs||0,.06)}}})};
+ ctx(t,()=>{if(t===x.player)X.play(f.ch,t.pos.x,.15,t.pos.z,{s:f.s*k*(big?1.2:.8),life:.5});
+  const go=()=>{if(!t.pos)return;ctx(t,()=>{X.play(big?f.ul:f.sp,t.pos.x,big?.3:.9,t.pos.z,{s:f.s*k*(big?1.3:1.05),col:big?f.ulc:f.spc});if(big&&f.ul2)X.play(f.ul2,t.pos.x,1,t.pos.z,{s:f.s*k*1.2});if(big&&t===x.player){X.play("HitDustExplosion",t.pos.x,.3,t.pos.z,{s:2.2*k});if(t===x.player){x.shake=Math.max(x.shake||0,.2);x.hs=Math.max(x.hs||0,.06)}}})};
   big?Vn(.22,go):go()});return!0};
 window.__fxPaint=function(X0,Z0,R,c){if(!SUP)return!1;return!0}; // area paint inside a mapped attack: the cast effect already covers it
 window.__fxProj=function(p){const id=idOf(p&&p.t),X=E();if(!id||!X||!H[id].pj)return!1;const f=H[id];ctx(p.t,()=>X.play(f.pj,p.x,p.y,p.z,{s:f.s*.75*(p.t===x.player?1.2:1),follow:p,col:f.pc}));return!0};
 // direct damage from the game core (old heroes' base attacks) -> impact effect too
 const oCt=Ct;Ct=function(c,d,t){const was=c&&c.alive;const r=oCt.apply(this,arguments);try{const id=idOf(t);if(r&&d>=5&&t&&t.hero&&c&&c.pos&&id)window.__fxHit(c,t);
- if(was&&c&&!c.alive&&id&&E()){const f=H[id];ctx(t,()=>E().play(f.el||"SoulGenericDeath",c.pos.x,.6,c.pos.z,{s:.9*PS(t)}))}}catch(e){}return r};
+ if(was&&c&&!c.alive&&id&&E()){const f=H[id];ctx(t,()=>E().play(f.el||"SoulGenericDeath",c.pos.x,.6,c.pos.z,{s:.9*PS(t)}),c)}}catch(e){}return r};
 // core-game projectiles (original heroes) get the pack's missile trails
 const TR=[];const oLe2=Le;Le=function(dt){const r=oLe2.apply(this,arguments);try{const X=E();if(X&&typeof sa!=="undefined"){
  for(const b of sa){if(b.__fx)continue;b.__fx=1;const id=idOf(b.owner);if(!id||!H[id].pj||!b.o)continue;const P=b.o.position,f={x:P.x,y:Math.max(.9,P.y),z:P.z,b};TR.push(f);
