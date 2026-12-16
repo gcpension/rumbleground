@@ -7820,7 +7820,7 @@ const heal=(c,f)=>{if(!c.alive)return;c.hp=Math.min(c.hero.hp,c.hp+c.hero.hp*f);
 const tp=(t,X,Z)=>{if(Ya(X,Z,ai+.05))return!1;t.pos.set(X,0,Z);t.vel.set(0,0,0);t.kb&&t.kb.set(0,0,0);t.path=null;t.pathT=0;return!0};
 const bolt=(t,e,n,d,yo,proj)=>{let s=Math.sin(yo),c=Math.cos(yo),E=e*c+n*s,N=-e*s+n*c,h=t.hero;if(!h.proj||proj){t.hero=Object.assign({},h,{proj:proj||"bolt"})}try{Jp(t,E,N,d)}finally{t.hero=h}return sa[sa.length-1]};
 const lightning=(t,c,d,col)=>{try{window.__rgBoltFx&&window.__rgBoltFx(c.pos.x,c.pos.z,col)}catch(e){}js(c.pos.x,11,c.pos.z,c.pos.x,.3,c.pos.z,col,.8,.3,2.2);Mn(fe.set(c.pos.x,1.4,c.pos.z),col,3.4,.22,1.4);yn(c.pos.x,c.pos.z,col,.3,2.6,.3,2);hit(c,d,t,col);Ps(c,.35);We(t)&&oe.bolt(1)};
-const dashLine=(t,e,n,L,col,d,o={})=>{let u=t.pos.x,h=t.pos.z,X=u,Z=h;for(let b=.5;b<=L;b+=.5){let q=u+e*b,w=h+n*b;if(Ya(q,w,ai+.08))break;X=q;Z=w}for(let g=1;g<8;g++)Ma(fe.set(bt(u,X,g/8),1.4,bt(h,Z,g/8)),col,2,.35,.6,.6);js(u,1.4,h,X,1.4,Z,col,.9,.3,1.6);try{window.__rgDashFx&&window.__rgDashFx(u,h,X,Z,col)}catch(e){}const S=new Set;for(let c of x.chars){if(!c.alive||c.team===t.team)continue;let px=c.pos.x-u,pz=c.pos.z-h,k=px*e+pz*n;if(k<0||k>Math.hypot(X-u,Z-h)+.8)continue;if(Math.abs(px*n-pz*e)<1.6&&!S.has(c)){S.add(c);hit(c,d,t,col);o.stun&&Ps(c,o.stun);o.burn&&Zl(c,o.burn,t);o.kb&&da(c,e,n,o.kb)}}tp(t,X,Z);t.aimYaw=t.yaw=Math.atan2(e,n);return [X,Z,S.size]};
+const dashLine=(t,e,n,L,col,d,o={})=>{if(!isFinite(e)||!isFinite(n)||(e*e+n*n)<1e-6){const Y=t.aimYaw??t.yaw??0;e=Math.sin(Y);n=Math.cos(Y)}let u=t.pos.x,h=t.pos.z,X=u,Z=h;for(let b=.5;b<=L;b+=.5){let q=u+e*b,w=h+n*b;if(Ya(q,w,ai+.08))break;X=q;Z=w}for(let g=1;g<8;g++)Ma(fe.set(bt(u,X,g/8),1.4,bt(h,Z,g/8)),col,2,.35,.6,.6);js(u,1.4,h,X,1.4,Z,col,.9,.3,1.6);try{window.__rgDashFx&&window.__rgDashFx(u,h,X,Z,col)}catch(e){}const S=new Set;for(let c of x.chars){if(!c.alive||c.team===t.team)continue;let px=c.pos.x-u,pz=c.pos.z-h,k=px*e+pz*n;if(k<0||k>Math.hypot(X-u,Z-h)+.8)continue;if(Math.abs(px*n-pz*e)<1.6&&!S.has(c)){S.add(c);hit(c,d,t,col);o.stun&&Ps(c,o.stun);o.burn&&Zl(c,o.burn,t);o.kb&&da(c,e,n,o.kb)}}tp(t,X,Z);t.aimYaw=t.yaw=Math.atan2(e,n);return [X,Z,S.size]};
 const tick=(n,dt,f)=>{for(let k=0;k<n;k++)D(k*dt,()=>f(k))};
 /* ---- specials ---- */
 const SP={
@@ -7886,7 +7886,7 @@ const heal=(c,f)=>{if(!c.alive)return;c.hp=Math.min(c.hero.hp,c.hp+c.hero.hp*f);
 const tp=(t,X,Z)=>{if(Ya(X,Z,ai+.05))return!1;t.pos.set(X,0,Z);t.vel.set(0,0,0);t.kb&&t.kb.set(0,0,0);t.path=null;t.pathT=0;return!0};
 const bolt=(t,e,n,d,yo,proj)=>{let s=Math.sin(yo),c=Math.cos(yo),E=e*c+n*s,N=-e*s+n*c,h=t.hero;if(!h.proj||proj)t.hero=Object.assign({},h,{proj:proj||"bolt"});try{Jp(t,E,N,d)}finally{t.hero=h}};
 const lightning=(t,c,d,col)=>{try{window.__rgBoltFx&&window.__rgBoltFx(c.pos.x,c.pos.z,col)}catch(e){}js(c.pos.x,11,c.pos.z,c.pos.x,.3,c.pos.z,col,.8,.3,2.2);Mn(fe.set(c.pos.x,1.4,c.pos.z),col,3.4,.22,1.4);yn(c.pos.x,c.pos.z,col,.3,2.6,.3,2);hit(c,d,t,col);Ps(c,.35)};
-const dashLine=(t,e,n,L,col,d,o={})=>{let u=t.pos.x,h=t.pos.z,X=u,Z=h;for(let b=.5;b<=L;b+=.5){let q=u+e*b,w=h+n*b;if(Ya(q,w,ai+.08))break;X=q;Z=w}for(let g=1;g<8;g++)Ma(fe.set(bt(u,X,g/8),1.4,bt(h,Z,g/8)),col,2,.35,.6,.6);js(u,1.4,h,X,1.4,Z,col,.9,.3,1.6);try{window.__rgDashFx&&window.__rgDashFx(u,h,X,Z,col)}catch(e){}for(let c of x.chars){if(!c.alive||c.team===t.team)continue;let px=c.pos.x-u,pz=c.pos.z-h,k=px*e+pz*n;if(k<0||k>Math.hypot(X-u,Z-h)+.8)continue;if(Math.abs(px*n-pz*e)<1.7){hit(c,d,t,col);o.stun&&Ps(c,o.stun);o.kb&&da(c,e,n,o.kb)}}tp(t,X,Z);t.aimYaw=t.yaw=Math.atan2(e,n);return[X,Z]};
+const dashLine=(t,e,n,L,col,d,o={})=>{if(!isFinite(e)||!isFinite(n)||(e*e+n*n)<1e-6){const Y=t.aimYaw??t.yaw??0;e=Math.sin(Y);n=Math.cos(Y)}let u=t.pos.x,h=t.pos.z,X=u,Z=h;for(let b=.5;b<=L;b+=.5){let q=u+e*b,w=h+n*b;if(Ya(q,w,ai+.08))break;X=q;Z=w}for(let g=1;g<8;g++)Ma(fe.set(bt(u,X,g/8),1.4,bt(h,Z,g/8)),col,2,.35,.6,.6);js(u,1.4,h,X,1.4,Z,col,.9,.3,1.6);try{window.__rgDashFx&&window.__rgDashFx(u,h,X,Z,col)}catch(e){}for(let c of x.chars){if(!c.alive||c.team===t.team)continue;let px=c.pos.x-u,pz=c.pos.z-h,k=px*e+pz*n;if(k<0||k>Math.hypot(X-u,Z-h)+.8)continue;if(Math.abs(px*n-pz*e)<1.7){hit(c,d,t,col);o.stun&&Ps(c,o.stun);o.kb&&da(c,e,n,o.kb)}}tp(t,X,Z);t.aimYaw=t.yaw=Math.atan2(e,n);return[X,Z]};
 const tick=(n,dt,f)=>{for(let k=0;k<n;k++)D(k*dt,()=>f(k))};
 /* ---- on-hit traits (fire on every hit the hero lands; small per-target cooldown) ---- */
 const TR={
@@ -8554,6 +8554,7 @@ function pcol(p,sys,m,u){let c=p.c;const tn=m.tint;let r=c[0]*tn[0],g=c[1]*tn[1]
 function pframe(p,sys,u){const uv=sys.uv;if(!uv)return 0;const tot=uv[2]===1?uv[0]:uv[0]*uv[1];const fo=C(uv[3],u,p.rr);let fr=Math.floor(((fo*uv[5]+p.fr0)%1)*tot+1e-4);if(uv[2]===1)fr+=uv[6]*uv[0];return Math.min(fr,uv[0]*uv[1]-1)}
 function drawMesh(p,sys,m,tile,u){const L=mlayer(sys.mesh,m.tex,m.add,tile);if(!L||L.n>=MAXM)return;const j=L.n++;
  let sz=p.sz,szy=p.szy,szz=p.szz||1;if(sys.sol){const so=sys.sol;const k=C(so[0],u,p.rr);sz*=k;if(so[1]){szy=szy*C(so[2],u,p.rr)/Math.max(1e-4,k);szz=szz*C(so[3],u,p.rr)/Math.max(1e-4,k)}}
+ const mcap=p.em.k>=.85?4.6:3;if(sz>mcap)sz=mcap;
  // orientation: alignment local(2)/world(1)/view(0)
  let q=[0,0,0,1];if(sys.ralign===2||sys.ralign===3)q=qmul(p.lq,sys.rot);else if(sys.ralign===0){const cq=ut.quaternion;q=[cq.x,cq.y,cq.z,cq.w]}
  // unity euler (x,y,z) in radians, left-handed -> convert
@@ -8570,12 +8571,12 @@ function draw(){
   const L=layer(m.tex,m.add,tile);if(L.n>=MAXI)continue;const j=L.n++*4;
   let sz=p.sz,szy=p.szy;
   if(sys.sol){const so=sys.sol;sz*=C(so[0],u,p.rr);if(so[1])szy=szy*C(so[2],u,p.rr)/Math.max(1e-4,C(so[0],u,p.rr))}
-  const cap=p.em.k>=.85?5.2:3;if(sz>cap)sz=cap;
+  const cap=p.em.k>=.85?3.8:2.4;if(sz>cap)sz=cap;const big=sz>2.2?2.2/sz:1;
   let c=p.c;const tn=m.tint;
   let r=c[0]*tn[0],g=c[1]*tn[1],b=c[2]*tn[2],a=c[3]*tn[3];
   if(sys.col_l){const cl=MG(sys.col_l,u,p.rr);r*=cl[0];g*=cl[1];b*=cl[2];a*=cl[3]}
   if(p.em.tint){const t=p.em.tint;const lum=Math.max(r,g,b);r=t[0]*lum;g=t[1]*lum;b=t[2]*lum}
-  a*=p.em.a;
+  a*=p.em.a*big*big;
   let fr=0;if(uv){const tot=uv[2]===1?uv[0]:uv[0]*uv[1];const fo=C(uv[3],u,p.rr);fr=Math.floor(((fo*uv[5]+p.fr0)%1)*tot+1e-4);if(uv[2]===1)fr+=uv[6]*uv[0];fr=Math.min(fr,uv[0]*uv[1]-1)}
   L.A.array[j]=p.x;L.A.array[j+1]=p.y;L.A.array[j+2]=p.z;L.A.array[j+3]=sz;
   let mode=0;
@@ -8609,7 +8610,7 @@ const H={
  knight:   {a:"SwordSlashThickYellow",h:"SwordHitYellow",sp:"SwordWhirlwindYellow",ul:"MagicPillarBlastYellow",s:1.3,el:"SoulElectricDeathYellow",ch:"MagicChargeYellow"},
  rogue:    {h:"SwordHitBlue",sp:"NovaFrost",ul:"MagicNovaBlue",s:1.1,pj:"FrostMissile",el:"SoulFrostDeath",ch:"MagicChargeBlue"},
  barbarian:{h:"ToonPunchMedium",sp:"ToonBodySlam",ul:"ToonRadialPunchExtreme",s:1.3,el:"SoulGenericDeath",ch:"MagicChargeYellow"},
- mage:     {h:"ExplosionFireballFire",sp:"NovaFireRed",ul:"ExplosionFireballSharpFire",s:1.1,pj:"FireballSharpMissileFire",el:"SoulFireDeath",ch:"MagicChargeYellow"},
+ mage:     {h:"ExplosionFireballFire",sp:"NovaFireRed",ul:"NovaFireRed",s:1.1,pj:"FireballSharpMissileFire",el:"SoulFireDeath",ch:"MagicChargeYellow"},
  assassin: {a:"SwordSlashMiniWhite",ac:12619775,h:"SwordHitMiniRed",hc:12619775,sp:"SoulMysticDeath",ul:"SwordSpinWhite",uc:9452799,s:1.1,pj:"MysticMissilePurple",el:"SoulMysticDeath",ch:"MagicChargeBlue"},
  bomber:   {h:"ExplosionFireballFire",sp:"ExplosionFireballSharpFire",ul:"ExplosionFireballSharpFire",s:1.25,pj:"GrenadeMissileFire",el:"SoulFireDeath",ch:"MagicChargeYellow"},
  sniper:   {h:"SwordHitYellowCritical",sp:"FlashExplosionRadial",ul:"LightningStrikeSharpTallBlue",s:1.1,pj:"LaserMissileBlue",el:"SoulElectricDeathBlue",ch:"MagicChargeBlue"},
@@ -8617,8 +8618,8 @@ const H={
  golem:    {h:"HitDustExplosion",sp:"ToonRadialPunchHeavy",spc:16757808,ul:"ToonBodySlam",ulc:16757808,s:1.4,el:"SoulFireDeath",ch:"MagicChargeYellow"},
  plague:   {h:"PoisonExplosionSoft",sp:"PoisonSkullExplosion",ul:"PoisonExplosion2",s:1.1,pj:"GasMissileGreen",el:"SoulPoisonDeath",ch:"MagicChargeGreen"},
  kitsune:  {h:"EnergyExplosionBlue",sp:"NovaFireBlue",ul:"MagicPillarBlastBlue",s:1.1,el:"SoulFrostDeath",ch:"MagicChargeBlue"},
- phoenix:  {h:"ExplosionFireballSharpFire",pj:"FireballMissileFire",sp:"NovaFireRed",ul:"ExplosionFireballFire",s:1,el:"SoulFireDeath",ch:"MagicChargeYellow"},
- reaper:   {h:"SwordHitMagicBlue",hc:11497727,sp:"NovaLightningPurple",ul:"SoulSuperEvilDeath",s:1.2,el:"SoulSuperEvilDeath",ch:"MagicChargeBlue"},
+ phoenix:  {h:"ExplosionFireballFire",pj:"FireballMissileFire",sp:"NovaFireRed",ul:"ExplosionFireballFire",s:1,el:"SoulFireDeath",ch:"MagicChargeYellow"},
+ reaper:   {h:"SwordHitMagicBlue",hc:11497727,sp:"NovaLightningPurple",spc:11497727,ul:"ShadowExplosion3",ul2:"SoulExplosionPurple",s:1.2,el:"SoulExplosionPurple",ch:"MagicChargeBlue"},
  cactus:   {h:"SwordHitMiniGreen",sp:"NovaGreen",ul:"MagicPillarBlastGreen",s:1.1,pj:"SharpMissileGreen",el:"SoulPoisonDeath",ch:"MagicChargeGreen"},
  wolf:     {a:"SwordSlashThinWhite",ac:7364863,h:"SwordHitMiniBlue",sp:"SwordSpinBlue",ul:"SwordWhirlwindBlue",s:1.2,el:"SoulEvilDeath",ch:"MagicChargeBlue"},
  thunder:  {h:"LightningBlastBlue",sp:"NovaLightningYellow",ul:"LightningStrikeSharpTallBlue",s:1.2,el:"SoulElectricDeathYellow",ch:"MagicChargeYellow"},
@@ -8640,6 +8641,15 @@ function mute(obj,names){if(!obj)return;for(const n of names){const o=obj[n];if(
 function muteAll(){mute(window.V3,["flash","ring","dome","debris","slash","spikes","smoke","boom"]);mute(window.FB,["boom","smoke","flame"]);
  const K=window.__rgKIT;if(K)mute(K,Object.keys(K));if(window.FX)mute(window.FX,["star","hitSpark"]);if(window.RV)mute(window.RV,["sparks"])}
 muteAll();setTimeout(muteAll,3000);
+// tame the core's big flat flashes/rings while an ETFX hero acts (they covered half the phone screen)
+{const oMn=Mn;Mn=function(t,e,n,a,i){if(SUP&&E()){n=Math.min(n,1.8)*.8;i=(i??1.4)*.55}return oMn.call(this,t,e,n,a,i)};
+ const oIa=ia;ia=function(t,e,n,a,i,s){if(SUP&&E()){a=Math.min(a,4.2);s=(s??.8)*.6}return oIa.call(this,t,e,n,a,i,s)};
+ const oTn=tn;tn=function(t,e,n,a,i,s,r,o){if(SUP&&E()){i=Math.min(i,4.2);r=(r??1.4)*.6}return oTn.call(this,t,e,n,a,i,s,r,o)};
+ const oGn=gn;gn=function(t,e,n,a,i,s,r,o){if(SUP&&E()){i=Math.min(i,3.4);s=Math.min(s,3.4);o=(o??1.6)*.5}return oGn.call(this,t,e,n,a,i,s,r,o)};
+ const oZn=zn;zn=function(t,e,n,a,i,s,r,o){if(SUP&&E()){a=Math.ceil(a*.4);s=(s??2)*.7}return oZn.call(this,t,e,n,a,i,s,r,o)};
+ const oWi=Wi;Wi=function(t,e,n,a,i,s,r,o,l){if(SUP&&E()){l=(l??2)*.45}return oWi.call(this,t,e,n,a,i,s,r,o,l)}}
+// ground scorch marks: shorter, smaller, fewer (they piled up into dark smudges on the phone screen)
+{let live=[];Ks=function(t,e,n,a){try{const now=x.t||0;live=live.filter(v=>v>now);if(live.length>=6)return;const d=Math.min(a||7,4.5);live.push(now+d);const i=Uk();i.position.set(t,.045,e);n=Math.min(n,2.6);i.scale.set(n,1,n);si(i,d,(q,r)=>{q.material.opacity=.42*Math.min(1,(1-r)*2.5)})}catch(er){}}}
 // keep the context across delayed callbacks
 const oVn=Vn;Vn=function(t,e){const s=SUP;return oVn.call(this,t,typeof e==="function"?function(){const p=SUP;SUP=s;try{return e.apply(this,arguments)}finally{SUP=p}}:e)};
 
@@ -8653,20 +8663,20 @@ const oK=Ka;Ka=function(t){return idOf(t)?ctx(t,()=>oK.apply(this,arguments)):oK
 // ---- hooks called from the attack layer ----
 window.__fxOld=id=>!!H[id];
 const lastHit=new WeakMap();
-const PS=t=>t&&t===x.player?1.45:1;
+const PS=t=>t&&t===x.player?1.2:1;
 window.__fxHit=function(c,t,col){const id=idOf(t),X=E();if(!id||!X||!c||!c.pos)return!1;const now=performance.now(),l=lastHit.get(c)||0;if(now-l<130)return!0;lastHit.set(c,now);
  const f=H[id],fin=t.__finT&&now<t.__finT;let nm=f.h;if(fin){const cr=nm.replace(/(Hit)(Blue|Red|Yellow|Green)(Mini)?$/,"Hit$2Critical");if(X.D[cr])nm=cr}
  ctx(t,()=>{X.play(nm,c.pos.x,1.25,c.pos.z,{s:f.s*PS(t)*(fin?1.3:1),col:f.hc});if(fin)X.play("HitDustExplosion",c.pos.x,.4,c.pos.z,{s:1.2*PS(t)})});
  if(fin&&t===x.player)x.hs=Math.max(x.hs||0,.05);return!0};
 window.__fxCast=function(t,c,big){const id=idOf(t),X=E();if(!id||!X)return!1;const f=H[id],k=PS(t);
  ctx(t,()=>{X.play(f.ch,t.pos.x,.15,t.pos.z,{s:f.s*k*(big?1.2:.8),life:.5});
-  const go=()=>{if(!t.pos)return;ctx(t,()=>{X.play(big?f.ul:f.sp,t.pos.x,big?.3:.9,t.pos.z,{s:f.s*k*(big?1.3:1.05),col:big?f.ulc:f.spc});if(big){X.play("HitDustExplosion",t.pos.x,.3,t.pos.z,{s:2.2*k});if(t===x.player){x.shake=Math.max(x.shake||0,.2);x.hs=Math.max(x.hs||0,.06)}}})};
+  const go=()=>{if(!t.pos)return;ctx(t,()=>{X.play(big?f.ul:f.sp,t.pos.x,big?.3:.9,t.pos.z,{s:f.s*k*(big?1.3:1.05),col:big?f.ulc:f.spc});if(big&&f.ul2)X.play(f.ul2,t.pos.x,1,t.pos.z,{s:f.s*k*1.2});if(big){X.play("HitDustExplosion",t.pos.x,.3,t.pos.z,{s:2.2*k});if(t===x.player){x.shake=Math.max(x.shake||0,.2);x.hs=Math.max(x.hs||0,.06)}}})};
   big?Vn(.22,go):go()});return!0};
 window.__fxPaint=function(X0,Z0,R,c){if(!SUP)return!1;return!0}; // area paint inside a mapped attack: the cast effect already covers it
 window.__fxProj=function(p){const id=idOf(p&&p.t),X=E();if(!id||!X||!H[id].pj)return!1;const f=H[id];ctx(p.t,()=>X.play(f.pj,p.x,p.y,p.z,{s:f.s*.75*(p.t===x.player?1.2:1),follow:p,col:f.pc}));return!0};
 // direct damage from the game core (old heroes' base attacks) -> impact effect too
 const oCt=Ct;Ct=function(c,d,t){const was=c&&c.alive;const r=oCt.apply(this,arguments);try{const id=idOf(t);if(r&&d>=5&&t&&t.hero&&c&&c.pos&&id)window.__fxHit(c,t);
- if(was&&c&&!c.alive&&id&&E()){const f=H[id];ctx(t,()=>E().play(f.el||"SoulGenericDeath",c.pos.x,.6,c.pos.z,{s:1.2*PS(t)}))}}catch(e){}return r};
+ if(was&&c&&!c.alive&&id&&E()){const f=H[id];ctx(t,()=>E().play(f.el||"SoulGenericDeath",c.pos.x,.6,c.pos.z,{s:.9*PS(t)}))}}catch(e){}return r};
 // core-game projectiles (original heroes) get the pack's missile trails
 const TR=[];const oLe2=Le;Le=function(dt){const r=oLe2.apply(this,arguments);try{const X=E();if(X&&typeof sa!=="undefined"){
  for(const b of sa){if(b.__fx)continue;b.__fx=1;const id=idOf(b.owner);if(!id||!H[id].pj||!b.o)continue;const P=b.o.position,f={x:P.x,y:Math.max(.9,P.y),z:P.z,b};TR.push(f);
