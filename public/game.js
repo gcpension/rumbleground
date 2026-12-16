@@ -8519,7 +8519,7 @@ function play(name,X,Y,Z,o){o=o||{};const L=D[name];if(!L){if(READY)console.warn
  const K=o.k!=null?o.k:(window.__rgFxK||1);const mine=K>=.85;
  const bg=K<.55; // a fight the player is not part of: quiet, small, first to be dropped
  if(!mine&&/Slash|SwordWave/.test(name))return null; // AI sword swings: the hit tells the story
- if(P.length>(mine?1400:bg?300:650)||SYS.length>(mine?160:bg?40:90))return null;
+ if(P.length>(mine?900:bg?250:500)||SYS.length>(mine?70:bg?25:55))return null;
  const ems=[];for(const sys of L){const em={sys,x:X,y:Y,z:Z,q,s:s*(mine?1:bg?.5:Math.max(.55,K)),k:K,t:-C(sys.delay,0,R()),acc:0,bi:sys.bursts.map(()=>0),alive:0,tint,a:(o.a==null?1:o.a)*(mine?1:bg?.5:.72),life:o.life||0,f:o.follow||null,stop:0};SYS.push(em);ems.push(em)}return ems}
 const tmpv=[0,0,0];
 let last=0;
@@ -8672,6 +8672,11 @@ try{const now=x.t||0;live=live.filter(v=>v>now);if(live.length>=6)return;const d
 // models that are next in the loading queue (before: too few loaded = any of 24 heroes, all loading at match start)
 try{rgPool=function(){const all=tt.map((r,o)=>o);try{const rd=i=>{const d=Di[tt[i].id];return!d||d.ready};const L=all.filter(rd);const need=x.size*2+1;if(L.length>=need)return L;
  const Q=window.__rgLoadQ||[];const rest=all.filter(i=>!rd(i)).sort((a,b)=>{const qa=Q.indexOf("m"+tt[a].id),qb=Q.indexOf("m"+tt[b].id);return(qa<0?99:qa)-(qb<0?99:qb)});return L.concat(rest.slice(0,need-L.length))}catch(e){return all}}}catch(e){}
+// harder, longer fights (17/12): everyone deals less damage (time-to-kill ~1.6x), the enemy AI is sharper and hits harder
+// relative to your side, so one button press no longer wipes the bots; ult charge slows with it (it fills from damage)
+try{if($M&&$M.length>=3){Object.assign($M[0],{react:1,spread:.42,cd:2,lead:.1,sp:.3});Object.assign($M[1],{react:.7,spread:.3,cd:1.5,lead:.22,sp:.5});Object.assign($M[2],{react:.45,spread:.18,cd:1.1,lead:.4,sp:.8})}}catch(e){}
+{const oRt=rt;rt=function(){const r=oRt.apply(this,arguments);try{if(!(typeof z!=="undefined"&&z.on)){const ED=[.68,.86,1][x.diff|0]||.86;
+ for(const n of x.chars||[]){if(n.boss)continue;if(n===x.player||n.isPlayer){n.dmgK=(n.dmgK||1)*.62}else if(x.player&&n.team===x.player.team){n.dmgK=(n.dmgK||1)*.5}else{const zd=(()=>{try{return Zo(n).dmg||1}catch(e){return 1}})();n.dmgK=(n.dmgK||1)/zd*ED}}}}catch(e){}return r}}
 // keep the context across delayed callbacks
 const oVn=Vn;Vn=function(t,e){const s=SUP;return oVn.call(this,t,typeof e==="function"?function(){const p=SUP;SUP=s;try{return e.apply(this,arguments)}finally{SUP=p}}:e)};
 
@@ -8686,7 +8691,7 @@ const oK=Ka;Ka=function(t){return idOf(t)?ctx(t,()=>oK.apply(this,arguments)):oK
 window.__fxOld=id=>!!H[id];
 const lastHit=new WeakMap();
 const PS=t=>t&&t===x.player?1.2:1;
-window.__fxHit=function(c,t,col){const id=idOf(t),X=E();if(!id||!X||!c||!c.pos)return!1;const now=performance.now(),l=lastHit.get(c)||0,bg=t!==x.player&&c!==x.player;if(now-l<(bg?450:130))return!0;lastHit.set(c,now);
+window.__fxHit=function(c,t,col){const id=idOf(t),X=E();if(!id||!X||!c||!c.pos)return!1;const now=performance.now(),l=lastHit.get(c)||0,bg=t!==x.player&&c!==x.player;if(now-l<(bg?900:130))return!0;lastHit.set(c,now);
  const f=H[id],fin=t.__finT&&now<t.__finT;let nm=f.h;if(fin){const cr=nm.replace(/(Hit)(Blue|Red|Yellow|Green)(Mini)?$/,"Hit$2Critical");if(X.D[cr])nm=cr}
  ctx(t,()=>{X.play(nm,c.pos.x,1.25,c.pos.z,{s:f.s*PS(t)*(fin&&!bg?1.3:1),col:f.hc});if(fin&&t===x.player)X.play("HitDustExplosion",c.pos.x,.4,c.pos.z,{s:1.2*PS(t)})},c);
  if(fin&&t===x.player)x.hs=Math.max(x.hs||0,.05);return!0};
