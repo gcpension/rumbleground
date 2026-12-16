@@ -8127,8 +8127,8 @@ kitsune:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range+2.6,.55);if(c){let d=c.pos.dist
  D(.04,()=>{if(!t.alive)return;const R=a.range+.8;V3.slash(t.pos.x,1.35,t.pos.z,e,n,R,10479871,3825407,.32,.3);V3.slash(t.pos.x,1.5,t.pos.z,e,n,R*.8,16777215,8378111,.26,-.35,1);
   for(let i=0;i<3;i++)FB.flame(t.pos.x+e*R*.8+r(-.7,.7),0,t.pos.z+n*R*.8+r(-.7,.7),1.2,.6,{re:1,col:5622015});
   for(const q of cone(t,e,n,a.range+.6,.4))hitK(q,a.dmg*m,t,8378111)});snd(t,"sword")},
-reaper:(t,e,n,a,m)=>{const E=window.ETFX,cb=t.combo||1;if(!E||!E.ready)return;D(.16,()=>{if(!t.alive)return;const R=a.range+1.3,yw=Math.atan2(e,n);
- if(cb>=3||cb===0){E.play("SwordWhirlwindWhite",t.pos.x,.9,t.pos.z,{s:1.25,col:9452799});E.play("SwordSpinWhite",t.pos.x,1.1,t.pos.z,{s:1.1,col:12619775})}
+reaper:(t,e,n,a,m)=>{const E0=window.ETFX,E=E0&&E0.ready?E0:{play(){}},cb=t.combo;D(.16,()=>{if(!t.alive)return;const R=a.range+1.3,yw=Math.atan2(e,n);
+ if(cb===0){E.play("SwordWhirlwindWhite",t.pos.x,.9,t.pos.z,{s:1.25,col:9452799});E.play("SwordSpinWhite",t.pos.x,1.1,t.pos.z,{s:1.1,col:12619775})}
  else{E.play(cb===2?"SwordSlashThinWhite":"SwordSlashThickWhite",t.pos.x+e*1.3,1.35,t.pos.z+n*1.3,{s:1.45,yaw:yw,col:cb===2?14203135:9452799})}
  for(const c of cone(t,e,n,a.range+1,-.35)){hitK(c,a.dmg*.9*m,t,9452799,"void",.4);E.play("SwordHitMagicBlue",c.pos.x,1.3,c.pos.z,{s:1.1,col:11497727})}});snd(t,"sword",1.2)}};
 const oJn3=Jn;Jn=function(t,e,n){const a=t&&t.hero,f=a&&ATK[a.id];if(!f||z.on||!t||t.net||t.ball||ze.drib===t)return oJn3.apply(this,arguments);
