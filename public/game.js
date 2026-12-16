@@ -64,7 +64,7 @@ const rgLook=root=>{if(!RGP.look)return;let L=rgLK.get(root);if(L===void 0){L=[]
 /* test new hero models before they replace the old ones: ?new=mage,knight loads assets/k/m<id>2.glb and assets/xa_<id>2.json */
 const rgAlt=(()=>{try{const m=/[?&]new=([a-z,]+)/.exec(location.search);return m?m[1].split(","):[]}catch{return[]}})();
 /* bump when a new hero file changes, so phones don't keep a cached copy */
-const RG_NEWV="8";
+const RG_NEWV="9";
 const rgOldHeroes=/[?&]oldheroes=1/.test(location.search);
 const rgAltHas=id=>!rgOldHeroes&&/^(assassin|barbarian|bomber|chain|knight|mage|rogue|sniper|valkyrie|golem|plague|kitsune|phoenix|pirate|cactus|thunder|wolf|scorpion|panda|shroom|lizard|treant|celestial|reaper)$/.test(id);
 const rgNewAtk=!/[?&]oldatk=1/.test(location.search),rgNewMap=!/[?&]oldmap=1/.test(location.search),rgMapSet=new Set(["pbarrel","pbridge","pcastle_blue","pcastle_red","pchurch","pcrates","pgate","phome_blue","phome_red","prock","ptower_blue","ptower_red","ptree","pwall","pwell","pwindmill"]);
@@ -8361,3 +8361,10 @@ window.FB=FB;
 const oLe=Le;Le=function(t){const rr=oLe.apply(this,arguments);try{step(Math.min(t,.05))}catch(e){console.warn("fb",e&&e.message)}return rr};window.__step=Le;
 {let w=0;const oRt=rt;rt=function(...A){const r0=oRt.apply(this,A);if(!w){w=1;try{if(!added){Ie.add(ROOT);added=!0}for(const k in L)L[k].me.count=1;try{wt.compile(Ie,ut)}catch(e){}for(const k in L)L[k].me.count=0}catch(e){}}return r0}}
 })()}catch(e){console.warn("fb38",e)}
+/* rim39: soft rim light on all character skinned meshes so heroes pop from the ground */
+try{(function(){if(/[?&]norim=1/.test(location.search))return;const RIM=`
+{vec3 _v=normalize(vViewPosition);float _r=1.0-clamp(dot(normalize(normal),_v),0.,1.);_r=smoothstep(.45,1.,_r);totalEmissiveRadiance+=vec3(1.,.95,.85)*_r*.42;}
+`;
+function patch(m){if(!m||m.__rim||!(m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial))return;m.__rim=1;const o=m.onBeforeCompile;m.onBeforeCompile=function(sh,r){o&&o.call(this,sh,r);sh.fragmentShader=sh.fragmentShader.replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>"+RIM)};const ck=m.customProgramCacheKey;m.customProgramCacheKey=function(){return (ck?ck.call(this):"")+"rim"};m.needsUpdate=!0}
+setInterval(()=>{try{for(const c of x.chars||[]){const g=c.mesh||c.g||c.obj;(g&&g.traverse?g:null)&&g.traverse(o=>{if(o.isSkinnedMesh){Array.isArray(o.material)?o.material.forEach(patch):patch(o.material)}})}}catch(e){}},700);
+})()}catch(e){console.warn("rim39",e)}
