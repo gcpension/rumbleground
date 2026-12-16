@@ -8709,13 +8709,6 @@ try{if(/[?&]diag=1/.test(location.search)){const R=window.__dbg&&__dbg.renderer|
   if((tick.k=(tick.k|0)+1)%15===0){const srt=[...fr].sort((a,b)=>b-a),avg=fr.reduce((a,b)=>a+b,0)/fr.length;const pm=performance.memory?" heap "+(performance.memory.usedJSHeapSize/1e6|0)+"MB":"";
    box.textContent="FPS "+Math.round(1e3/avg)+"  worst "+(srt[0]|0)+"ms  >100ms: "+fr.filter(v=>v>100).length+"\nshaders "+(R.info.programs?R.info.programs.length:0)+"  tex "+R.info.memory.textures+"  models "+m2+"  fx "+(window.ETFX?ETFX.SYS.length:0)+pm+"\nGPU lost "+lost+(prev.length?"\nlast session:\n"+prev.slice(-6).map(l=>l.t+" "+l.ms+"ms "+(l.step!=null?"step "+l.step+" ren "+l.ren+" ":"")+l.why).join("\n"):"")+(log.length?"\nnow:\n"+log.slice(-6).map(l=>l.t+" "+l.ms+"ms step "+l.step+" ren "+l.ren+" "+l.why).join("\n"):"")}};
  requestAnimationFrame(tick)}}catch(e){console.warn("diag",e)}
-// phone smoothness (17/12, from the on-device ?diag=1 bench: lowest preset 51 fps vs 39 at the default phone preset,
-// shadows off +17 fps, grass off +19): phones run the lowest preset, shadows refresh every 3rd frame, grass thinned more
-try{const PHN=(()=>{try{return matchMedia("(pointer: coarse)").matches}catch(e){return!1}})(),FREE=/[?&](diag|sharp|full)=1/.test(location.search);
- if(PHN&&!FREE){const oGi=Gi;Gi=function(s){return oGi.call(this,0)};
-  const oRt3=rt;rt=function(){try{Gi(0)}catch(e){}const r=oRt3.apply(this,arguments);setTimeout(()=>{try{const g=ya.grass;if(g&&!g.__thin){g.__thin=1;g.count=Math.max(40,Math.round(g.count*.6))}}catch(e){}},900);return r};
-  let fc=0;const oLeP=Le;Le=function(d){const r=oLeP.apply(this,arguments);try{if(x.mode==="play"&&typeof On!=="undefined"&&On.shadow){On.shadow.autoUpdate=!1;if(++fc%3===0)On.shadow.needsUpdate=!0}}catch(e){}return r};
-  setTimeout(()=>{try{Gi(0)}catch(e){}},500)}}catch(e){}
 // keep the context across delayed callbacks
 const oVn=Vn;Vn=function(t,e){const s=SUP;return oVn.call(this,t,typeof e==="function"?function(){const p=SUP;SUP=s;try{return e.apply(this,arguments)}finally{SUP=p}}:e)};
 
