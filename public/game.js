@@ -8600,7 +8600,7 @@ function draw(){
  for(const k in LAY){const L=LAY[k];L.im.count=L.n;if(L.n){L.A.needsUpdate=L.B.needsUpdate=L.C.needsUpdate=L.D.needsUpdate=L.E.needsUpdate=!0}}
 }
 const oLe=Le;Le=function(d){oLe.apply(this,arguments);try{const dt=Math.min(.05,d||1/60);step(dt);draw()}catch(e){if(!window.__etfxErr){window.__etfxErr=1;console.warn("etfx",e)}}};
-window.ETFX={play,get ready(){return READY},D,P,SYS,names:()=>Object.keys(D)};
+window.ETFX={play,get ready(){return READY},D,P,SYS,names:()=>Object.keys(D),get nl(){return Object.keys(LAY).length+Object.keys(MLAY).length}};
 // warm-up: while the player sits in the menu, play every effect once far under the map (tiny), so textures upload and
 // shaders compile before the first fight instead of freezing the opening seconds of a match
 {let q=null,i=0;const tick=()=>{try{if(!READY)return setTimeout(tick,500);if(!q)q=Object.keys(D);
@@ -8667,6 +8667,7 @@ try{const now=x.t||0;live=live.filter(v=>v>now);if(live.length>=6)return;const d
 {let last=0;const PH=(()=>{try{return matchMedia("(pointer: coarse)").matches}catch(e){return!1}})();
  window.__rgLoadHold=()=>{try{const Q=window.__rgLoadQ;if(!Q||!Q.length)return!1;const now=performance.now();
   if(x.mode==="play"&&!x.over&&!x.paused){const need=new Set((x.chars||[]).map(c=>"m"+c.hero.id));const i=Q.findIndex(n=>need.has(n));if(i<0)return!0;if(i>0){const n=Q.splice(i,1)[0];Q.unshift(n)}last=now;return!1}
+  try{const sel="m"+tt[x.hero].id,k=Q.indexOf(sel);if(k>0){Q.splice(k,1);Q.unshift(sel)}if(PH&&Q[0]!==sel&&(window.__mReady|0)>=11)return!0}catch(e){}
   if(PH&&now-last<900)return!0;last=now;return!1}catch(e){return!1}}}
 // match line-ups: AI fighters come from heroes whose models are already loaded; only the shortfall is filled with
 // models that are next in the loading queue (before: too few loaded = any of 24 heroes, all loading at match start)
@@ -8686,11 +8687,28 @@ window.rgConeT=function(t,R,a,i){try{let dx=a,dz=i,l=Math.hypot(dx,dz);if(l<.2){
 {const TEL=(t,big,f)=>{t.__tel=1;t.busyT=Math.max(t.busyT||0,big?.6:.45);try{ia(t.pos.x,t.pos.z,16724016,big?5.5:3.4,big?.6:.45,1.6);Pn(fe.set(t.pos.x,4.2,t.pos.z),"!","#ff4a3a")}catch(e){}
   Vn(big?.6:.45,()=>{t.__tel=0;if(!t.alive||x.over)return;try{f()}catch(e){}})};
  const oF2=fn;fn=function(t,e,n){if(t&&!t.isPlayer&&!t.net&&!t.boss&&x.mode==="play"&&!(typeof z!=="undefined"&&z.on)&&t.spCd<=0&&!t.__tel&&x.player&&t.team!==x.player.team&&t.pos.distanceTo(x.player.pos)<18){const A=arguments,me=this;TEL(t,0,()=>oF2.apply(me,A));t.spCd=Math.max(t.spCd||0,.7);return!0}
-  if(t&&t.__tel)return!1;const c0=t&&t.spCd||0;const r=oF2.apply(this,arguments);try{if(t&&t.spCd>c0+.05)t.spCd*=1.5}catch(e){}return r};
+  if(t&&t.__tel)return!1;const c0=t&&t.spCd||0;const r=oF2.apply(this,arguments);try{if(t&&t.spCd>c0+.05)t.spCd*=1.8}catch(e){}return r};
  const oK2=Ka;Ka=function(t,e,n){if(t&&!t.isPlayer&&!t.net&&!t.boss&&x.mode==="play"&&!(typeof z!=="undefined"&&z.on)&&t.ult>=100&&!t.__tel&&x.player&&t.team!==x.player.team&&t.pos.distanceTo(x.player.pos)<20){const A=arguments,me=this;TEL(t,1,()=>oK2.apply(me,A));return!0}
   if(t&&t.__tel)return!1;return oK2.apply(this,arguments)}}
 // slower rhythm: basic attacks a bit slower, so each hit is a choice rather than a stream
-{const oJ2=Jn;Jn=function(t){const c0=t&&t.fireCd;const r=oJ2.apply(this,arguments);try{if(t&&t.fireCd>(c0||0)+.02)t.fireCd*=1.18}catch(e){}return r}}
+{const oJ2=Jn;Jn=function(t){const c0=t&&t.fireCd;const r=oJ2.apply(this,arguments);try{if(t&&t.fireCd>(c0||0)+.02)t.fireCd*=1.35}catch(e){}return r}}
+// ---- ?diag=1: on-phone stutter diagnostics. Every frame over 120 ms is logged with what happened in it (new shaders,
+// a hero model arriving, a new effect layer, game step vs render time); the log survives a reload, so after the page
+// reloads by itself the previous session's last slow frames are still shown. ----
+try{if(/[?&]diag=1/.test(location.search)){const R=window.__dbg&&__dbg.renderer||wt;const KEY="rgDiag";let prev=[];try{prev=JSON.parse(sessionStorage.getItem(KEY)||"[]")}catch(e){}
+ const box=document.createElement("div");box.style.cssText="position:fixed;left:6px;top:calc(env(safe-area-inset-top) + 6px);z-index:999;font:600 10px/1.35 ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.72);padding:5px 7px;border-radius:8px;pointer-events:none;max-width:70vw;white-space:pre";document.body.appendChild(box);
+ const log=[];let fr=[],cur={s:0,r:0,np:0},last=performance.now(),mr=window.__mReady|0,nl=0,lost=+(sessionStorage.getItem("rgLostN")||0);
+ try{R.domElement.addEventListener("webglcontextlost",()=>{lost++;sessionStorage.setItem("rgLostN",lost);log.push({t:new Date().toTimeString().slice(0,8),ms:0,why:"CONTEXT LOST"});sessionStorage.setItem(KEY,JSON.stringify(log.slice(-12)))})}catch(e){}
+ const oLeD=Le;Le=function(){const t=performance.now();const r=oLeD.apply(this,arguments);cur.s+=performance.now()-t;return r};
+ const oRen=R.render.bind(R);R.render=function(a,c){const t=performance.now(),p0=R.info.programs?R.info.programs.length:0;const r=oRen(a,c);cur.r+=performance.now()-t;cur.np+=(R.info.programs?R.info.programs.length:0)-p0;return r};
+ const tick=now=>{requestAnimationFrame(tick);const dt=now-last;last=now;fr.push(dt);if(fr.length>300)fr.shift();
+  const m2=window.__mReady|0,n2=window.ETFX&&ETFX.nl||0;
+  if(dt>120&&x.mode==="play"){const why=[];if(cur.np)why.push("shaders+"+cur.np);if(m2!==mr)why.push("model");if(n2!==nl)why.push("fx-layer+"+(n2-nl));
+   log.push({t:new Date().toTimeString().slice(0,8),ms:dt|0,step:cur.s|0,ren:cur.r|0,why:why.join(" ")||(cur.s+cur.r<dt*.4?"gpu/browser":"js")});if(log.length>40)log.shift();try{sessionStorage.setItem(KEY,JSON.stringify(log.slice(-12)))}catch(e){}}
+  mr=m2;nl=n2;cur={s:0,r:0,np:0};
+  if((tick.k=(tick.k|0)+1)%15===0){const srt=[...fr].sort((a,b)=>b-a),avg=fr.reduce((a,b)=>a+b,0)/fr.length;const pm=performance.memory?" heap "+(performance.memory.usedJSHeapSize/1e6|0)+"MB":"";
+   box.textContent="FPS "+Math.round(1e3/avg)+"  worst "+(srt[0]|0)+"ms  >100ms: "+fr.filter(v=>v>100).length+"\nshaders "+(R.info.programs?R.info.programs.length:0)+"  tex "+R.info.memory.textures+"  models "+m2+"  fx "+(window.ETFX?ETFX.SYS.length:0)+pm+"\nGPU lost "+lost+(prev.length?"\nlast session:\n"+prev.slice(-6).map(l=>l.t+" "+l.ms+"ms "+(l.step!=null?"step "+l.step+" ren "+l.ren+" ":"")+l.why).join("\n"):"")+(log.length?"\nnow:\n"+log.slice(-6).map(l=>l.t+" "+l.ms+"ms step "+l.step+" ren "+l.ren+" "+l.why).join("\n"):"")}};
+ requestAnimationFrame(tick)}}catch(e){console.warn("diag",e)}
 // keep the context across delayed callbacks
 const oVn=Vn;Vn=function(t,e){const s=SUP;return oVn.call(this,t,typeof e==="function"?function(){const p=SUP;SUP=s;try{return e.apply(this,arguments)}finally{SUP=p}}:e)};
 
