@@ -8703,12 +8703,25 @@ try{if(/[?&]diag=1/.test(location.search)){const R=window.__dbg&&__dbg.renderer|
  const oRen=R.render.bind(R);R.render=function(a,c){const t=performance.now(),p0=R.info.programs?R.info.programs.length:0;const r=oRen(a,c);cur.r+=performance.now()-t;cur.np+=(R.info.programs?R.info.programs.length:0)-p0;return r};
  const tick=now=>{requestAnimationFrame(tick);const dt=now-last;last=now;fr.push(dt);if(fr.length>300)fr.shift();
   const m2=window.__mReady|0,n2=window.ETFX&&ETFX.nl||0;
-  if(dt>120&&x.mode==="play"){const why=[];if(cur.np)why.push("shaders+"+cur.np);if(m2!==mr)why.push("model");if(n2!==nl)why.push("fx-layer+"+(n2-nl));
+  if(dt>120&&x.mode==="play"){const why=[];if(cur.np)why.push("shaders+"+cur.np);if(m2!==mr)why.push("model");if(n2!==nl)why.push("fx-layer+"+(n2-nl));try{const tx=R.info.memory.textures,gx=R.info.memory.geometries;if(tx>(tick.tx|0))why.push("tex+"+(tx-(tick.tx|0)));if(gx>(tick.gx|0))why.push("geo+"+(gx-(tick.gx|0)))}catch(e){}
    log.push({t:new Date().toTimeString().slice(0,8),ms:dt|0,step:cur.s|0,ren:cur.r|0,why:why.join(" ")||(cur.s+cur.r<dt*.4?"gpu/browser":"js")});if(log.length>40)log.shift();try{sessionStorage.setItem(KEY,JSON.stringify(log.slice(-12)))}catch(e){}}
-  mr=m2;nl=n2;cur={s:0,r:0,np:0};
+  mr=m2;nl=n2;cur={s:0,r:0,np:0};try{tick.tx=R.info.memory.textures;tick.gx=R.info.memory.geometries}catch(e){}
   if((tick.k=(tick.k|0)+1)%15===0){const srt=[...fr].sort((a,b)=>b-a),avg=fr.reduce((a,b)=>a+b,0)/fr.length;const pm=performance.memory?" heap "+(performance.memory.usedJSHeapSize/1e6|0)+"MB":"";
-   box.textContent="FPS "+Math.round(1e3/avg)+"  worst "+(srt[0]|0)+"ms  >100ms: "+fr.filter(v=>v>100).length+"\nshaders "+(R.info.programs?R.info.programs.length:0)+"  tex "+R.info.memory.textures+"  models "+m2+"  fx "+(window.ETFX?ETFX.SYS.length:0)+pm+"\nGPU lost "+lost+(prev.length?"\nlast session:\n"+prev.slice(-6).map(l=>l.t+" "+l.ms+"ms "+(l.step!=null?"step "+l.step+" ren "+l.ren+" ":"")+l.why).join("\n"):"")+(log.length?"\nnow:\n"+log.slice(-6).map(l=>l.t+" "+l.ms+"ms step "+l.step+" ren "+l.ren+" "+l.why).join("\n"):"")}};
+   box.textContent="FPS "+Math.round(1e3/avg)+"  worst "+(srt[0]|0)+"ms  >100ms: "+fr.filter(v=>v>100).length+"\nshaders "+(R.info.programs?R.info.programs.length:0)+"  tex "+R.info.memory.textures+"  models "+m2+"  fx "+(window.ETFX?ETFX.SYS.length:0)+pm+"\nGPU lost "+lost+"  freed "+(window.__rgFreed|0)+(prev.length?"\nlast session:\n"+prev.slice(-6).map(l=>l.t+" "+l.ms+"ms "+(l.step!=null?"step "+l.step+" ren "+l.ren+" ":"")+l.why).join("\n"):"")+(log.length?"\nnow:\n"+log.slice(-6).map(l=>l.t+" "+l.ms+"ms step "+l.step+" ren "+l.ren+" "+l.why).join("\n"):"")}};
  requestAnimationFrame(tick)}}catch(e){console.warn("diag",e)}
+// GPU memory relief (17/12): on-phone diag showed the WebGL context dying ("GPU lost") right after ~1 s stalls - iOS drops
+// the context when GPU memory runs out. During a match, the GPU copies (meshes, textures) of hero models that are NOT in the
+// match are released; nothing on screen changes. They upload again by themselves when needed back in the menu.
+try{const PHM=(()=>{try{return matchMedia("(pointer: coarse)").matches}catch(e){return!1}})();
+ const TK=["map","normalMap","emissiveMap","roughnessMap","metalnessMap","aoMap","alphaMap"];
+ const collect=(root,G,T)=>root.traverse(o=>{if(o.geometry){G.add(o.geometry);const L=o.userData&&o.userData.rgLodSet;if(L){L.hi&&G.add(L.hi);L.l1&&G.add(L.l1);L.l2&&G.add(L.l2)}}for(const m of[].concat(o.material||[]))if(m)for(const k of TK)m[k]&&T.add(m[k])});
+ window.__rgFree=function(){try{if(x.mode!=="play")return 0;const KG=new Set,KT=new Set;for(const c of x.chars||[])c.g&&collect(c.g,KG,KT);
+  const used=new Set((x.chars||[]).map(c=>c.hero.id));try{used.add(tt[x.hero].id)}catch(e){}let n=0;
+  for(const id in Di){if(used.has(id))continue;const a=Di[id]&&Di[id].asset,M=a&&Cn[a];if(!M||!M.scene)continue;const G=new Set,T=new Set;collect(M.scene,G,T);
+   try{for(const s of pi||[])if(s&&s.id===id&&s.g)collect(s.g,G,T)}catch(e){}
+   for(const g of G)if(!KG.has(g)){g.dispose();n++}for(const t of T)if(!KT.has(t)){t.dispose();n++}}
+  window.__rgFreed=(window.__rgFreed|0)+n;return n}catch(e){window.__rgFreeErr=String(e);return 0}};
+ if(PHM){const oRtF=rt;rt=function(){const r=oRtF.apply(this,arguments);setTimeout(()=>window.__rgFree(),1500);setTimeout(()=>window.__rgFree(),8000);return r}}}catch(e){}
 // keep the context across delayed callbacks
 const oVn=Vn;Vn=function(t,e){const s=SUP;return oVn.call(this,t,typeof e==="function"?function(){const p=SUP;SUP=s;try{return e.apply(this,arguments)}finally{SUP=p}}:e)};
 
