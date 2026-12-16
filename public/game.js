@@ -8084,7 +8084,7 @@ window.__rgKIT=KIT;const hitK=(c,d,t,col,kit,s)=>{if(Ct(c,d,t)){const X=c.pos.x,
 const ATK={
 cactus:(t,e,n,a,m)=>{for(const y of[-.13,0,.13]){const[E,N]=rot(e,n,y);shoot(t,"needle",E,N,{spd:44,range:a.range,onHit:(p,c)=>{hitK(c,a.dmg*(y?.55:.65)*m,t,9240426);FB.emit("fball",{x:p.x,y:1.3,z:p.z,s0:.6,s1:1.4,life:.2,re:1,col:9764728,loop:60});FB.smoke(p.x,1,p.z,1,.9,{re:1,col:13414242,a:.6,life:.8})}})}
  const[X,Z]=mz(t,e,n);FX.star(X,1.5,Z,1.4,11206570);FB.smoke(X,.6,Z,2,1.1,{re:1,col:13414242,a:.6,life:.9});snd(t,"bolt")},
-phoenix:(t,e,n,a,m)=>{for(const y of[-.11,0,.11]){const[E,N]=rot(e,n,y);shoot(t,"feather",E,N,{spd:46,range:a.range,pierce:1,spawn:(p)=>{FB.fireball(p,1.1);V3.trail(p,16740896,.55,{edge:16729088,len:8})},onHit:(p,c)=>{hitK(c,a.dmg*.5*m,t,16752688);FB.emit("boom",{x:c.pos.x,y:1,z:c.pos.z,s0:1.4,s1:2,life:.6,f0:1})}})}
+phoenix:(t,e,n,a,m)=>{for(const y of[-.11,0,.11]){const[E,N]=rot(e,n,y);shoot(t,"feather",E,N,{spd:46,range:a.range,pierce:1,spawn:(p)=>{FB.fireball(p,1.1);V3.trail(p,16740896,.55,{edge:16729088,len:8})},onHit:(p,c)=>{hitK(c,a.dmg*.5*m,t,16752688);(window.ETFX&&ETFX.ready?ETFX:{play(){}}).play("ExplosionFireballSharpFire",c.pos.x,1.1,c.pos.z,{s:.8})}})}
  const[X,Z]=mz(t,e,n);FB.emit("fball",{x:X,y:1.5,z:Z,s0:1,s1:2,life:.2,loop:60});FB.flame(X,.3,Z,1.4,.5);snd(t,"fire")},
 pirate:(t,e,n,a,m)=>{const boom=(p)=>{const X=p.x,Z=p.z;FB.boom(X,.5,Z,4.8);FB.smoke(X,.6,Z,3,2.2,{a:.75});V3.ring(X,Z,.5,4.8,16752688,.4);V3.dome(X,Z,.4,3.4,16752688,.3,.6);V3.debris('rock',X,.8,Z,12,{col:7037776,s0:.25,s1:.6});V3.flash(X,2,Z,16744448,50);RV.sparks(X,1,Z,16764006,14,13,.55,.5,{grav:14,up:3});shake(t,.24);
   for(const c of EN(t,X,Z,2.5))p.hits.has(c)||hit(c,a.dmg*.6*m,t,5963728)};
@@ -8092,7 +8092,7 @@ pirate:(t,e,n,a,m)=>{const boom=(p)=>{const X=p.x,Z=p.z;FB.boom(X,.5,Z,4.8);FB.s
  const[X,Z]=mz(t,e,n,1.4);FB.boom(X,1.2,Z,1.8,{solo:1,life:.6});FB.smoke(X,1.2,Z,2,1.2,{a:.6,life:1.1});V3.flash(X,2,Z,16752688,20);snd(t,"axe",1.3);lunge(t,-e,-n,3);shake(t,.09)},
 thunder:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range,.86);let X=c?c.pos.x:t.pos.x+e*a.range,Z=c?c.pos.z:t.pos.z+n*a.range;const sx=t.pos.x+e,sz=t.pos.z+n;
  V3.bolt(sx,1.6,sz,X,1.3,Z,8382463,.9,.2,2);V3.bolt(sx,1.6,sz,X,1.3,Z,11197951,.45,.14,0);FB.emit("fball",{x:sx,y:1.6,z:sz,s0:.8,s1:1.6,life:.2,re:1,col:8382463,loop:60});
- KIT.storm(X,Z,.9);c&&hit(c,a.dmg*m,t,8382463);snd(t,"bolt",1.2)},
+ (window.ETFX&&ETFX.ready?ETFX:{play(){}}).play("LightningStrikeSharpBlue",X,.2,Z,{s:1.4});(window.ETFX&&ETFX.ready?ETFX:{play(){}}).play("LightningBlastBlue",X,1.2,Z,{s:1.2});c&&hit(c,a.dmg*m,t,8382463);snd(t,"bolt",1.2)},
 celestial:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range+2,.6);shoot(t,"star",e,n,{spd:26,range:a.range+3,home:c,turn:5,spawn:(p)=>{FB.fireball(p,1.4,{re:1,col:16766800});V3.trail(p,16773800,.7,{edge:16756768,len:12})},onHit:(p,q)=>{hit(q,a.dmg*m,t,16773800,1.1);KIT.holy(p.x,p.z,1)}});
  const[X,Z]=mz(t,e,n);FB.emit("fball",{x:X,y:1.6,z:Z,s0:1,s1:2,life:.22,re:1,col:16766800,loop:60});V3.ring(t.pos.x,t.pos.z,.4,2.4,16773800,.3);snd(t,"fire",.8)},
 shroom:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range,.7);let X=c?c.pos.x:t.pos.x+e*a.range*.8,Z=c?c.pos.z:t.pos.z+n*a.range*.8;const d=Math.hypot(X-t.pos.x,Z-t.pos.z)||1,T0=.62;
@@ -8120,7 +8120,7 @@ scorpion:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range+1.8,.5);let X=c?c.pos.x:t.pos.
  const pts=[];for(let k=0;k<=8;k++){const f=k/8;pts.push([x0+(X-x0)*f,1.4+Math.sin(f*Math.PI)*2.6,z0+(Z-z0)*f])}for(let k=1;k<pts.length;k++)V3.bolt(pts[k-1][0],pts[k-1][1],pts[k-1][2],pts[k][0],pts[k][1],pts[k][2],16762986,.5,.22,0);
  KIT.poison(X,Z,.8);KIT.sand(X,Z,.6);c&&c.alive&&hit(c,a.dmg*m,t,16762986)});snd(t,"sword",.9)},
 treant:(t,e,n,a,m)=>{D(.1,()=>{if(!t.alive)return;const X=t.pos.x+e*1.9,Z=t.pos.z+n*1.9;KIT.nature(X,Z,1.1);shake(t,.12);for(const c of EN(t,X,Z,2.6))hit(c,a.dmg*1.2*m,t,8048736,1)});snd(t,"axe",1.1)},
-golem:(t,e,n,a,m)=>{lunge(t,e,n,3);D(.09,()=>{if(!t.alive)return;const X=t.pos.x+e*1.8,Z=t.pos.z+n*1.8;FB.boom(X,.3,Z,3.2);V3.debris('rock',X,.8,Z,10,{col:9131600,s0:.3,s1:.65});V3.ring(X,Z,.5,3.6,16739360,.3);V3.flash(X,2,Z,16739360,35);shake(t,.11);
+golem:(t,e,n,a,m)=>{lunge(t,e,n,3);D(.09,()=>{if(!t.alive)return;const X=t.pos.x+e*1.8,Z=t.pos.z+n*1.8;const E=(window.ETFX&&ETFX.ready?ETFX:{play(){}});E.play("ToonBodySlam",X,.15,Z,{s:1.5,col:16757808});E.play("HitDustExplosion",X,.6,Z,{s:2});V3.debris('rock',X,.8,Z,8,{col:9131600,s0:.3,s1:.65});shake(t,.11);
  for(const c of cone(t,e,n,a.range+.7,.4))hit(c,a.dmg*m,t,16739360,1)});snd(t,"axe",1.2)},
 kitsune:(t,e,n,a,m)=>{const c=aimT(t,e,n,a.range+2.6,.55);if(c){let d=c.pos.distanceTo(t.pos);if(d>a.range){let u=(c.pos.x-t.pos.x)/d,h=(c.pos.z-t.pos.z)/d,ox=t.pos.x,oz=t.pos.z;if(tp(t,c.pos.x-u*1.2,c.pos.z-h*1.2)){
   for(let g=0;g<5;g++){const f=g/5;FB.flame(ox+(t.pos.x-ox)*f,0,oz+(t.pos.z-oz)*f,1.3,.5,{re:1,col:5622015})}V3.bolt(ox,1.2,oz,t.pos.x,1.2,t.pos.z,8378111,.6,.2,0)}e=u;n=h}}
