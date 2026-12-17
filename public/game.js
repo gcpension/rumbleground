@@ -8707,7 +8707,7 @@ try{if(/[?&]diag=1/.test(location.search)){const R=window.__dbg&&__dbg.renderer|
    log.push({t:new Date().toTimeString().slice(0,8),ms:dt|0,step:cur.s|0,ren:cur.r|0,why:why.join(" ")||(cur.s+cur.r<dt*.4?"gpu/browser":"js")});if(log.length>40)log.shift();try{sessionStorage.setItem(KEY,JSON.stringify(log.slice(-12)))}catch(e){}}
   mr=m2;nl=n2;cur={s:0,r:0,np:0};try{tick.tx=R.info.memory.textures;tick.gx=R.info.memory.geometries}catch(e){}
   if((tick.k=(tick.k|0)+1)%15===0){const srt=[...fr].sort((a,b)=>b-a),avg=fr.reduce((a,b)=>a+b,0)/fr.length;const pm=performance.memory?" heap "+(performance.memory.usedJSHeapSize/1e6|0)+"MB":"";
-   box.textContent="FPS "+Math.round(1e3/avg)+"  worst "+(srt[0]|0)+"ms  >100ms: "+fr.filter(v=>v>100).length+"\nshaders "+(R.info.programs?R.info.programs.length:0)+"  tex "+R.info.memory.textures+"  models "+m2+"  fx "+(window.ETFX?ETFX.SYS.length:0)+pm+"\nGPU lost "+lost+"  freed "+(window.__rgFreed|0)+(prev.length?"\nlast session:\n"+prev.slice(-6).map(l=>l.t+" "+l.ms+"ms "+(l.step!=null?"step "+l.step+" ren "+l.ren+" ":"")+l.why).join("\n"):"")+(log.length?"\nnow:\n"+log.slice(-6).map(l=>l.t+" "+l.ms+"ms step "+l.step+" ren "+l.ren+" "+l.why).join("\n"):"")}};
+   box.textContent="FPS "+Math.round(1e3/avg)+"  worst "+(srt[0]|0)+"ms  >100ms: "+fr.filter(v=>v>100).length+"\nshaders "+(R.info.programs?R.info.programs.length:0)+"  tex "+R.info.memory.textures+"  models "+m2+"  fx "+(window.ETFX?ETFX.SYS.length:0)+pm+"\nGPU lost "+lost+"  freed "+(window.__rgFreed|0)+"/"+(window.__rgMapFreed|0)+"/"+(window.__rgCharFreed|0)+(prev.length?"\nlast session:\n"+prev.slice(-6).map(l=>l.t+" "+l.ms+"ms "+(l.step!=null?"step "+l.step+" ren "+l.ren+" ":"")+l.why).join("\n"):"")+(log.length?"\nnow:\n"+log.slice(-6).map(l=>l.t+" "+l.ms+"ms step "+l.step+" ren "+l.ren+" "+l.why).join("\n"):"")}};
  requestAnimationFrame(tick)}}catch(e){console.warn("diag",e)}
 // GPU memory relief (17/12): on-phone diag showed the WebGL context dying ("GPU lost") right after ~1 s stalls - iOS drops
 // the context when GPU memory runs out. During a match, the GPU copies (meshes, textures) of hero models that are NOT in the
@@ -8722,6 +8722,26 @@ try{const PHM=(()=>{try{return matchMedia("(pointer: coarse)").matches}catch(e){
    for(const g of G)if(!KG.has(g)){g.dispose();n++}for(const t of T)if(!KT.has(t)){t.dispose();n++}}
   window.__rgFreed=(window.__rgFreed|0)+n;return n}catch(e){window.__rgFreeErr=String(e);return 0}};
  if(PHM){const oRtF=rt;rt=function(){const r=oRtF.apply(this,arguments);setTimeout(()=>window.__rgFree(),1500);setTimeout(()=>window.__rgFree(),8000);return r}}}catch(e){}
+// MEMORY LEAK FIX (17/12): every arena map ever played stayed cached in the scene, hidden, with all its meshes and textures
+// still on the GPU. After a few matches on different maps the iPhone ran out of GPU memory and dropped the WebGL context
+// (the "GPU lost" + reload seen in ?diag=1). Now only the current map is kept; the others are released (rebuilt if picked again).
+try{const TKM=["map","normalMap","emissiveMap","roughnessMap","metalnessMap","aoMap","alphaMap","lightMap","bumpMap"];
+ const res=(root,G,M,T)=>root.traverse(o=>{if(o.geometry)G.add(o.geometry);for(const m of[].concat(o.material||[]))if(m){M.add(m);for(const k of TKM)m[k]&&T.add(m[k]);if(m.uniforms)for(const u in m.uniforms){const v=m.uniforms[u]&&m.uniforms[u].value;v&&v.isTexture&&T.add(v)}}});
+ window.__rgMapPrune=function(){try{const L=window.__rgL,c=L&&L.c;if(!c||!c.g)return 0;let n=0;const KG=new Set,KM=new Set,KT=new Set;
+  for(const k in c.g){const g=c.g[k];if(g&&c.on&&+k===+c.k)res(g,KG,KM,KT)}
+  for(const k in c.g){if(c.on&&+k===+c.k)continue;const g=c.g[k];if(!g)continue;const G=new Set,M=new Set,T=new Set;res(g,G,M,T);
+   g.parent&&g.parent.remove(g);for(const x of G)if(!KG.has(x)){x.dispose();n++}for(const x of M)if(!KM.has(x)){x.dispose();n++}for(const x of T)if(!KT.has(x)){x.dispose();n++}
+   delete c.g[k];if(c.mine)delete c.mine[k]}window.__rgMapFreed=(window.__rgMapFreed|0)+n;return n}catch(e){window.__rgMapErr=String(e);return 0}};
+ const oIiP=Ii;Ii=function(){const r=oIiP.apply(this,arguments);try{window.__rgMapPrune()}catch(e){}return r}}catch(e){}
+// second leak (17/12): every match built fresh fighters (rings, hats, weapon pieces, LOD copies) and threw the old ones
+// away without releasing their GPU buffers (~35 per match). Old fighters' own geometry is released now; the shared hero
+// model data is kept.
+try{const oRtL=rt;rt=function(){const old=[];try{for(const c of x.chars||[]){c.g&&old.push(c.g);for(const k in c){const v=c[k];v&&v.isObject3D&&v!==c.g&&old.push(v)}}}catch(e){}
+ const r=oRtL.apply(this,arguments);
+ try{const keep=new Set;const TKX=["map","normalMap","emissiveMap","roughnessMap","metalnessMap","aoMap","alphaMap"];const kp=root=>root&&root.traverse(o=>{if(o.geometry)keep.add(o.geometry);for(const m of[].concat(o.material||[]))if(m)for(const k of TKX)m[k]&&keep.add(m[k]);const L=o.userData&&o.userData.rgLodSet;if(L){L.hi&&keep.add(L.hi);L.l1&&keep.add(L.l1);L.l2&&keep.add(L.l2)}});
+  for(const a in Cn)Cn[a]&&Cn[a].scene&&kp(Cn[a].scene);for(const c of x.chars||[])kp(c.g);try{for(const s of pi||[])s&&kp(s.g)}catch(e){}
+  let n=0;const seen=new Set;for(const g of old){let q=g;while(q.parent&&q.parent!==q)q=q.parent;if(q===Ie)continue;g.traverse(o=>{const gs=[o.geometry];const L=o.userData&&o.userData.rgLodSet;if(L)gs.push(L.hi,L.l1,L.l2);for(const G of gs)if(G&&!keep.has(G)&&!seen.has(G)){seen.add(G);G.dispose();n++}for(const m of[].concat(o.material||[]))if(m)for(const k of TKX){const t=m[k];if(t&&!keep.has(t)&&!seen.has(t)){seen.add(t);t.dispose();n++}}})}
+  window.__rgCharFreed=(window.__rgCharFreed|0)+n}catch(e){window.__rgCharErr=String(e)}return r}}catch(e){}
 // keep the context across delayed callbacks
 const oVn=Vn;Vn=function(t,e){const s=SUP;return oVn.call(this,t,typeof e==="function"?function(){const p=SUP;SUP=s;try{return e.apply(this,arguments)}finally{SUP=p}}:e)};
 
