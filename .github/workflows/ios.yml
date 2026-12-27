@@ -1,9 +1,6 @@
 name: iOS app
 on:
   workflow_dispatch: {}
-  push:
-    branches: [main]
-    paths: ['app/**', 'public/**', '.github/workflows/ios.yml']
 concurrency:
   group: ios
   cancel-in-progress: true
